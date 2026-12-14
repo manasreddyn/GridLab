@@ -1,0 +1,77 @@
+{
+  "Unit 1 — Fundamentals and Line Constant Calculations": [],
+  "Fundamentals of Power Systems": [
+    "Single-phase transmission",
+    "Three-phase transmission",
+    "Complex power",
+    "Per-unit system"
+  ],
+  "Inductance": [
+    "Basics of inductance",
+    "Inductance of two-wire transmission lines",
+    "One conductor in a group",
+    "Three-phase unsymmetrically spaced transmission lines",
+    "Transposition",
+    "Composite conductors"
+  ],
+  "Capacitance": [
+    "Basics of capacitance",
+    "Capacitance of single-phase transmission lines",
+    "Capacitance of three-phase transmission lines",
+    "Unsymmetrically spaced transmission lines"
+  ],
+  "Unit 2 — Performance of Transmission Lines": [
+    "Representation of transmission lines",
+    "Short transmission lines",
+    "Medium transmission lines",
+    "ABCD parameters"
+  ],
+  "Unit 3 — Mechanical Design and Insulation": [],
+  "Mechanical Design": [
+    "Catenary curve",
+    "Sag and tension calculations",
+    "Supports at the same level",
+    "Supports at different levels"
+  ],
+  "Overhead Line Insulators": [
+    "Types of insulators",
+    "Potential distribution across suspended insulators",
+    "Methods of equalising potential"
+  ],
+  "Insulated Cables": [
+    "Grading of cables",
+    "Capacitance of cables",
+    "Overhead versus underground cables"
+  ],
+  "Unit 4 — Fault Analysis": [],
+  "Symmetrical Fault Analysis": [
+    "Z-bus formulation",
+    "Transients in transmission lines",
+    "Short circuit on unloaded synchronous machines",
+    "Short circuit on loaded synchronous machines",
+    "Short-circuit computation using Thevenin's theorem",
+    "Selection of circuit breakers"
+  ],
+  "Symmetrical Components": [
+    "Transformation",
+    "Sequence impedances",
+    "Sequence networks of synchronous machines",
+    "Sequence networks of transmission lines",
+    "Sequence networks of transformers"
+  ],
+  "Unsymmetrical Fault Analysis": [
+    "LG faults",
+    "LL faults",
+    "LLG faults"
+  ],
+  "Unit 5 — HVDC Transmission": [
+    "Rectification and inversion circuits",
+    "Types of DC links",
+    "Power flow in HVDC systems",
+    "Constant ignition angle control",
+    "Extinction angle control",
+    "Current control",
+    "Reactive power requirements of HVDC converters",
+    "Advantages and disadvantages of HVDC transmission"
+  ]
+}

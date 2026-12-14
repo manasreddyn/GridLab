@@ -1,0 +1,90 @@
+At fixed RMS voltage and current, what maximizes real power?|Unity power factor|Zero power factor|90° lag|P = VI cos φ. The largest cosine is 1, reached when voltage and current are in phase.
+Find real power at 200 V, 5 A and 0.8 pf.|800 W|1 kW|625 W|First find S = 200 × 5 = 1000 VA. Multiply by 0.8 to get 800 W.
+At fixed real power and voltage, pf falls from 1 to 0.5. How does wire loss change?|4×|2×|0.5×|I = P/(V pf) doubles. Resistive loss scales as I², giving four times the loss.
+What separates successive balanced phase voltages?|120°|90°|180°|Divide a full electrical cycle of 360° into three equal parts to get 120°.
+Find input power at 400 V line, 20 A line and unity pf.|13.86 kW|8 kW|24 kW|Use line quantities. √3 × 400 × 20 × 1 = 13856 W.
+Reconnect equal resistors from star to delta at fixed line voltage. Total power becomes…|3×|√3×|Unchanged|Each resistor now sees √3 times the voltage. Power per resistor V²/R triples, and the number stays the same.
+Which load absorbs positive reactive power?|Inductive|Capacitive|Pure resistance|Current lags voltage. The angle of VI* is positive, so Q = VI sin φ is positive.
+A load takes 30 kW and 40 kvar. Find its kVA.|50|70|10|Use the power triangle. √(30² + 40²) = √2500 = 50 kVA.
+A 60 kW load at 0.6 lagging pf is corrected to unity. Capacitor rating?|80 kvar|40 kvar|100 kvar|S = 60/0.6 = 100 kVA. Q = √(100² − 60²) = 80 kvar. Cancel all of Q.
+What are the dimensions of a per-unit value?|Dimensionless|Ohms|Volts|Dividing by a base with matching units cancels all physical dimensions.
+Find 5 Ω in pu at 50 kV, 100 MVA.|0.2|0.05|5|Z base = 50²/100 = 25 Ω. Divide 5 Ω by 25 Ω to get 0.2.
+A reactance is 0.1 pu. Double voltage base and halve power base. New value?|0.0125|0.8|0.05|Base impedance scales by 2²/0.5 = 8. Fixed actual impedance becomes 0.1/8 pu.
+What is continuous across a finite voltage step in an ideal inductor?|Current|Voltage|Current slope|Integrate v/L over an infinitesimal interval. A finite voltage produces zero instantaneous current change.
+A 5 mH coil has a current ramp of 200 A/s. Find voltage.|1 V|1000 V|0.1 V|Convert 5 mH to 0.005 H. Multiply by 200 A/s to get 1 V.
+If current triples and linear inductance halves, energy becomes…|4.5×|1.5×|9×|W = LI²/2. Scale by 0.5 × 3² = 4.5.
+How does spacing affect loop inductance at fixed radius?|Increases logarithmically|Decreases linearly|No effect|The field integral gives ln(D/r′), which increases with spacing D.
+Find loop inductance in mH/km for D/GMR = 100.|1.842|0.921|0.4|One wire contributes 0.2 ln 100 = 0.921 mH/km. Double this for both wires.
+Double spacing at fixed GMR. Increase in loop mH/km?|0.277|0.139|0.693|Subtract the two logarithms. Only 0.4 ln 2 remains, equal to 0.277 mH/km.
+What removes the distant reference from linkage?|Zero net current|Equal radii|Equal spacing|The common ln R term multiplies the sum of all currents. That product vanishes for zero net current.
+Two group currents are +8 A and −3 A. Third for zero net current?|−5 A|5 A|−11 A|Sum the known currents to get +5 A. The remaining current must cancel this sum.
+Double distance to a +10 A neighbor only. Change in linkage in μWb-turn/m?|−1.386|1.386|−0.693|The neighbor contributes 0.2 I ln(R/D) in micro-units. The difference is −0.2 × 10 ln 2.
+For balanced currents, what is Ib + Ic?|−Ia|Ia|0|The phasor sum of three equal 120° separated currents is zero. Move Ia to the other side.
+Equilateral spacing 3 m, GMR 0.01 m. Find phase mH/km.|1.141|2.282|0.6|Form D/GMR = 300. Multiply ln 300 by 0.2 to get 1.141.
+Double both spacing and GMR. What happens to phase L?|Unchanged|Doubles|Halves|The ratio 2D/(2 GMR) is unchanged, so its logarithm stays constant.
+Which mean gives transposed phase spacing?|Geometric|Arithmetic|Harmonic|Average the logarithms, then exponentiate. The result is a geometric mean.
+Flat spacing 3 m, 3 m and 6 m. Find GMD.|3.78 m|4 m|3 m|Multiply 3 × 3 × 6 = 54 m³ and take the cube root to get 3.78 m.
+Scale all distances between phases by 8. Change in phase mH/km at fixed GMR?|+0.416|+1.664|+0.139|The product grows by 8³ so GMD grows by 8. The increment is 0.2 ln 8.
+What changes at a transposition structure?|Physical positions|System frequency|Electrical phase sequence|Conductors exchange locations. Each remains connected to its original phase.
+For a 150 km complete cycle, distance per phase in each position?|50 km|150 km|75 km|There are three equally weighted positions. Divide 150 by three.
+Section inductances are 1, 2 and 3 mH/km over 10, 20 and 30 km. Average?|2.333 mH/km|2 mH/km|1.667 mH/km|Add series values 10 + 40 + 90 = 140 mH. Divide by 60 km.
+Increasing twin bundle spacing at fixed phase spacing initially does what to L?|Reduces L|Increases L|No change|The equivalent self-distance increases with √d. Its position in the denominator reduces the logarithm.
+Twin spacing 400 mm and individual GMR 9 mm. Equivalent GMR?|60 mm|120 mm|204.5 mm|Multiply 400 by 9 and take the square root of 3600 mm².
+Quadruple twin spacing at fixed GMR and GMD. Change in phase mH/km?|−0.139|−0.277|+0.139|Equivalent GMR doubles. The difference is −0.2 ln 2 = −0.139 mH/km.
+How does ideal capacitor current relate to sinusoidal voltage?|Leads by 90°|Lags by 90°|In phase|Differentiating sin ωt gives ω cos ωt, a quarter-cycle advance.
+Find charge on 5 μF at 200 V.|1 mC|40 μC|1 C|Multiply 5 × 10⁻⁶ F by 200 V to obtain 0.001 C.
+Double frequency and halve voltage. Charging current becomes…|Unchanged|2×|4×|I = 2πfCV. The frequency and voltage multipliers cancel.
+Which radius enters electrostatic capacitance?|Physical radius|0.7788 times radius|Half the radius|The static field vanishes inside a conductor. Start the external field integral at its surface.
+Pair capacitance is 7 nF/km. Find neutral capacitance.|14 nF/km|3.5 nF/km|7 nF/km|The same charge is divided by half the pair voltage. This doubles capacitance.
+D/r changes from 10 to 100. Pair capacitance becomes…|Half|Double|One tenth|ln 100 = 2 ln 10. Capacitance is inversely proportional to the logarithm.
+For equal spacing, which voltage defines phase capacitance?|Line to neutral|Line to line|Sending to receiving|Divide each phase charge by its voltage relative to the neutral reference.
+At 50 Hz, 1 μF per phase and 10 kV to neutral, find phase charging current.|3.14 A|5.44 A|1 A|Use I = 2π × 50 × 10⁻⁶ × 10000 = 3.14 A.
+At fixed phase voltage and frequency, Dm/r drops from 10000 to 100. Charging current becomes…|2×|4×|0.5×|The logarithm halves. Capacitance doubles and current is directly proportional to capacitance.
+Which line parameter draws current with an open receiving end?|Shunt capacitance|Series resistance alone|Series inductance alone|An open load removes load current. A shunt capacitor still has a voltage across it and draws jωCV.
+A 60 km line has 0.15 Ω/km resistance per phase. Find total per phase.|9 Ω|27 Ω|0.0025 Ω|Add the resistance of successive kilometres. 60 × 0.15 = 9 Ω per phase.
+At constant frequency and voltage, length doubles while load current halves. How does the approximate charging-to-load current ratio change?|4×|2×|Unchanged|Total shunt admittance doubles, so charging current doubles. Dividing by half the load current gives four times the ratio.
+In the short-line model which quantity is identical at both ports?|Current phasor|Voltage magnitude|Real power|There is only one series path. Kirchhoff’s current law gives Is = Ir.
+A balanced short feeder carries 50 A with 4 Ω per phase. Copper loss?|30 kW|10 kW|60 kW|Each phase dissipates 50² × 4 = 10000 W. Multiply by three.
+For a leading load, when is the first-order voltage drop zero? Use positive lead angle θ.|tan θ = R/X|tan θ = X/R|cos θ = 0|The in-phase component is I(R cos θ − X sin θ). Set the bracket to zero and divide by X cos θ.
+Where does a nominal π model place its shunt admittance?|Half at each terminal|All at the midpoint|In series with the load|Two end branches each have Y/2. A midpoint shunt belongs to a nominal T model.
+At 60 kV phase voltage with total Y = j0.002 S, find receiving shunt current magnitude.|60 A|120 A|30 A|Multiply 60000 V by half of 0.002 S to obtain 60 A.
+For a lossless nominal π with XY magnitude 0.1 where Z = jX and Y is capacitive, find Vr/Vs at no load.|1.0526|0.95|1.1|ZY = −0.1. A = 1 − 0.05 = 0.95. With Ir zero the ratio is 1/A.
+Which ABCD parameter has units of siemens?|C|B|A|In Is = CVr + DIr, C converts voltage into current, so its units are A/V.
+At fixed sending voltage, unloaded and loaded receiving magnitudes are 105 and 100 kV. Regulation?|5%|4.76%|−5%|Subtract the loaded value from the unloaded value. Divide 5 by 100 and multiply by 100%.
+A reciprocal line has A = D = 0.9 and B = j19 Ω. Find C.|j0.01 S|−j0.01 S|j0.1 S|Use AD − BC = 1. Thus C = (0.81 − 1)/(j19) = j0.01 S.
+What is constant along a catenary loaded only by gravity?|Horizontal tension component|Total tension magnitude|Vertical tension component|There is no horizontal distributed load. Horizontal equilibrium fixes the horizontal component throughout.
+Estimate sag for 200 m, 10 N/m and 20 kN horizontal tension.|2.5 m|5 m|25 m|Use f = wL²/(8H). Insert 10 × 40000 divided by 160000.
+With fixed weight, span increases 20% and horizontal tension rises 20%. Approximate sag becomes…|1.2×|1.44×|Unchanged|Parabolic sag scales with L²/H. The ratio is 1.2²/1.2 = 1.2.
+Raise the right support at fixed H and span. Where does the low point move?|Toward the left|Toward the right|It stays centered|The vertex coordinate measured from the left decreases by Hh/(wL).
+For L = 200 m, H = 20 kN, h = 4 m and w = 10 N/m, find vertex distance from left.|60 m|40 m|140 m|The shift is 20000 × 4/(10 × 200) = 40 m. Subtract from the 100 m midpoint.
+At what height difference does the vertex reach the lower support in the parabolic model?|4 times level-span sag|Twice level-span sag|One level-span sag|Set x = 0. Solving gives h = wL²/(2H), four times wL²/(8H).
+In an ungraded string with tower shunts, which disc bears most voltage?|Conductor end|Tower end|All equal|Each disc farther down supplies the currents of the upper discs and intermediate shunts. Its voltage is therefore higher.
+Three identical discs have drops of 10, 11 and 13.1 kV. String efficiency?|86.77%|76.34%|100%|Sum to 34.1 kV. Divide by 3 × 13.1 kV and multiply by 100%.
+If k = 0.2, what is the ratio of bottom to top voltage in a three-disc string?|1.64|1.44|1.2|V₂/V₁ = 1.2. Add 0.2 × (1 + 1.2) to obtain 1.64.
+Where is stress highest in a homogeneous single-core cable?|Conductor surface|Sheath surface|Midway through insulation|Electric field varies as 1/x. Its maximum occurs at the smallest dielectric radius.
+For R/r = e, r = 10 mm and V = 20 kV, find maximum stress.|2 kV/mm|0.5 kV/mm|20 kV/mm|ln e = 1. Divide 20 kV by 10 mm.
+With constant V and sheath radius R, which r minimizes peak stress?|R/e|R/2|R/√2|Maximize r ln(R/r). Its derivative is ln(R/r) − 1. Setting this to zero gives r = R/e.
+Which Z-bus element gives the source impedance seen at bus k?|Zkk|Sum of row k|Any off-diagonal element|A test injection at k with other injections zero changes Vk by Zkk times the test current.
+A 1 pu source has j0.25 pu impedance. Find bolted three-phase fault current magnitude.|4 pu|0.25 pu|1.25 pu|Divide the source voltage by the magnitude of the driving-point impedance. 1/0.25 = 4.
+For source 1 pu, Zkk = j0.2 and Zmk = j0.06 pu, find Vm after a bolted fault if Vm originally equals 1 pu.|0.7 pu|0.3 pu|1.3 pu|Fault current is −j5 pu. Voltage drop Zmk If equals 0.3 pu, leaving 0.7 pu.
+Which reactance represents the first cycles of a generator fault?|Subtransient|Steady synchronous|External load only|Immediately after the disturbance rotor circuits oppose changes in flux. The initial AC current is modeled using X″.
+A 300 Ω surge meets a 600 Ω termination. Voltage reflection coefficient?|1/3|−1/3|2|Subtract 300 from 600 and divide by their sum. The higher load impedance gives a positive reflection.
+Vt = 1 pu, X″ = 0.2 pu and outgoing current = −j0.5 pu. Initial bolted terminal current magnitude?|5.5 pu|5 pu|4.5 pu|E″ = 1 + j0.2 × (−j0.5) = 1.1 pu. Divide by 0.2.
+Which sequence has identical phase phasors?|Zero|Positive|Negative|Positive and negative sets each have 120° separation. All three zero-sequence components have the same angle.
+Ia = 60 A and Ib = Ic = 0. Find zero-sequence current.|20 A|60 A|0 A|Add the three phasors and divide by three. The sum is 60 A.
+For Ia = 1, Ib = a and Ic = a², which sequence has unit magnitude?|Negative|Positive|Zero|In I₂ the numerator is 1 + a³ + a³ = 3. Both remaining sums contain 1 + a + a² = 0.
+Which bolted fault between phases B and C has zero ground current?|LL|LLG with finite zero path and ordinary inductive impedances|Single A-to-ground with finite return|In an LL fault the two phase currents are opposite and no ground path exists. Their sum is zero.
+E = 1 pu and X₁, X₂, X₀ equal 0.2, 0.2, 0.6 pu. Find bolted LG phase current magnitude.|3 pu|1 pu|5 pu|The three reactances add to 1 pu. Each sequence current has magnitude 1 pu. Phase A carries their sum.
+With all sequence reactances equal to 0.2 pu and E = 1 pu, find LLG positive-sequence current magnitude.|3.333 pu|5 pu|2.5 pu|Parallel negative and zero reactances give 0.1 pu. Add 0.2 pu and divide 1 by 0.3.
+Which quantity is distinct from symmetrical RMS breaking current?|Peak making current|The same RMS current in amperes|The same RMS current in kA|Peak making duty includes the instantaneous asymmetric peak. Unit conversions do not change the underlying RMS quantity.
+At 11 kV, a symmetrical current of 10 kA corresponds to what fault level?|190.5 MVA|110 MVA|330 MVA|Multiply line kV by line kA and √3. The result is 190.53 MVA.
+A purely reactive source has X = 0.125 pu on 100 MVA at nominal voltage. Fault level?|800 MVA|12.5 MVA|125 MVA|Current is 1/0.125 = 8 pu. Multiply by the 100 MVA base at nominal voltage.
+Which arrangement connects asynchronous networks at one converter site?|Back-to-back|A passive AC tie|A single rectifier with no inverter|A rectifier and inverter share a short DC connection. The AC frequencies can differ.
+For a six-pulse bridge at 100 kV line voltage and zero firing delay, find ideal average output.|135 kV|100 kV|173.2 kV|Multiply the RMS line voltage by 3√2/π ≈ 1.3505.
+Shift ideal firing delay from 60° to 120° at fixed positive DC current. What happens to bridge power?|Same magnitude, reversed sign|Doubles|Falls to zero|Cosine changes from +0.5 to −0.5. Voltage changes sign, hence power reverses.
+What does extinction angle represent in an LCC inverter?|Valve recovery margin|Line current magnitude|AC phase order|After commutation ends the outgoing valve needs recovery time. The corresponding electrical angle is γ.
+Rectifier voltage is 300 kV, inverter counter-voltage 280 kV and loop resistance 20 Ω. Current?|1 kA|15 kA|29 kA|Subtract counter-voltage to get 20 kV. Divide by 20 Ω.
+At constant γ, overlap grows from 12° to 17°. How must inverter firing angle change?|Decrease 5°|Increase 5°|No change|The sum α + μ + γ is 180°. An extra 5° of overlap consumes 5° of firing angle at fixed margin.
+Why is DC attractive for long submarine cables?|No sustained AC charging current|Zero conductor loss|No converter stations|With a steady applied DC voltage the capacitive derivative C dv/dt vanishes after charging. Resistive losses remain.
+An ideal rectifier takes 80 MW at 0.8 displacement factor. Reactive demand?|60 Mvar|100 Mvar|20 Mvar|S₁ = 80/0.8 = 100 MVA. Q₁ = √(100² − 80²) = 60 Mvar.
+At fixed real power the displacement angle rises from 30° to 60°. Reactive demand becomes…|3×|√3×|2×|Q scales with tan φ. Divide √3 by 1/√3 to obtain 3.

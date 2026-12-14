@@ -1,0 +1,27 @@
+# GridLab
+
+GridLab is a static React and TypeScript application for Power Systems-I. It contains 30 lessons in five university units, 90 practice questions and 12 numerical labs.
+
+## Deploy on Vercel
+
+1. Extract the source ZIP. Put its contents in a Git repository. Keep package.json, package-lock.json and vercel.json together at the root.
+2. In Vercel, choose Add New → Project and import the repository. If you used a subfolder, select the folder containing package.json as the Root Directory.
+3. Use Node.js 24.x and the Vite preset. The included Vercel configuration runs npm ci and npm run build, then serves dist. No environment variables or external database are required.
+4. Deploy and open the deployed URL. Check /#topics/14 and /#lab/4. Hash routes work without rewrite rules.
+
+For a CLI deployment, run `npx vercel` in the extracted project folder. After reviewing that preview, `npx vercel --prod` publishes it.
+
+## Local development and verification
+
+Use Node 24 and npm. Run `npm ci`, then `npm run dev` on port 3000. Run `npm test` for model benchmarks, content integrity and equation rendering. Run `npm run build` to type-check and produce the site. Run `npm run preview` to serve the production build locally.
+
+With a server running, execute `node tests/ui.mjs` for a fresh headless Chromium session. Set GRIDLAB_URL to the server URL including the trailing slash when using a different port. Tests expect /usr/bin/chromium. They exercise persistence, quiz retry, experiment saving, backup restoration, PDF search and viewport widths from 320 to 1280 pixels. Temporary captures go into ../work.
+
+## Content and limitations
+
+- The supplied GridLab PRD v2 is the curriculum source. Related syllabus items share lessons. The GATE mapping is a study aid pending comparison with the official exam year. Unavailable GATE and extended subjects are labeled Planned.
+- Each row of content/topics.txt stores a title, objective, analogy, theory, three KaTeX steps, interpretation and application separated by vertical bars. IDs are zero-based. Append lessons to preserve existing IDs. Map them in data.ts and configure the interactive graph in ExperimentView.tsx. Each lesson has three rows in content/questions.txt with a prompt, correct answer, two distractors and explanation.
+- The textbook references are suggested index terms. Verify edition-specific citations and have an instructor review the educational material before formal course use. Searchable PDF text is processed locally and released when leaving the library. Scans require OCR.
+- The models in models.ts and additional.ts use simplified instructional assumptions shown in each lab. They are unsuitable for equipment design or operational decisions.
+- Progress and preferences use localStorage. Notes and saved experiments use IndexedDB. JSON backups include both and exclude PDFs. Progress is scoped to the browser and origin. Before changing domains, use Settings → Export backup. Use Import backup at the new URL.
+- There is no login, cloud sync, external AI integration or analytics service. Vercel hosting is managed separately.

@@ -1,0 +1,43 @@
+{
+  "Power Generation": [
+    "Thermal power plants",
+    "Hydro power plants",
+    "Nuclear power plants",
+    "Renewable energy generation",
+    "Synchronous generators",
+    "Generator excitation systems"
+  ],
+  "Power System Protection": [
+    "Overcurrent protection",
+    "Differential protection",
+    "Distance protection",
+    "Relay coordination",
+    "Circuit breakers",
+    "Protective relaying"
+  ],
+  "Power System Operation": [
+    "SCADA",
+    "Load forecasting",
+    "Economic dispatch",
+    "Automatic generation control",
+    "Frequency regulation",
+    "Unit commitment"
+  ],
+  "Modern Power Systems": [
+    "Smart grids",
+    "Microgrids",
+    "Distributed generation",
+    "Battery energy storage",
+    "Solar and wind integration",
+    "Grid-forming inverters",
+    "Grid-following inverters"
+  ],
+  "Advanced Topics": [
+    "FACTS devices",
+    "Advanced HVDC",
+    "Transient stability",
+    "Small-signal stability",
+    "Power quality",
+    "Grid resilience"
+  ]
+}

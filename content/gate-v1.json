@@ -1,0 +1,19 @@
+{
+  "Power Systems": [
+    "Power generation fundamentals",
+    "Transmission line parameters and models",
+    "Transmission line performance",
+    "Per-unit system",
+    "Load flow analysis",
+    "Gauss-Seidel method",
+    "Newton-Raphson method",
+    "Power system stability",
+    "Symmetrical components",
+    "Symmetrical and unsymmetrical faults",
+    "Circuit breakers",
+    "Power system protection",
+    "Economic load dispatch",
+    "Load frequency control",
+    "Power system operation and control"
+  ]
+}
