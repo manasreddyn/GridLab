@@ -327,3 +327,157 @@ Subtract the local supply from the reactive component. The network now supplies 
 The upstream fundamental apparent power becomes √(180² + 37.18²) ≈ 183.8 MVA. The corresponding displacement factor is about 0.979. The converter itself still draws its original reactive demand.
 The absence of continuous capacitive charging current in the DC cable says little about reactive exchange at the AC terminals. Evaluate line behavior and station behavior separately when comparing transmission options.
 Use a conducting operating point. Calculate rectifier real power as received MW plus line loss. Divide rectifier Mvar by this power and compare with the tangent of the firing angle.
+
+Why can a plant run at full output and still have a low capacity factor?
+Start with an hourly demand trace. The tallest point tells the operator how much power was needed at one moment. The area beneath the curve tells the operator how much energy had to be supplied. A short peak can dominate the first quantity while contributing very little to the second.
+Sorting intervals by descending demand gives a load duration curve. The area and peak survive the sorting, but the order of peaks disappears. Use the sorted graph to estimate how often capacity is needed and the original graph to study ramping or storage.
+Average power is the constant height of a rectangle with the same area and duration as the actual trace. Changing the comparison height from peak to installed capacity changes the utilization question.
+An 80 MW plant produces 60 MW for 8 hours and 30 MW for the remaining 16 hours. Find both factors.
+The two blocks contribute 480 and 480 MWh. Total daily output is 960 MWh.
+Average output is 960/24 = 40 MW. The highest actual output was 60 MW, giving a load factor of 40/60 = 66.67%.
+Divide the same 40 MW by the 80 MW rating to get a capacity factor of 50%. The plant used 75% of its rating at the peak.
+Do not divide daily MWh by installed MW and call the result a fraction. That quotient gives equivalent full-load hours and needs another division by duration.
+Keep the peak unchanged and extend the high-load block. Predict how each factor changes as daily energy rises.
+
+Why does the location of a load matter as much as its size?
+A customer connected near the source sends current through only the first section. The same customer at the far end draws through every upstream section. In a resistive feeder that extra distance increases the voltage drop even when the substation sees exactly the same total current.
+Loss is particularly sensitive to shared paths. When two currents flow in the same conductor, the square of their sum contains a cross term. Calculating each customer's isolated loss and adding the answers misses the interaction on the common section.
+Work backward from the last tap to get branch currents. Once those currents are known, move forward from the known source potential and subtract each branch drop. For constant-power loads repeat because current changes with voltage.
+A 400 V per-phase source feeds two resistive sections of 0.1 Ω and 0.2 Ω. Balanced taps take 30 A and 20 A in phase. Find the end voltage and total loss.
+The outer section carries 20 A. The common section carries 30 + 20 = 50 A.
+The first drop is 50 × 0.1 = 5 V. The second is 20 × 0.2 = 4 V. Far-end phase voltage is 391 V.
+Per-phase heating is 50² × 0.1 + 20² × 0.2 = 330 W. All three phases together lose 990 W.
+Multiplying the source current by the full route resistance treats every load as a far-end load. That gives too large a drop for this tapped circuit.
+Shift current from the near tap to the far tap while preserving the total. Inspect the common-section current and the far-end voltage.
+
+Why can two capacitor installations have different effects on the same line?
+A series capacitor carries line current. Its voltage opposes part of the inductive drop because the two reactances have opposite signs. For fixed terminal magnitudes, a smaller angular separation can then carry the same real power.
+A shunt bank sees bus voltage. Its output grows with voltage squared, so it supplies less reactive power during a voltage depression. At light load the same installed bank can overcorrect the load and raise bus voltage.
+For the series calculation use the angle between bus voltages. For power factor correction use the angle between voltage and load current. The angles generally differ even when both are measured at the receiving end.
+A 12 MW load improves from 0.8 to 0.96 lagging. What capacitor rating is needed, and what happens to line loss at fixed voltage?
+The original reactive demand is 12 × 0.75 = 9 Mvar. At 0.96 the tangent is 0.28/0.96 and demand is 3.5 Mvar.
+Install 9 − 3.5 = 5.5 Mvar at the stated bus voltage. Upstream apparent power falls from 15 MVA to 12.5 MVA.
+Current scales with apparent power. Resistive loss falls to (12.5/15)² = 69.44% of the original value, a saving of about 30.56%.
+A 40% series compensation level means 60% of original reactance remains. The ideal maximum transfer increases by 1/0.6, rather than by 40%.
+Compare a change in series compensation with a change in target power factor. Identify which output depends on the terminal angle.
+
+Why does a linear network lead to nonlinear equations?
+For known current injections, nodal analysis requires a linear solve. A specified constant power load draws an unknown current whose magnitude increases when voltage drops. The voltage being solved for appears in both the network law and the load current expression.
+Only voltage angle differences affect the network, so one bus must define a reference angle. Real losses depend on the solution and are unknown initially. The slack generator supplies the balance after the other real injections are specified.
+A series admittance contributes to both diagonals because either endpoint can supply the branch. The off-diagonal signs follow from subtracting the neighboring potential. A shunt contributes only to its own diagonal.
+Two buses share a branch of j0.2 pu. Add j0.1 pu shunt admittance at bus 2. Find the Y-bus and count unknowns when bus 2 is PQ.
+The series admittance is 1/(j0.2) = −j5. Both mutual entries are +j5.
+The first diagonal is −j5 and the second is −j5 + j0.1 = −j4.9. The row sums are zero and j0.1 respectively.
+Bus 1 fixes the reference phasor. At bus 2 two real unknowns remain, voltage magnitude and angle, requiring both P and Q equations.
+Do not enter a reactance directly as an admittance. The reciprocal of jX is −j/X. Off-nominal tap ratios also change the ordinary branch contributions.
+The two-bus lab has no shunts. Set X to 0.2 pu and compare the calculated voltage with the 1 pu slack magnitude as demand rises.
+
+How can an approximate voltage produce a better estimate?
+Start with a trial bus voltage. Divide conjugate specified power by conjugate trial voltage to estimate the current required by the load. Now use the known circuit impedance to calculate the drop caused by that current. The result is the next trial voltage.
+The second trial changes the estimated current because the demand is constant power. At convergence the current predicted by the load agrees with the current predicted by the network. A small change in voltage is useful evidence, but checking residual power gives a more direct test.
+For a single PQ bus connected to a 1 pu slack through jX, use positive demand magnitudes p and q. The injection is −p − jq, so the update is Vnew = 1 − jX(p − jq)/Vold*.
+A bus consumes 0.5 + j0.2 pu through j0.2 pu. Calculate two updates from a flat start.
+With V⁰ = 1, the complex drop is j0.2(0.5 − j0.2) = 0.04 + j0.10. Thus V¹ = 0.96 − j0.10.
+The next denominator is 0.96 + j0.10. Multiply the numerator and denominator of the drop by 0.96 − j0.10 to get (0.0484 + j0.092)/0.9316.
+Subtract from one to obtain V² ≈ 0.94805 − j0.09875. The exact high-voltage root is about 0.9472 − j0.1000 pu, so further updates are needed.
+Using only voltages from the start of a sweep at every neighboring bus produces Jacobi iteration. This distinction becomes visible with more than one unknown bus.
+Set p = 0.5, q = 0.2 and X = 0.2. Compare one, two and five sweeps with the exact magnitude.
+
+Why does Newton often need fewer iterations than a direct voltage update?
+A voltage change at one bus can affect several real and reactive injections. Newton estimates these effects simultaneously. A column of the Jacobian describes the changes caused by perturbing one state variable, while a row describes one calculated injection’s sensitivity to all variables.
+Near a regular solution, the discarded Taylor terms are of second order. Once a correction leaves only a small error, another iteration can reduce it dramatically. Far away, a tangent can point toward a different solution or lead to divergence.
+In a two-bus lossless example with unit slack, the imaginary voltage f is fixed by real demand. Substitute it into the reactive balance to leave a scalar quadratic in the real voltage e. The reduced iteration below is equivalent to full rectangular Newton after f has reached its exact value.
+Use the previous 0.5 + j0.2 pu load and X = 0.2. Find the first two full rectangular Newton estimates.
+Start at e = 1, f = 0. The active balance gives Δf = −0.1. The initial reactive residual is 0.04 and the derivative with respect to e is one, giving Δe = −0.04.
+At e = 0.96 and f = −0.1, the residual e² − e + f² + 0.04 equals 0.0116. The derivative 2e − 1 equals 0.92.
+Subtract 0.0116/0.92 from 0.96. The second estimate is 0.94739 − j0.10000 pu. Compare with the exact real part √0.8/2 + 0.5 ≈ 0.94721.
+If the Jacobian is defined for the residual instead of calculated injection, keep the sign consistent. Solving with a reversed mismatch pushes the iterate away from the root.
+Compare voltage errors for both methods after two passes. Increase demand to see how the approximation changes.
+
+Why is the lowest average-cost machine not always loaded first?
+A machine with a high fixed running cost may have a cheap next megawatt. Conversely, a low average cost can hide a steep fuel curve near maximum output. The decision for two already-running machines is about the change in their combined hourly cost.
+Imagine transferring one small MW increment from generator 2 to 1 without changing total generation. The cost rises at the first machine’s slope and falls at the second’s. A difference between the slopes reveals a cheaper direction until a limit binds.
+For quadratic costs the incremental cost lines are straight. Express each output as a function of one common slope λ and use the demand balance to solve for it.
+Two incremental costs are 10 + 0.04P₁ and 14 + 0.02P₂. Serve 250 MW without losses.
+Write P₂ = 250 − P₁. Equality requires 10 + 0.04P₁ = 19 − 0.02P₁.
+Collecting terms gives 0.06P₁ = 9, so P₁ = 150 MW and P₂ = 100 MW.
+Both slopes equal 16 currency units per MWh. If unit 1 were capped at 130 MW, the feasible allocation would instead be 130 and 120 MW.
+Equal slopes apply only to units free to move. At an upper limit a cheaper unit can have lower incremental cost than the system marginal value.
+Set loss coefficient to zero. Compare 250 MW with 310 MW and find how the extra demand splits.
+
+How much of the next generated megawatt reaches the load?
+Suppose losses increase by 0.08 MW for an extra MW from one plant. Only 0.92 MW is available to meet added demand. The plant must produce approximately 1/0.92 MW for one more delivered MW.
+That reciprocal is the penalty factor. An incremental loss can also be negative if a change relieves flow on an already loaded path. The factor can then fall below one. Its value describes a local change and need not equal the total-loss percentage.
+The constrained objective includes PL as a function of outputs. Differentiating the balance term therefore adds an incremental-loss term that disappears in the lossless model.
+At P₁ = 100 MW let PL = 0.0005P₁² MW. If terminal incremental cost is 18, find delivered incremental cost.
+Total loss is 0.0005 × 100² = 5 MW. Average loss relative to this generation is 5%.
+Differentiate the loss equation. Its slope is 0.001 × 100 = 0.10. Only 0.90 of a small increment reaches demand.
+The penalty factor is 1/0.90 = 1.1111. Multiply 18 by this factor to obtain 20 per delivered MWh.
+Using total loss divided by generation would give 0.05 instead of the required derivative 0.10. The two differ even for the simplest quadratic loss law.
+Raise B₁₁ from zero at fixed demand. Compare generator shares, losses and the marginal price.
+
+Why does a governor leave a residual frequency error?
+A droop governor uses a change in speed as the signal for a change in mechanical input. If frequency returned exactly to its original value with no reference shift, that extra command would vanish. A new load therefore creates a steady offset under primary control alone.
+Machines in a coherent area see approximately the same steady frequency. Their extra outputs depend on their inverse droops. A larger MW/Hz gain means the machine accepts more of the disturbance, provided it has enough unused capacity.
+Convert percentage droop to a frequency change for a full rated power change first. Dividing this change by the machine MW rating gives the slope in Hz/MW.
+Two machines have gains 100 and 50 MW/Hz. Load damping is 10 MW/Hz. A 32 MW demand step occurs at 50 Hz. Find the new frequency and generator responses.
+The combined response is 100 + 50 + 10 = 160 MW/Hz. The frequency deviation is −32/160 = −0.2 Hz.
+The new frequency is 49.8 Hz. Machines add 20 and 10 MW respectively.
+Frequency-sensitive load falls by 10 × 0.2 = 2 MW relative to the new constant-frequency demand. The 30 MW generation increase therefore balances the disturbance.
+The percentage droop of each machine usually uses its own rating. Convert to common units before adding gains. A larger percentage droop on identical machines gives a smaller response.
+Vary the demand step at fixed gains. Then increase one gain while holding demand constant and inspect both the frequency error and the sharing ratio.
+
+Why does a distant voltage fall when a motor starts?
+A motor drawing lagging current increases the reactive component of line current. Multiplication by inductive reactance rotates that component into a voltage drop aligned with the receiving voltage. A large upstream reactance therefore makes the remote bus sensitive to reactive demand.
+An excitation controller measures an error and changes field voltage. Field current and internal emf respond over time. Field current limits and generator heating constrain sustained reactive output. A local compensator can relieve the generator by reducing reactive demand seen upstream.
+The common association between real power and angle, and between reactive power and magnitude, is strongest in inductive networks. On resistive distribution circuits the RP term may be equally important.
+A feeder has R = 0.02 and X = 0.1 pu. At about 1 pu voltage it supplies P = 0.6 and Q = 0.4 pu. Estimate the effect of a 0.25 pu local capacitor.
+The initial in-phase drop is 0.02 × 0.6 + 0.1 × 0.4 = 0.052 pu.
+After compensation the net reactive demand is 0.15 pu. The new drop is 0.012 + 0.015 = 0.027 pu.
+The bus rises by approximately 0.025 pu or 2.5% of base voltage. A full solution would update voltage and the capacitor output together.
+A fixed capacitor delivers reactive power proportional to voltage squared. At 0.9 pu voltage it supplies only 81% of its nominal kvar. The simple lab uses a specified injection.
+Increase local support beyond load Q. Observe when the voltage estimate exceeds the sending magnitude and explain why canceling reactive demand alone may still leave a drop.
+
+Why does a large current alone fail to identify the faulted branch?
+Radial networks with a single source often have an obvious direction of supply. Adding a second source creates paths for fault currents in either direction. A magnitude detector sees both as positive RMS readings.
+A directional comparison projects the operating phasor onto a reference axis. A forward projection and its reversed counterpart have opposite signs. Near a zero projection a small angular error matters, so the ideal comparison is only a first representation of a practical relay.
+The inverse curve assumes constant current during timing. The curve becomes steep near pickup, which explains why small current changes there produce large differences in operating time.
+For pickup 200 A, measured current 800 A and TMS 0.1, estimate standard inverse operating time.
+The pickup multiple is 800/200 = 4. Use currents referred to the same transformer side.
+Evaluate 4⁰·⁰² using exp(0.02 ln 4). The result is about 1.02811, so the denominator is 0.02811.
+Divide 0.014 by 0.02811 to obtain 0.498 s. A directional condition, if present, must also be satisfied. This value excludes breaker opening time.
+At or below pickup the inverse formula does not represent a finite trip time. A negative number from substituting M below one has no physical interpretation.
+Double the multiple at a fixed time multiplier. Compare the change with doubling the multiplier at a fixed multiple.
+
+Why can a remote fault produce a large current but a small differential signal?
+For current passing through a zone, charge conservation requires equal inflow and outflow if shunt branches are negligible. With both reference arrows pointing inward these currents have opposite signs. An internal shunt path changes the balance.
+Instrument errors can leave residual current even for through flow. A restrained differential characteristic allows a larger residual as the through current grows. Distance measurement uses a different principle. With known series impedance per kilometre, the voltage drop to a bolted fault is proportional to both current and distance.
+In a phase-to-phase loop, subtracting the two voltage equations removes the common voltage at the fault. The corresponding current difference must be used in the denominator.
+A 100 km line has positive-sequence impedance 0.2 + j0.4 Ω/km. A bolted phase loop gives 12 + j24 Ω. Estimate the distance.
+Full-line impedance is 100 × (0.2 + j0.4) = 20 + j40 Ω.
+The real and imaginary components are each 0.6 of the full-line value. The ratio is real and equals 0.6.
+The calculated distance is 0.6 × 100 = 60 km. This proportional estimate assumes a uniform line and the stated bolted-loop conditions.
+Fault resistance, load flow and remote infeed can alter the measured ratio. A general apparent impedance is a complex quantity and cannot always be mapped to a physical distance by magnitude alone.
+Compare the current balance with equal and opposite readings. Change only one magnitude and compare the residual with the restraint value.
+
+Why can two equilibrium angles give the same power but different stability?
+The sine curve rises to its peak at 90° and then falls. Below the peak a small increase in angle produces a larger electrical output. This creates a decelerating power that opposes the original movement.
+On the descending side an angle increase reduces electrical output. The resulting acceleration pushes the rotor farther from equilibrium. The static power balance alone therefore cannot distinguish the two operating points.
+Linearize the sine curve near the equilibrium. Its slope gives electrical power change per radian. A positive slope creates an oscillatory response in the undamped model. Positive damping is needed for that oscillation to decay.
+A machine has Pmax = 2 pu and Pm = 1 pu. At 50 Hz and H = 5 s, find the low-angle equilibrium and undamped natural frequency.
+Solve sin δ₀ = 1/2. The lower angle is 30° and the upper is 150°.
+The low-angle slope is 2 cos 30° = 1.732 pu per electrical radian. The inertia coefficient is 10/(2π × 50) = 0.03183.
+Natural angular frequency is √(1.732/0.03183) = 7.38 rad/s, or about 1.17 Hz. This oscillation is much slower than the electrical supply.
+The maximum of the steady power curve does not give a universal transient limit. Large disturbances require the nonlinear trajectory or an energy balance.
+Increase mechanical loading at fixed transfer limit. Compare the equilibrium angle, the synchronizing slope and the time available in the idealized disturbance model.
+
+Why can a rotor keep moving forward after the accelerating power turns negative?
+When electrical transfer collapses the prime mover still supplies mechanical power. The rotor speeds up and its angle advances. Restoring transfer can reverse the acceleration, but the positive speed deviation must still be removed before the angle reaches its first maximum.
+On the restored power curve, electrical power exceeds mechanical input only over a finite interval. If the rotor reaches the upper equilibrium with positive relative speed, the available decelerating area has been exhausted. The first swing then escapes the restoring region of this model.
+At the limiting trajectory the gain in kinetic energy up to restoration equals the maximum removable energy. Integrate power difference with respect to angle, not time. The two areas refer to different electrical curves.
+A unit has Pm = 1 pu, Pmax = 2 pu both before and after the disturbance, and zero transfer during it. Find the critical angle.
+The initial angle is arcsin(0.5) = π/6. The unstable post-disturbance angle is π − π/6 = 5π/6.
+For zero transfer followed by full restoration, cos δc = cos δu + (Pm/Pmax)(δu − δ₀). Substitute −0.8660 + 0.5 × 2.0944 = 0.1812.
+Take the inverse cosine to get about 1.389 rad or 79.56°. This angle lies between the initial and unstable angles, a necessary consistency check.
+The formula below assumes the original power curve returns completely. A different post-disturbance network changes both the integral and the limiting equilibrium.
+Use Pm = 1 and Pmax = 2. Double H. Check which of critical time and critical angle changes, then explain the different dependencies.

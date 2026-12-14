@@ -852,3 +852,54 @@ main :is(h2, h3)[tabindex] {
     font-size: 0.96em;
   }
 }
+.testClock {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.testClock button {
+  padding: 0 14px;
+}
+.testItem {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.testItem h3 {
+  margin: 10px 0 16px;
+}
+.testItem label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.testItem label:has(:checked) {
+  background: var(--soft);
+}
+.testItem input {
+  padding: 12px;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 10px;
+}
+.testItem label input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.testItem button {
+  margin-top: 12px;
+}

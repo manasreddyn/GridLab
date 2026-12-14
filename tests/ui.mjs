@@ -71,8 +71,8 @@ for (const width of [320, 390, 1280]) {
     "labs",
     "curriculum",
     "saved/0",
-    ...Array.from({ length: 30 }, (_, i) => "topics/" + i),
-    ...Array.from({ length: 12 }, (_, i) => "lab/" + i),
+    ...Array.from({ length: 44 }, (_, i) => "topics/" + i),
+    ...Array.from({ length: 22 }, (_, i) => "lab/" + i),
   ]) {
     await p.goto(url + "#" + path);
     await p.waitForTimeout(65);

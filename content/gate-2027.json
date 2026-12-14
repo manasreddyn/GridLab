@@ -1,0 +1,26 @@
+{
+  "source": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/EE_GATE2027_Syllabus.pdf",
+  "pattern": "https://gate2027.iitm.ac.in/question_paper_pattern",
+  "groups": [
+    { "name": "Generation and demand", "lessons": [30] },
+    { "name": "AC and DC transmission", "lessons": [0, 1, 2, 27, 28, 29] },
+    {
+      "name": "Line parameters, models and performance",
+      "lessons": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    },
+    { "name": "Electric fields, insulators and cables", "lessons": [20, 21] },
+    { "name": "Distribution and compensation", "lessons": [31, 32] },
+    {
+      "name": "Per-unit quantities, Y-bus and load flow",
+      "lessons": [3, 33, 34, 35]
+    },
+    { "name": "Economic load dispatch", "lessons": [36, 37] },
+    { "name": "Voltage and frequency control", "lessons": [39, 38] },
+    {
+      "name": "Sequence networks and fault analysis",
+      "lessons": [24, 22, 23, 25]
+    },
+    { "name": "Protection and circuit breakers", "lessons": [40, 41, 26] },
+    { "name": "System stability", "lessons": [42, 43] }
+  ]
+}

@@ -88,3 +88,45 @@ At constant γ, overlap grows from 12° to 17°. How must inverter firing angle 
 Why is DC attractive for long submarine cables?|No sustained AC charging current|Zero conductor loss|No converter stations|With a steady applied DC voltage the capacitive derivative C dv/dt vanishes after charging. Resistive losses remain.
 An ideal rectifier takes 80 MW at 0.8 displacement factor. Reactive demand?|60 Mvar|100 Mvar|20 Mvar|S₁ = 80/0.8 = 100 MVA. Q₁ = √(100² − 80²) = 60 Mvar.
 At fixed real power the displacement angle rises from 30° to 60°. Reactive demand becomes…|3×|√3×|2×|Q scales with tan φ. Divide √3 by 1/√3 to obtain 3.
+Which graph preserves the sequence of daily peaks?|Chronological load curve|Load duration curve|Annual energy total|Sorting leaves energy unchanged but removes the time of day and the order of ramps.
+A 50 MW unit produces 600 MWh per day. Capacity factor?|50%|25%|12%|Full output for 24 h is 1200 MWh. Divide 600 by 1200.
+A hydro plant has net head 50 m, flow 20 m³/s and efficiency 90%. Use g = 9.81 m/s² and water density 1000 kg/m³. Output?|8.829 MW|9.81 MW|88.29 MW|Multiply 1000 × 20 × 9.81 × 50 to obtain 9.81 MW of hydraulic power. Multiply by 0.9 for electrical output.
+Which branch carries every downstream tap current on a radial feeder?|First branch|Last branch|Each branch equally|Kirchhoff’s current law gives the sum of all downstream load currents at the source.
+A DC distributor has 0.2 Ω loop resistance per section and taps of 5 A then 10 A. End drop?|5 V|6 V|3 V|The first section carries 15 A and the second 10 A. Add 3 V and 2 V.
+A uniform resistive distributor is replaced by its total current at the end. How does loss change?|Triples|Doubles|Unchanged|The squared linear profile integrates to one third of the constant-current loss. Moving the full load to the end reverses that ratio.
+What directly changes when an ideal series capacitor is inserted?|Net series reactance|Conductor DC resistance|System frequency|Inductive and capacitive voltage drops subtract in the series path.
+A 10 MW load at 0.8 lagging reaches unity power factor. Required bank?|7.5 Mvar|2.5 Mvar|12.5 Mvar|The angle has tangent 0.75. Multiply by 10 MW to obtain the full reactive demand.
+A lossless link receives 25% series compensation. Maximum transfer rises by…|33.33%|25%|75%|Remaining reactance is 0.75X. Reciprocal scaling gives 1.333 times the original maximum.
+What is usually specified at a PV bus?|Real power and voltage magnitude|Both powers|Angle and reactive power|Excitation regulates voltage and the prime mover sets real injection. Reactive power and angle are solved.
+For a branch of j0.25 pu without taps, what is the mutual Y-bus entry?|+j4|−j4|+j0.25|Invert the branch impedance to get −j4, then negate that admittance for the mutual entry.
+A connected network has 1 slack, 3 PV and 6 PQ buses. Polar Newton system dimension?|15|18|12|There are 9 unknown angles and 6 unknown magnitudes, totaling 15.
+What distinguishes a Gauss–Seidel sweep?|Use of updated neighbors immediately|A Jacobian inversion|Constant load current|The updated voltage is inserted into subsequent bus equations during the same pass.
+A 1 pu slack feeds 0.5 pu real demand through j0.2 with q = 0. First flat-start voltage?|1 − j0.1|1 + j0.1|0.9|The load current estimate is 0.5. Subtract its j0.1 drop from one.
+With p = 0 and Xq = 0.16, what is the higher steady voltage for a 1 pu source?|0.8 pu|0.84 pu|0.6 pu|Solve e² − e + 0.16 = 0. The roots are 0.8 and 0.2. The first flat-start update of 0.84 has not converged.
+What does a Jacobian entry describe?|A local partial derivative|A line rating|An average energy cost|Each entry is the sensitivity of one equation to one state variable at the current estimate.
+For g = x² − 2 and x = 1, one Newton update gives…|1.5|2|0.5|The residual is −1 and slope 2. Subtract −1/2 from 1.
+For a lossless two-bus case with f fixed and e = 0.52, what is the derivative of e² − e + f² + Xq with respect to e?|0.04|1.04|−0.48|Differentiate to get 2e − 1. A value near zero warns of a sensitive correction.
+What is equal among unconstrained generators at lossless optimum?|Incremental cost|Total cost|Power output|A small transfer reduces cost until the slopes match.
+For C = 50 + 12P + 0.03P², find incremental cost at 100 MW.|18|15|1250|Differentiate to get 12 + 0.06P, then substitute 100.
+Incremental cost slopes are 0.04 and 0.02. How much of a 30 MW increase goes to the first free unit?|10 MW|15 MW|20 MW|Inverse slopes are 25 and 50. Unit 1 takes 25/75 of the increase.
+What does a positive incremental loss below one imply?|Penalty factor exceeds one|Penalty factor equals zero|Penalty factor is negative|Divide one by the positive fraction of incremental generation delivered.
+If incremental loss is 0.2 and terminal incremental cost is 24, delivered cost is…|30|28.8|19.2|The delivered fraction is 0.8. Divide 24 by 0.8.
+For PL = 0.001P₁² + 0.0004P₁P₂ at P₁ = 50, P₂ = 100 MW, find ∂PL/∂P₁.|0.14|0.09|0.24|Differentiate holding P₂ fixed. The terms are 0.002 × 50 and 0.0004 × 100.
+Which action restores nominal frequency after primary droop response?|Secondary reference adjustment|Inertia alone|Unchanged primary references|Droop requires a steady offset to sustain additional output. Secondary control changes the reference.
+A 100 MW machine has 5% droop on 50 Hz. Gain in MW/Hz?|40|20|2.5|Full-range change is 0.05 × 50 = 2.5 Hz. Divide 100 MW by 2.5 Hz.
+A 30 MW step meets gains of 80 and 60 MW/Hz and damping 10 MW/Hz. New frequency from 50 Hz?|49.8 Hz|49.786 Hz|50.2 Hz|Add the three gains to get 150 MW/Hz. The decrease is 30/150 = 0.2 Hz.
+Which variable does a generator AVR directly adjust through the exciter?|Field excitation|Prime mover fuel demand|Grid frequency reference|The voltage error drives excitation. The governor acts on mechanical input.
+A fixed shunt bank gives 10 Mvar at rated voltage. At 0.8 pu voltage it gives…|6.4 Mvar|8 Mvar|12.5 Mvar|For constant susceptance multiply rated output by 0.8².
+At 1 pu voltage and X = 0.15 pu, estimate the rise from 0.2 pu reactive injection.|0.03 pu|0.2 pu|0.75 pu|Use XQc/V = 0.15 × 0.2 / 1 = 0.03 pu.
+Which additional information distinguishes direction at the same RMS current?|Angle to a polarizing reference|A higher current scale|Frequency alone|Projection onto a reference axis retains the sign lost by a magnitude measurement.
+An 800/5 CT supplies 10 A secondary at a fault. Pickup is 2 A secondary. Multiple?|5|2|160|Both readings are already secondary quantities. Divide 10 by 2.
+At unchanged pickup multiple, TMS falls from 0.2 to 0.15. A 0.8 s operating time becomes…|0.6 s|0.4 s|1.067 s|The curve scales directly with TMS. Multiply 0.8 by 0.15/0.2.
+Which law underlies differential protection?|Kirchhoff’s current law|Faraday’s law alone|The swing equation|The phasor sum of all zone currents measures the net current entering an internal path.
+Two inward phasors are 5 A and −4.8 A. Differential magnitude?|0.2 A|4.9 A|9.8 A|Add signed phasors before taking magnitude. The average magnitude 4.9 A is the chosen restraint measure.
+A uniform bolted loop gives j12 Ω on a j30 Ω, 150 km route. Distance?|60 km|90 km|12 km|The impedance fraction is 12/30 = 0.4. Multiply by 150 km.
+What is the immediate consequence of positive accelerating power?|Positive angular acceleration|An instantaneous angle jump|Zero speed deviation forever|The swing equation relates power imbalance directly to the second derivative of angle.
+For Pmax = 2 pu and δ = 60°, find synchronizing slope in pu/rad.|1|1.732|2|Differentiate 2 sin δ to obtain 2 cos δ. At 60° this equals 1.
+With the same positive slope and base frequency, doubling H changes natural frequency by what factor?|1/√2|1/2|√2|Squared natural frequency is inversely proportional to H. Take the square root.
+Which horizontal coordinate is used in equal area analysis?|Electrical rotor angle|Time|Frequency|Multiplying the swing equation by relative speed converts the time integral into a power-angle integral.
+With zero transfer and Pm = 0.8 pu over an advance of 0.4 rad, the acceleration area is…|0.32 pu·rad|2 pu·rad|0.5 pu·rad|Multiply constant accelerating power by angular advance, 0.8 × 0.4 = 0.32.
+With zero transfer and unchanged curves, quadrupling H changes critical time by what factor?|2|4|1|The critical angle is unchanged and the time formula contains the square root of H.

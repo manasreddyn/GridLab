@@ -58,7 +58,7 @@ test("reject invalid imports and accept defaults", () =>
   }));
 test("topic structure and math", () => {
   const rows = readFileSync("content/topics.txt", "utf8").trim().split("\n");
-  assert.equal(rows.length, 30);
+  assert.equal(rows.length, 44);
   for (const r of rows) {
     const a = r.split("|");
     assert.equal(a.length, 9);
@@ -67,7 +67,7 @@ test("topic structure and math", () => {
     );
   }
   const qs = readFileSync("content/questions.txt", "utf8").trim().split("\n");
-  assert.equal(qs.length, 90);
+  assert.equal(qs.length, 132);
   qs.forEach((q) => assert.equal(q.split("|").length, 5));
 });
 test("level and uneven spans", () => {

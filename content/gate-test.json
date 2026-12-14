@@ -1,0 +1,131 @@
+[
+  {
+    "lesson": 30,
+    "type": "MCQ",
+    "marks": 1,
+    "prompt": "A station supplies 80 MW for 6 hours and 40 MW for the rest of the day. What is the daily load factor?",
+    "options": ["50%", "62.5%", "75%", "80%"],
+    "answer": "B",
+    "why": "Daily output is 480 + 720 = 1200 MWh. Divide the 50 MW average by the 80 MW peak."
+  },
+  {
+    "lesson": 3,
+    "type": "NAT",
+    "marks": 1,
+    "prompt": "A transformer has 0.12 pu reactance on 60 MVA. Find its per-unit reactance on 100 MVA at the same voltage base. Give two decimal places.",
+    "answer": "0.20",
+    "why": "Base impedance varies inversely with base MVA. The same physical reactance becomes 0.12 × 100/60 = 0.20 pu."
+  },
+  {
+    "lesson": 33,
+    "type": "MSQ",
+    "marks": 1,
+    "prompt": "A single series branch of impedance j0.25 pu connects buses 1 and 2. There are no shunts or other elements. Which statements hold for the unreduced Y-bus?",
+    "options": [
+      "Y₁₁ = −j4 pu",
+      "Y₁₂ = −j4 pu",
+      "Each row sums to zero",
+      "The matrix is invertible"
+    ],
+    "answer": "AC",
+    "why": "The series admittance is −j4, so each diagonal is −j4 and each off-diagonal is +j4. The zero row sums imply a zero eigenvalue."
+  },
+  {
+    "lesson": 34,
+    "type": "MCQ",
+    "marks": 1,
+    "prompt": "What does a Gauss–Seidel PQ-bus update use for a neighbouring bus already updated in the same sweep?",
+    "options": [
+      "Its flat-start voltage",
+      "Its previous sweep voltage",
+      "Its latest complex voltage",
+      "Its voltage magnitude alone"
+    ],
+    "answer": "C",
+    "why": "The new complex voltage is used as soon as it is available. Waiting until the whole sweep is complete gives the Jacobi method."
+  },
+  {
+    "lesson": 32,
+    "type": "NAT",
+    "marks": 2,
+    "prompt": "A 6 MW load moves from 0.8 lagging power factor to unity using shunt capacitors. Find the required capacitive rating in MVAr to one decimal place.",
+    "answer": "4.5",
+    "why": "Initially tan φ = 0.6/0.8 = 0.75. Unity power factor requires cancellation of all 6 × 0.75 = 4.5 MVAr."
+  },
+  {
+    "lesson": 37,
+    "type": "MCQ",
+    "marks": 2,
+    "prompt": "At an interior optimum, a generator has incremental cost 18 ₹/MWh and incremental transmission loss 0.10 MW/MW. What is the incremental delivered cost in ₹/MWh?",
+    "options": ["16.2", "18", "19.8", "20"],
+    "answer": "D",
+    "why": "One additional MW generated delivers 0.90 MW. Divide 18 by 0.90 to obtain 20 ₹/MWh."
+  },
+  {
+    "lesson": 38,
+    "type": "NAT",
+    "marks": 2,
+    "prompt": "A 50 Hz area has aggregate governor gain 180 MW/Hz and load damping 20 MW/Hz. Demand rises 50 MW. Find the steady frequency in Hz before secondary control, to two decimal places.",
+    "answer": "49.75",
+    "why": "The frequency change is −50/(180 + 20) = −0.25 Hz. Add this signed change to 50 Hz."
+  },
+  {
+    "lesson": 25,
+    "type": "MSQ",
+    "marks": 2,
+    "prompt": "For a bolted phase-a-to-ground fault with a finite zero-sequence return path, which relations hold at the fault for currents entering the fault?",
+    "options": [
+      "I₀ = I₁ = I₂",
+      "Iₐ = 3I₁",
+      "I₀ = 0 for every such fault",
+      "Vₐ = 0 at the fault"
+    ],
+    "answer": "ABD",
+    "why": "Only phase a carries fault current. The sequence transform gives Iₐ/3 for every component. Zero fault impedance forces the phase-a terminal voltage to zero."
+  },
+  {
+    "lesson": 16,
+    "type": "MCQ",
+    "marks": 1,
+    "prompt": "Which effect explains receiving-end voltage exceeding sending-end voltage on a lightly loaded AC line?",
+    "options": [
+      "Capacitive charging current through series inductance",
+      "Skin effect alone",
+      "Corona loss alone",
+      "Load current lagging by 90°"
+    ],
+    "answer": "A",
+    "why": "Charging current leads voltage. Multiplication by jX produces a negative in-phase drop, giving the Ferranti effect."
+  },
+  {
+    "lesson": 41,
+    "type": "NAT",
+    "marks": 2,
+    "prompt": "A uniform line has impedance 3 + j4 Ω per km. An ideal distance relay sees 36 + j48 Ω during a bolted three-phase fault. Ignore remote infeed and instrument errors. Find the distance in km.",
+    "answer": "12",
+    "why": "Divide measured impedance by impedance per kilometre. Both components have the same ratio, 36/3 = 48/4 = 12."
+  },
+  {
+    "lesson": 43,
+    "type": "MSQ",
+    "marks": 2,
+    "prompt": "A lossless single machine faces an infinite bus. During a fault electrical power falls to zero. The original power-angle curve returns at clearing. For fixed positive mechanical input below the transfer limit, what changes when inertia H doubles?",
+    "options": [
+      "Initial angular acceleration halves",
+      "Critical clearing angle doubles",
+      "Critical clearing time increases by a factor of √2",
+      "Pre-fault equilibrium angle halves"
+    ],
+    "answer": "AC",
+    "why": "The power-angle areas and equilibrium depend on power curves alone. Acceleration is proportional to 1/H. From rest, time to traverse a fixed angle scales as √H."
+  },
+  {
+    "lesson": 31,
+    "type": "MCQ",
+    "marks": 1,
+    "prompt": "Two taps on a radial DC feeder draw 15 A and 25 A. Each of the two successive sections has 0.1 Ω loop resistance. What is total copper loss?",
+    "options": ["85 W", "160 W", "222.5 W", "320 W"],
+    "answer": "C",
+    "why": "The upstream section carries 40 A and the downstream section carries 25 A. Total loss is 0.1 × (40² + 25²) = 222.5 W."
+  }
+]

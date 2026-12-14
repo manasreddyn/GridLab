@@ -1,3 +1,4 @@
+import { gateLabs } from "./gateModels.ts";
 import { additional } from "./additional.ts";
 type Values = Record<string, number>;
 type Field = [string, number, number, number, number, string[]?];
@@ -152,6 +153,7 @@ export const models: Model[] = [
     solve: performance,
   },
   ...additional,
+  ...gateLabs,
 ];
 export const defaults = (i: number) => models[i].fields.map((f) => f[4]);
 export const valid = (i: number, x: number[]) =>

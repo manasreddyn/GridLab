@@ -365,3 +365,160 @@ Apply firing delay|Shifting the entire ideal pulse train by α shifts its fundam
 Compute fundamental reactive demand|Resolve fundamental apparent power along the quadrature direction. Divide by real power when it is nonzero. The tangent relation uses the signed power and displacement angle under a consistent AC convention.|S_1=\sqrt3 V_{LL}I_1|Q_1=S_1\sin\alpha,\quad P=S_1\cos\alpha|Q_1/P=\tan\alpha
 Include distortion|True apparent power uses total RMS current. Divide the fundamental current by that total to find the distortion factor for this ideal waveform.|\mathrm{PF}=\frac{P}{\sqrt3 V_{LL}I_{\rm rms}}|\mathrm{PF}=\frac{I_1}{I_{\rm rms}}\cos\alpha|\frac{I_1}{I_{\rm rms}}=\frac{\sqrt6/\pi}{\sqrt{2/3}}=\frac3\pi|\mathrm{PF}=\frac3\pi\cos\alpha
 At zero firing delay the fundamental reactive power is zero, yet the ideal six-pulse waveform has a true power factor of only about 0.955. The lab reports fundamental reactive demand and does not model filters, overlap or harmonic losses.
+
+Generation and Load Curves
+Installed capacity and energy conversion
+The electrical rating sets a reference power under stated conditions. A plant may be available but scheduled below that rating because demand is low or another generator has a lower incremental cost. Availability therefore cannot be inferred from capacity factor alone.
+For hydro generation each kilogram falling through net head H releases gH joules of potential energy. Flow F in cubic metres per second moves ρF kilograms each second. Multiplying by turbine and generator efficiency gives electrical output. This distinguishes an input resource constraint from a demand constraint.
+From resource power to load and capacity factors
+Follow the energy|Use mass flow and gravitational potential energy. Take net head after hydraulic losses and efficiency η for the remaining conversion stages.|\dot m=\rho F|P_e=\eta\dot m gH=\eta\rho FgH
+Integrate the schedule|For piecewise constant output sum rectangular areas. The interval lengths must cover the whole observation period, including outages.|T=\sum_i t_i,\quad E=\sum_i P_i t_i
+Replace with constant power|Equate the actual area to the area of a rectangle spanning T. Normalize by the largest measured value.|P_{\rm avg}=E/T|L_f=E/(TP_{\rm peak})
+Change the denominator|Multiply and divide by the same positive peak demand. This separates how level the output was from how close the peak came to rating.|C_f=\frac E{TP_{\rm rated}}|C_f=L_f\frac{P_{\rm peak}}{P_{\rm rated}}
+If the observed peak is below rating, capacity factor must be smaller than load factor. For constant positive output the load factor is one.
+
+Radial Distribution and Feeder Losses
+Current distribution along a continuous load
+Traditionally a feeder transfers power to a distribution point, a distributor supplies multiple taps, and service mains connect individual consumers. The same physical circuit can combine these functions. Choosing the correct current profile matters more to a calculation than its name.
+For many small identical taps a uniform current density is a convenient approximation. The section current then falls linearly from the sending end to zero. Voltage drop depends on the integral of this line, whereas loss depends on the integral of its square. The two quantities therefore have different equivalent concentrated-load positions.
+Uniform distributor voltage drop and loss
+Cut the distributor|Let L be route length, w the in-phase current per metre per phase and r resistance per metre. At position x only the length beyond x needs supply.|I_0=wL,\quad I(x)=w(L-x)
+Integrate series drops|An element dx has resistance r dx. Integrate the drop from source to end under the resistive approximation.|\Delta V=rw\int_0^L(L-x)\,dx|\Delta V=rwL^2/2=I_0R/2
+Integrate heating|Set R equal to total per-phase resistance. Each element loses power according to its local squared current.|P_{\rm ph}=rw^2\int_0^L(L-x)^2dx|P_{\rm ph}=rw^2L^3/3=I_0^2R/3
+Compare with an end load|Placing all current at the far terminal would give constant current throughout. Divide each distributed result by that reference.|\Delta V/\Delta V_{\rm end}=1/2|P_{\rm ph}/P_{\rm ph,end}=1/3
+The midpoint equivalent reproduces voltage drop. It would predict half the concentrated loss rather than the correct one third.
+
+Series and Shunt Compensation
+Two independent design calculations
+In a lossless line the receiving voltage can be taken as reference. The real component of the received current determines real transfer. Dividing the voltage difference by an imaginary impedance rotates it by a quarter cycle, turning the sine component of sending voltage into that real current.
+At the load, complex powers add directly. A lossless shunt bank contributes a negative imaginary term without altering real demand. Reduced reactive current frees upstream capacity. Equipment ratings, resonance and voltage limits still constrain practical compensation.
+Transfer angle and capacitor rating
+Form the series impedance|Let k be the fraction of inductive reactance canceled at nominal frequency. Restrict k to less than one.|k=X_C/X_L,\quad X_e=(1-k)X_L
+Resolve current|Use phase magnitudes E and V with the receiving phase as reference. Divide the sending minus receiving voltage by jXe.|I=(Ee^{j\delta}-V)/(jX_e)|\Re I=E\sin\delta/X_e
+Convert to line quantities|Multiply by three times receiving phase voltage. Express each phase magnitude as its line magnitude divided by √3.|P=3VE\sin\delta/X_e|P=V_s V_r\sin\delta/X_e|P_{\max,k}/P_{\max,0}=1/(1-k)
+Balance reactive demand|At fixed real power subtract the desired reactive component from the initial one. For a star bank each capacitor sees phase voltage.|Q_c=P_L(\tan\phi_1-\tan\phi_2)|Q_c=3\omega C_Y(V_r/\sqrt3)^2|C_Y=Q_c/(\omega V_r^2)
+With zero compensation the original transfer equation returns. A delta bank needs one third of the star capacitance per branch for the same total kvar because each capacitor sees full line voltage.
+
+Bus Admittance and Load Flow
+Which variables are solved at each bus?
+At a PQ bus both voltage magnitude and angle must adjust until the specified real and reactive injections match. A PV generator uses excitation to hold voltage magnitude, so reactive output is an outcome. If it violates a limit, the constrained value becomes specified and the bus is commonly solved as PQ.
+The state of a connected network with one slack has one unknown angle at every other bus. Only PQ buses contribute unknown voltage magnitudes in the standard polar formulation. This count determines the size of the Newton system.
+From nodal currents to the power equations
+Stamp one ordinary branch|For a series branch with no tap, sum current leaving bus i. A local shunt yi goes to the reference node.|I_i=y_iV_i+\sum_{j\ne i}y_{ij}(V_i-V_j)|Y_{ii}=y_i+\sum_{j\ne i}y_{ij},\quad Y_{ij}=-y_{ij}
+Conjugate the current|Write the bus magnitude as U and let θij be the difference of voltage angles. Write Yij = Gij + jBij.|S_i=V_i\sum_j Y_{ij}^*V_j^*|S_i=U_i\sum_j U_j(G_{ij}-jB_{ij})e^{j\theta_{ij}}
+Separate real power|Expand the exponential into sine and cosine. The product of the two imaginary terms contributes a positive sine term.|p_{ij}=G_{ij}\cos\theta_{ij}+B_{ij}\sin\theta_{ij}|P_i=U_i\sum_j U_jp_{ij}
+Separate reactive power|Collect the imaginary parts. The diagonal term contains minus the self susceptance because the angle difference there is zero.|q_{ij}=G_{ij}\sin\theta_{ij}-B_{ij}\cos\theta_{ij}|Q_i=U_i\sum_j U_jq_{ij}
+Count mismatches|Use real equations at every nonslack bus and reactive equations only at PQ buses. Each mismatch is specified minus calculated power.|n_{\rm eq}=n-1+n_{PQ}|\Delta P_i=P_i^{sp}-P_i,\quad\Delta Q_i=Q_i^{sp}-Q_i
+For equal bus phasors and no shunts, every branch current vanishes. A nonzero row sum in an ordinary tap-free network should equal the local shunt admittance.
+
+Gauss–Seidel Load Flow
+Updating generator buses
+A PV bus needs an estimate of reactive injection before the usual current update. Compute it from the current bus voltages, form a trial complex voltage, then rescale to the specified magnitude while preserving the new angle. If the required Q exceeds capability, fix Q at the active limit and allow magnitude to move.
+Convergence depends on loading, network coupling, ordering and initialization. A relaxation factor scales each voltage correction. A factor above one can accelerate a slowly converging case but may also amplify errors. Convergence of one example gives no universal guarantee.
+Sequential voltage updates and the exact two-bus solution
+Isolate the diagonal|With specified net injection S, solve the nodal equation for the self voltage while retaining the remaining bus terms.|S_i^*/V_i^*=Y_{ii}V_i+N_i|V_i=(S_i^*/V_i^*-N_i)/Y_{ii}
+Use the latest neighbors|For sweep k+1, place corrected lower-index buses in the first sum and untouched buses in the second.|N_i=\sum_{j<i}Y_{ij}V_j^{k+1}+\sum_{j>i}Y_{ij}V_j^k|V_i^{k+1}=\frac{S_i^*/(V_i^k)^*-N_i}{Y_{ii}}
+Reduce to one load|For source 1 and impedance jX use positive consumption p and q. Multiply the fixed-point equation by conjugate V.|V=1-\frac{Xq+jXp}{V^*}|\lvert V\rvert^2=V^*-Xq-jXp
+Solve in rectangular form|Put V = e + jf. The left side is real. The imaginary part on the right must vanish and the real part gives a quadratic.|f=-Xp,\quad e^2-e+f^2+Xq=0|e=\frac{1+\sqrt{1-4(f^2+Xq)}}2
+The plus sign approaches the slack voltage at zero demand. A negative discriminant rules out a steady solution in this simplified network.
+
+Newton–Raphson Load Flow
+The four polar Jacobian blocks
+The upper blocks contain derivatives of real injections with respect to angles and magnitudes. The lower blocks do the same for reactive injections. Separate rows and columns are omitted for prescribed quantities. At a generator with fixed voltage, the calculated reactive output remains available for limit checks.
+Near a voltage limit the Jacobian can become ill-conditioned. A large correction may result from a small mismatch. This is a property of the local sensitivity as well as the numerical formulation. Solvers usually factor the matrix and solve for a correction directly rather than forming a dense inverse.
+Taylor expansion and rectangular Newton corrections
+Expand the injection equations|Retain the linear term of the Taylor series around the current estimate. Each coefficient is a partial derivative.|F(x+h)\approx F(x)+Jh|J_{mn}=\partial F_m/\partial x_n
+Match the specification|Require the predicted injection to equal specified injection. In polar coordinates the four blocks correspond to the two types of power and state.|Jh=F^{sp}-F(x)|J=\begin{pmatrix}P_\theta&P_U\\Q_\theta&Q_U\end{pmatrix}
+Write the two-bus balances|Take V = e + jf and multiply the consumption equation by X. Move all terms to the left to define a zero residual g.|g_1=f+Xp|g_2=e^2-e+f^2+Xq
+Differentiate the residual|Use state order e then f. The first row gives the imaginary correction immediately. Substitute into the second row and solve.|J_g=\begin{pmatrix}0&1\\2e-1&2f\end{pmatrix}|J_g h=-g,\quad h_f=-g_1|h_e=\frac{-g_2-2fh_f}{2e-1}
+At e = 0.5 the determinant vanishes. This is where the two real roots coalesce when the operating point lies on the quadratic boundary.
+
+Economic Dispatch without Losses
+Optimality and feasible limits
+For positive quadratic coefficients the marginal cost increases with generation. The second derivative of the total cost along a lossless transfer is positive, which makes the stationary allocation a minimum. Linear cost segments can instead lead to several equally good allocations.
+At the lower bound a generator can only increase output. Its incremental cost must be at least the common marginal cost, or it would be profitable to increase it. At an upper bound this inequality reverses. If total demand lies outside the sum of the feasible ranges, no dispatch can satisfy balance.
+Lagrange multiplier and participation factors
+Write the constrained objective|For a fixed set of generators add the balance constraint with multiplier λ.|\mathcal L=\sum_i C_i+\lambda(P_D-\sum_iP_i)
+Differentiate free outputs|Set each partial derivative to zero. Solve the marginal cost equation for output.|\partial_{P_i}\mathcal L=b_i+2c_iP_i-\lambda=0|P_i=(\lambda-b_i)/(2c_i)
+Enforce balance|Sum the free outputs. Subtract any fixed-limit generation from demand first to obtain remaining demand D.|\lambda\sum_i\frac1{2c_i}=D+\sum_i\frac{b_i}{2c_i}|\lambda=\frac{D+\sum_i b_i/(2c_i)}{\sum_i1/(2c_i)}
+Find incremental sharing|Differentiate the expression for λ and substitute into each output derivative while the set of free units stays fixed.|\frac{dP_i}{dD}=\frac{1/(2c_i)}{\sum_j1/(2c_j)}
+The participation factors sum to one. A flatter marginal cost curve receives more of an additional MW until a bound is reached.
+
+Economic Dispatch with Transmission Losses
+Why a dispatch calculation becomes iterative
+Quadratic loss coefficients approximate real losses due to current flowing through resistance. Cross terms arise because flows from different generators share network branches. With nonzero off-diagonal elements, each plant’s marginal loss depends on other outputs as well as its own.
+The optimum must meet two conditions at once. Corrected marginal prices must agree and total generation must cover the resulting loss. Updating generation changes the loss, so solving the lossless problem and simply adding the old losses once generally leaves an error.
+Penalty factors and a two-generator solution
+Include losses in balance|Use positive demand and loss. Write the constraint so that a positive increment in demand increases the optimized cost.|\mathcal L=\sum_iC_i+\lambda(P_D+P_L-\sum_iP_i)
+Differentiate each free unit|Let li be the derivative of loss with respect to output i. Rearrange the stationarity equation to express the cost of delivered power.|C_i'+\lambda(l_i-1)=0|\lambda=C_i'/(1-l_i)
+Differentiate the quadratic|For a symmetric matrix each cross term appears twice. If only the first diagonal coefficient B remains, unit 2 has zero incremental loss.|l_i=2\sum_j B_{ij}P_j|l_1=2BP_1,\quad l_2=0
+Eliminate the second generator|Use the load balance and equate corrected costs. The laboratory solves this scalar equation by bisection for its positive feasible range.|P_2=P_D+BP_1^2-P_1|\frac{10+0.04P_1}{1-2BP_1}=14+0.02P_2
+At B = 0 the equation reduces to the lossless solution. Reconstruct P₁ + P₂ − PL to verify that the delivered power equals demand.
+
+Frequency Control and Governor Droop
+Time scales and reserves
+Inertia affects the initial rate of frequency change before turbine power can respond. Primary droop determines a new balance if reserves are sufficient. The static calculation cannot predict the lowest transient frequency because that depends on governor and turbine delays as well as stored energy.
+Secondary regulation changes the speed changer or equivalent power reference. At nominal frequency the additional input must come from this shifted reference. In a single area with frequency restored, the load damping term disappears and the entire permanent demand increase must be supplied by generation.
+Parallel governor response
+Convert droop|For rated power Pr, nominal frequency f₀ and fractional droop r, define the full-range frequency change.|\Delta f_{\rm range}=rf_0|R=rf_0/P_r,\quad K=1/R
+Sum primary responses|With unchanged references and no saturation, every governor sees the same frequency deviation.|\Delta P_m=-\sum_i K_i\Delta f
+Balance demand|The change of electrical demand includes both the independent step and the frequency-sensitive component.|-\sum_i K_i\Delta f=\Delta P_D+D\Delta f|\Delta f=-\Delta P_D/(D+\sum_iK_i)
+Recover unit sharing|Insert the deviation into each governor law. Divide responses of two unsaturated units to cancel the common denominator.|\Delta P_{mi}=\frac{K_i\Delta P_D}{D+\sum_j K_j}|\Delta P_{m1}/\Delta P_{m2}=K_1/K_2
+With zero damping the sum of governor increments equals the demand step. With positive damping and a falling frequency, part of that step is offset by reduced load.
+
+Voltage Control and Reactive Power
+The role of network strength
+A strong source has small equivalent impedance, so a given reactive change produces a small voltage change. A weak source is more sensitive. In a lossless approximation sensitivities can be estimated by dividing the connecting reactance by the local voltage.
+A positive reactive injection near a load changes flows throughout the network. The scalar relationship below is a single-feeder approximation with one regulated sending point. Multiple controllers, transformer taps and switching deadbands require a coordinated network calculation.
+First-order voltage sensitivity
+Choose receiving voltage as reference|Write load power in per unit and conjugate the current relation. Let Q denote net lagging demand.|S=VI^*=P+jQ,\quad I=(P-jQ)/V
+Expand the series drop|Separate voltage components parallel and perpendicular to the reference.|ZI=a+jb|a=(RP+XQ)/V|b=(XP-RQ)/V
+Linearize magnitude|Divide the exact magnitude by V and expand the square root. Products of small quantities are second order.|V_s^2=(V+a)^2+b^2|V_s\approx V+a
+Compare injection cases|Take V near nominal V₀ in the denominator. Subtract the estimated uncompensated receiving voltage from the compensated value.|V_r\approx V_s-\frac{RP+X(Q_L-Q_c)}{V_0}|\partial V_r/\partial Q_c\approx X/V_0
+With X equal to zero the first-order sensitivity to reactive support vanishes. Quadrature drop can still alter the exact magnitude through its square.
+
+Overcurrent and Directional Protection
+Selectivity and operating time
+A primary element covers its intended section. Backup protection covers a wider region when the primary action fails. Their time separation is evaluated at the same physical fault, which may give different measured multiples at the two locations.
+Current transformers express primary amperes on a secondary scale. Consistent ratios cancel in the pickup multiple. A phase reference, however, must preserve polarity as well as magnitude. Reversing the reference can reverse the sign of the directional comparison.
+Normalized time and ideal directional comparison
+Refer currents consistently|Take current transformer ratio n equal to primary divided by secondary. Convert the actual current and pickup to the same side.|M=\frac{I_{\rm pri}/n}{I_{p,\rm pri}/n}=\frac{I_{\rm pri}}{I_{p,\rm pri}}
+Apply the standard curve|The coefficients are specified by the curve family. Divide the operating times for two multiples at fixed TMS to remove the scale.|t(M)=\frac{0.14\,TMS}{M^{0.02}-1}|\frac{t_2}{t_1}=\frac{M_1^{0.02}-1}{M_2^{0.02}-1}
+Examine the pickup limit|Write a power as an exponential and use its first-order expansion when M approaches one from above.|M^{0.02}=e^{0.02\ln M}\approx1+0.02\ln M|t\approx7\,TMS/\ln M
+Project the phasor|Rotate the normalized current phasor into the desired reference frame and retain the real part. A half-turn reverses its sign.|D=\Re(e^{j\theta}e^{-j\theta_m})|D=\cos(\theta-\theta_m)|D(\theta+\pi)=-D(\theta)
+At twice the time multiplier the theoretical operating time doubles. At the boundary 90° from maximum response, the ideal directional projection is zero.
+
+Differential and Distance Protection
+Reference conventions and fault loops
+The zone boundaries are the measuring locations. An external disturbance can produce very high through current and nearly zero ideal differential current. The direction assigned to each current matters before the vector sum is formed. Adding magnitudes instead would give a large value even for perfect balance.
+A distance element is local in the sense that its basic calculation uses voltage and current at the measuring terminal. The simple phase loop below assumes identical phase series impedances with mutual effects included in the sequence impedance. Earth loops need additional zero-sequence information.
+Current mismatch and line fraction
+Apply charge conservation|Let I₁ and I₂ point into the zone. In the absence of shunt current a through current enters at one side and leaves at the other.|I_1=I,\quad I_2=-I|I_d=\lvert I-I\rvert=0
+Include a magnitude error|Let the second phasor have relative magnitude error ε with unchanged angle and ε greater than minus one.|I_2=-(1+\epsilon)I|I_d=\lvert\epsilon I\rvert|I_r=(1+\epsilon/2)\lvert I\rvert
+Form a phase loop|Use full-route impedance Z and fraction m. At a bolted phase-to-phase fault the two endpoint potentials coincide at Vf.|V_b=V_f+mZI_b|V_c=V_f+mZI_c
+Eliminate the common voltage|Subtract the equations and divide by nonzero loop current to isolate the apparent impedance.|V_b-V_c=mZ(I_b-I_c)|Z_{\rm app}=\frac{V_b-V_c}{I_b-I_c}=mZ
+An end-of-line bolted fault gives the full route impedance under these assumptions. Equal inward currents in phase add, while equal opposed currents cancel.
+
+Rotor Angle Stability and the Swing Equation
+From rotor mechanics to per-unit dynamics
+The infinite bus represents a network large enough that the single machine’s motion has negligible effect on its reference frequency and voltage. The rotor angle is measured in a synchronously rotating frame. A constant nonzero angle is compatible with exactly synchronous speed.
+A power imbalance changes speed first. The angle is the integral of that speed deviation. Consequently rotor angle cannot jump when electrical output changes suddenly, and an accelerating rotor may continue to advance after the electrical output has recovered.
+Inertia constant and linearized swing motion
+Start with torque|Let J be mechanical inertia, ωm shaft speed and ωms synchronous mechanical speed. Multiply the torque equation by speed to form accelerating power.|J\dot\omega_m=T_m-T_e|P_a=J\omega_m\dot\omega_m
+Change coordinates|Use p pole pairs and electrical synchronous speed ωs. Near synchronous operation replace shaft speed in the power coefficient by ωms.|\dot\delta=p(\omega_m-\omega_{ms})|\ddot\delta=p\dot\omega_m,\quad\omega_s=p\omega_{ms}
+Normalize energy|Divide accelerating power by base Sb and use the definition of the inertia constant.|H=J\omega_{ms}^2/(2S_b)|P_a/S_b\approx\frac{2H}{\omega_s}\ddot\delta
+Linearize electrical power|With x a small displacement from equilibrium use the first-order sine expansion. Subtract the equilibrium balance in per unit.|P_m=P_{\max}\sin\delta_0|K_s=P_{\max}\cos\delta_0|\frac{2H}{\omega_s}\ddot x+K_sx=0
+Read the oscillation frequency|For positive slope compare with the undamped harmonic oscillator. Convert radians per second to cycles per second.|\omega_n=\sqrt{\omega_sK_s/(2H)}|f_n=\omega_n/(2\pi)
+Increasing inertia reduces acceleration for the same power deficit. At the peak of the sine curve the linear synchronizing coefficient vanishes, so the small-signal frequency approaches zero.
+
+Equal Area Criterion
+Energy in a rotating reference frame
+The swing equation has a useful first integral. Multiplying angular acceleration by angular speed converts it to the time derivative of half the squared speed. On the other side speed times a time increment becomes an angle increment. This eliminates time from the energy comparison.
+At a normal stable first maximum, speed deviation returns to zero before the unstable equilibrium. At the critical boundary the trajectory approaches that equilibrium with vanishing speed. Damping, turbine response, excitation changes and interactions between many machines require a more detailed study.
+Critical angle and time for zero transfer and full restoration
+Integrate the swing equation|Use constant M = 2H/ωs and start at zero relative speed. Multiply both sides by angular speed and integrate.|M\ddot\delta\dot\delta=(P_m-P_e)\dot\delta|\tfrac12 M\dot\delta^2=\int_{\delta_0}^{\delta}(P_m-P_e)\,du
+Compute the acceleration area|With zero electrical transfer, accelerating power is constant up to angle δc. The original equilibrium lies on the rising branch.|\delta_0=\arcsin(P_m/P_{\max})|A_a=P_m(\delta_c-\delta_0)
+Compute available deceleration|For full restoration the upper equilibrium is π minus the initial angle. Integrate the sine curve less the mechanical input.|\delta_u=\pi-\delta_0|A_e=P_{\max}(\cos\delta_c-\cos\delta_u)|A_d=A_e-P_m(\delta_u-\delta_c)
+Equate and cancel|Set the limiting areas equal. The terms involving mechanical input times δc cancel on both sides.|P_m(\delta_u-\delta_0)=P_{\max}(\cos\delta_c-\cos\delta_u)|\cos\delta_c=\cos\delta_u+\frac{P_m}{P_{\max}}(\delta_u-\delta_0)
+Recover time|Integrate the constant acceleration twice from rest during the zero-transfer interval. Use electrical radians throughout.|\delta_c-\delta_0=\frac{\omega_sP_m}{4H}t_c^2|t_c=\sqrt{\frac{4H(\delta_c-\delta_0)}{\omega_sP_m}}
+As mechanical demand approaches the transfer peak the two equilibrium angles approach one another. Both the angular margin and the available acceleration time shrink.

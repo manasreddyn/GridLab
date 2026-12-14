@@ -1,7 +1,7 @@
 import raw from "./content/topics.txt?raw";
 import qs from "./content/questions.txt?raw";
 import nmit from "./content/nmit.json";
-import gate from "./content/gate-v1.json";
+import gate from "./content/gate-2027.json";
 import extended from "./content/extended.json";
 export const topics = raw
   .trim()
@@ -26,19 +26,12 @@ export const books = [
 export const labFor = (i: number) =>
   [
     0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 6, 7, 8, 11, 9,
-    8, 8, 10, 10, 10,
+    8, 8, 10, 10, 10, 12, 13, 14, 15, 15, 15, 16, 16, 17, 18, 19, 20, 21, 21,
   ][i];
 export const unitFor = (i: number) =>
   i < 14 ? 1 : i < 18 ? 2 : i < 22 ? 3 : i < 27 ? 4 : 5;
-const gateLessons: Record<number, number[]> = {
-  1: [4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
-  2: [15, 16, 17],
-  3: [3],
-  8: [24],
-  9: [22, 23, 25],
-  10: [26],
-};
-export const gateMap = [...new Set(Object.values(gateLessons).flat())];
+export const gateMap = gate.groups.flatMap((g) => g.lessons);
+export { gate };
 type Unit = { name: string; sections: [string, (string | number)[]][] };
 const units: Unit[] = [];
 const lessonGroups = [
@@ -54,6 +47,7 @@ const lessonGroups = [
   [25],
   [27, 28, 29],
 ];
+export const nmitMap = lessonGroups.flat().sort((a, b) => a - b);
 export const syllabus: Record<number, string[]> = {};
 let section = 0;
 for (const [key, items] of Object.entries(nmit)) {
@@ -67,9 +61,9 @@ for (const [key, items] of Object.entries(nmit)) {
 }
 export const curricula: Unit[][] = [
   units,
-  gate["Power Systems"].map((name, i) => ({
+  gate.groups.map(({ name, lessons }) => ({
     name,
-    sections: [["", gateLessons[i] ?? [name]]],
+    sections: [["", lessons]],
   })),
   Object.entries(extended).map(([name, list]) => ({
     name,
@@ -91,6 +85,7 @@ export const fresh = {
   answers: {} as Record<number, boolean>,
   course: 0,
   last: -1,
+  lastGate: -1,
   theme: "light",
   notes: {} as Record<number, string>,
   saved: [] as { id: number; x: number[] }[],

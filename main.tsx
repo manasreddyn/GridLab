@@ -1,6 +1,17 @@
+import GateTest from "./GateTest";
+function GateLink() {
+  return (
+    <Row
+      href="gate-test"
+      title="GATE Power Systems mini-test"
+      sub="20 minutes · 12 original questions · MCQ, MSQ and NAT"
+      icon={<Activity />}
+    />
+  );
+}
 import { study } from "./data";
 import ExperimentView, { preset } from "./ExperimentView";
-import { unitFor, syllabus } from "./data";
+import { unitFor, syllabus, nmitMap, gate } from "./data";
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { get, set } from "idb-keyval";
@@ -67,6 +78,7 @@ const paths = [
   "saved",
   "lab",
   "search",
+  "gate-test",
 ];
 const go = (url: string) => (location.hash = url);
 function Row({
@@ -106,13 +118,13 @@ function App({ initial }: { initial: State }) {
     dark = s.theme === "dark",
     c = s.course;
   const appTheme = () => change({ theme: dark ? "light" : "dark" });
-  const missing = topics.findIndex((_, j) => !s.done.includes(j)),
-    next =
-      s.last >= 0 && !s.done.includes(s.last)
-        ? s.last
-        : topics.findIndex((_, j) => j > s.last && !s.done.includes(j)) >= 0
-          ? topics.findIndex((_, j) => j > s.last && !s.done.includes(j))
-          : Math.max(missing, 0);
+  const track = c === 1 ? gateMap : nmitMap,
+    last = c === 1 ? s.lastGate : s.last;
+  const remaining = track.filter((id) => !s.done.includes(id));
+  const next =
+    remaining.find((id) => track.indexOf(id) >= track.indexOf(last)) ??
+    remaining[0] ??
+    track[0];
   useEffect(() => {
     function load() {
       route(location.hash);
@@ -135,7 +147,12 @@ function App({ initial }: { initial: State }) {
     };
   }, []);
   useEffect(() => {
-    if (path === "topics" && topics[i]) change({ last: i });
+    if (path === "topics" && topics[i])
+      change(
+        i >= 30 || (c === 1 && gateMap.includes(i))
+          ? { lastGate: i }
+          : { last: i },
+      );
   }, [hash]);
   useEffect(() => {
     document.documentElement.dataset.theme = s.theme;
@@ -227,11 +244,28 @@ function App({ initial }: { initial: State }) {
             {
               [
                 "22EE52 · 3 credits · 39 hours · 5 units",
-                "Power Systems · Study mapping v1 from the supplied outline",
+                "GATE 2027 · EE Section 6 · Power Systems",
                 "Additional engineering topics beyond the exam syllabi",
               ][c]
             }
           </p>
+        )}
+        {c === 1 && (
+          <>
+            <p>
+              {track.length - remaining.length} of {track.length} lessons
+              complete ·{" "}
+              <a
+                className="link"
+                href={gate.source}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Official EE syllabus ↗
+              </a>
+            </p>
+            <GateLink />
+          </>
         )}
         {curricula[c].map(({ name, sections }, j) => {
           const ids = sections
@@ -242,9 +276,7 @@ function App({ initial }: { initial: State }) {
           return (
             <details
               key={j}
-              open={
-                !home && c === 0 && j === unitFor(s.last) - 1 ? true : undefined
-              }
+              open={!home && c !== 2 && ids.includes(last) ? true : undefined}
             >
               <summary>
                 <span className="disc">
@@ -365,11 +397,12 @@ function App({ initial }: { initial: State }) {
                       (v) => typeof v === "number" && s.done.includes(v),
                     ).length
                   }
-                  /{ids.length} including planned topics
+                  /{ids.length}
+                  {j === 2 ? " including planned topics" : ""}
                 </p>
               );
             })}
-            <h3>{missing === -1 ? "Review a topic" : "Recommended next"}</h3>
+            <h3>{!remaining.length ? "Review a topic" : "Recommended next"}</h3>
             {topicRow(next)}
             <h3>Practice by topic</h3>
             {topics.map(([name], j) => {
@@ -430,15 +463,19 @@ function App({ initial }: { initial: State }) {
     const [title, obj, analogy, theory, ...body] = topics[i],
       lab = labFor(i),
       finished = s.done.includes(i);
+    const seq = i >= 30 || (c === 1 && gateMap.includes(i)) ? gateMap : nmitMap,
+      pos = seq.indexOf(i),
+      following = seq[pos + 1];
     const prereq = [
       -1, 0, 1, 2, 0, 4, 5, 6, 7, 8, 7, 0, 11, 12, 13, 14, 15, 16, 0, 18, 11,
-      11, 3, 22, 1, 24, 22, 2, 27, 28,
+      11, 3, 22, 1, 24, 22, 2, 27, 28, -1, 1, 2, 3, 33, 34, 30, 36, 30, 32, 25,
+      40, 1, 42,
     ][i];
     return (
       <>
         <div className="bar">
           <a href="#curriculum">
-            ← Curriculum · Lesson {i + 1} of {topics.length}
+            ← Curriculum · Lesson {pos + 1} of {seq.length}
           </a>
           {star("t" + i)}
         </div>
@@ -541,10 +578,27 @@ function App({ initial }: { initial: State }) {
             <ChevronDown />
           </summary>
           <p>
-            Original GridLab lesson · NMIT 22EE52 · Unit {unitFor(i)}
-            {gateMap.includes(i) ? " · GATE study mapping" : ""}
+            Original GridLab lesson{" "}
+            {syllabus[i] && <>· NMIT 22EE52 · Unit {unitFor(i)}</>}
+            {gateMap.includes(i) ? (
+              <a
+                className="link"
+                href={gate.source}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {" "}
+                · GATE 2027 EE §6 ↗
+              </a>
+            ) : (
+              ""
+            )}
           </p>
-          <p>Section syllabus · {syllabus[i].join(" · ")} </p>
+          <p>
+            {seq === gateMap
+              ? gate.groups.find((g) => g.lessons.includes(i))?.name
+              : syllabus[i].join(" · ")}
+          </p>
           <p>
             Suggested index terms · {title},{" "}
             {[
@@ -583,9 +637,11 @@ function App({ initial }: { initial: State }) {
             {finished ? "Completed · Undo" : "Mark complete"}
           </button>
           <a
-            href={i === topics.length - 1 ? "#progress" : "#topics/" + (i + 1)}
+            href={
+              following === undefined ? "#progress" : "#topics/" + following
+            }
           >
-            {i === topics.length - 1 ? "Progress" : "Next lesson"} →
+            {following === undefined ? "Progress" : "Next lesson"} →
           </a>
         </div>
       </>
@@ -597,13 +653,19 @@ function App({ initial }: { initial: State }) {
         <>
           <section className="hero">
             <Mascot />
-            <h1>Learn power systems</h1>
-            <p>Explore the theory, run simulations, and practice problems.</p>
+            <h1>
+              {c === 1 ? "GATE EE · Power Systems" : "Learn power systems"}
+            </h1>
+            <p>
+              {c === 1
+                ? "GATE 2027 · Section 6 · " + track.length + " lessons"
+                : "Explore the theory, run simulations, and practice problems."}
+            </p>
             <div className="flex">
               <a className="btn solid" href={"#topics/" + next}>
-                {s.last < 0
+                {last < 0
                   ? "Start learning"
-                  : missing < 0
+                  : !remaining.length
                     ? "Review lessons"
                     : "Continue learning"}{" "}
                 <ArrowRight />
@@ -613,10 +675,10 @@ function App({ initial }: { initial: State }) {
                 Open lab
               </a>
             </div>
-            {s.last >= 0 && (
+            {last >= 0 && (
               <small>
-                Unit {unitFor(next)} · {topics[next][0]} · {s.done.length}/
-                {topics.length} completed
+                {topics[next][0]} · {track.length - remaining.length}/
+                {track.length} completed
               </small>
             )}
           </section>
@@ -624,6 +686,7 @@ function App({ initial }: { initial: State }) {
           <section className="block">{progress()}</section>
         </>
       );
+    if (path === "gate-test") return <GateTest />;
     if (path === "curriculum") return curriculum();
     if (path === "topics" && topics[i]) return lesson();
     if (path === "progress") return progress();
@@ -747,7 +810,13 @@ function App({ initial }: { initial: State }) {
           .split(/\s+/)
           .every((term) => t.toLowerCase().includes(term));
       const matches = topics.map((t, j) =>
-        match(t.join(" ") + " " + study[j].join(" ") + " Unit " + unitFor(j)),
+        match(
+          t.join(" ") +
+            " " +
+            study[j].join(" ") +
+            (syllabus[j] ? " Unit " + unitFor(j) : "") +
+            (gateMap.includes(j) ? " GATE" : ""),
+        ),
       );
       return (
         <>
@@ -1003,10 +1072,12 @@ function Practice({
   const [answer, setAnswer] = useState(-1),
     [topic, T] = useState(-1),
     [level, L] = useState(-1);
+  const allowed = (id: number) => s.course !== 1 || gateMap.includes(id);
   if (j < 0)
     return (
       <>
         <h1>Practice</h1>
+        <GateLink />
         <div className="flex">
           <select
             aria-label="Topic"
@@ -1014,11 +1085,14 @@ function Practice({
             onChange={(e) => T(+e.target.value)}
           >
             <option value="-1">All topics</option>
-            {topics.map(([t], i) => (
-              <option key={i} value={i}>
-                {t}
-              </option>
-            ))}
+            {topics.map(
+              ([t], i) =>
+                allowed(i) && (
+                  <option key={i} value={i}>
+                    {t}
+                  </option>
+                ),
+            )}
           </select>
           <select
             aria-label="Difficulty"
@@ -1035,6 +1109,7 @@ function Practice({
         </div>
         {questions.map(
           ([q], k) =>
+            allowed(Math.floor(k / 3)) &&
             (level < 0 || level === k % 3) &&
             (topic < 0 || Math.floor(k / 3) === topic) && (
               <Row
@@ -1059,6 +1134,7 @@ function Practice({
   const next = questions.findIndex(
     (_, k) =>
       k > j &&
+      allowed(Math.floor(k / 3)) &&
       (lev < 0 || k % 3 === lev) &&
       (top < 0 || Math.floor(k / 3) === top),
   );
@@ -1137,6 +1213,8 @@ function Settings({
         !index(d.course, 3) ||
         !index(d.last + 1, topics.length + 1) ||
         typeof d.last !== "number" ||
+        (d.lastGate !== undefined &&
+          !index(d.lastGate + 1, topics.length + 1)) ||
         ![d.done, d.labs, d.stars, d.saved].every(Array.isArray) ||
         new Set(d.done).size !== d.done.length ||
         new Set(d.labs).size !== d.labs.length ||
@@ -1163,7 +1241,11 @@ function Settings({
           "Replace local progress, notes and saved experiments with this backup?",
         )
       ) {
-        change(Object.fromEntries(Object.keys(fresh).map((k) => [k, d[k]])));
+        change(
+          Object.fromEntries(
+            Object.keys(fresh).map((k) => [k, d[k] ?? fresh[k as keyof State]]),
+          ),
+        );
         notify("Backup restored");
       }
     } catch {
