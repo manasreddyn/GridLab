@@ -779,3 +779,76 @@ main :is(h2, h3)[tabindex] {
     min-height: 42px;
   }
 }
+.proof {
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  margin: 24px 0 36px;
+}
+.proof summary {
+  padding: 18px 20px;
+  scroll-margin-top: 16px;
+}
+.proof summary:hover {
+  background: var(--soft);
+  border-radius: 12px;
+}
+.proof summary strong {
+  font: 700 19px var(--round);
+}
+.proof summary .grow span {
+  display: block;
+  color: var(--body);
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.proofBody {
+  padding: 0 20px 24px;
+}
+.proofBody p {
+  font-size: 16px;
+  color: var(--fg);
+  margin: 12px 0 16px;
+}
+.proofBody section,
+.proofBody aside {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 12px;
+}
+.proofBody h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font: 700 19px/1.35 var(--round);
+}
+.proofBody h4 span {
+  flex: none;
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--soft);
+  width: 28px;
+  text-align: center;
+  font:
+    500 14px/28px "Inter Variable",
+    sans-serif;
+}
+.reading .eq .katex-display {
+  width: max-content;
+  min-width: 100%;
+  margin: 14px auto;
+}
+@media (max-width: 600px) {
+  .proof summary {
+    padding: 14px;
+  }
+  .proofBody {
+    padding: 0 12px 18px;
+  }
+  .proofBody h4 {
+    font-size: 18px;
+  }
+  .proofBody .eq .katex {
+    font-size: 0.96em;
+  }
+}

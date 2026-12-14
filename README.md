@@ -18,6 +18,8 @@ Use Node 24 and npm. Run `npm ci`, then `npm run dev` on port 3000. Run `npm tes
 With a server running, execute `node tests/ui.mjs` for a fresh headless Chromium session. Set GRIDLAB_URL to the server URL including the trailing slash when using a different port. Tests expect /usr/bin/chromium. They exercise persistence, quiz retry, experiment saving, backup restoration, PDF search and viewport widths from 320 to 1280 pixels. Temporary captures go into ../work.
 
 ## Content and limitations
+
+- In content/derivations.txt, start each block with the matching lesson title, a theory heading, two explanatory paragraphs and the derivation goal, one per line. Each subsequent step contains a heading, explanation and KaTeX equations separated by vertical bars. End the block with a check on the result. Run `node tests/proofs.mjs` against the production preview to check all dropdowns.
 - Each block of content/study.txt follows topic order. The ten lines contain a guiding question, two explanations, derivation commentary, a problem, three solution steps, a caution and a lab prompt. Separate blocks with a blank line.
 - Run `node tests/buttons.mjs` against the production preview on port 4173 to check labeled buttons at four viewport widths in both themes. Set GRIDLAB_URL for a different server.
 

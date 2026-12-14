@@ -48,7 +48,7 @@ import {
 } from "./data";
 import { models, valid } from "./models";
 const Lab = lazy(() => import("./Lab").then((m) => ({ default: m.Lab })));
-const Equations = lazy(() => import("./Equations"));
+import Theory from "./Theory";
 const PDF = lazy(() => import("./PDF"));
 const nav = [
   ["curriculum", "Curriculum"],
@@ -455,6 +455,8 @@ function App({ initial }: { initial: State }) {
           aria-label="Jump to lesson section"
         >
           {[
+            ["theory", "Theory"],
+            ["derivation", "Derivation"],
             ["example", "Worked example"],
             ["experiment", "Lab"],
             ["assessment", "Practice"],
@@ -465,6 +467,11 @@ function App({ initial }: { initial: State }) {
               key={target}
               onClick={() => {
                 const el = document.getElementById(target);
+                if (
+                  target === "derivation" &&
+                  el?.parentElement instanceof HTMLDetailsElement
+                )
+                  el.parentElement.open = true;
                 el?.focus({ preventScroll: true });
                 el?.scrollIntoView();
               }}
@@ -478,14 +485,14 @@ function App({ initial }: { initial: State }) {
           <p>{analogy}</p>
           <p>{mechanism}</p>
           <p>{reasoning}</p>
-          <h2>From theory to calculation</h2>
-          <p>{theory}</p>
-          <h3>Derivation</h3>
-          <Suspense fallback={<p>Loading equations…</p>}>
-            <Equations lines={body.slice(0, 3)} />
-          </Suspense>
-          <p>{explanation}</p>
-          <p>{body[3]}</p>
+          <Theory
+            key={title}
+            title={title}
+            summary={theory}
+            lines={body.slice(0, 3)}
+            explanation={explanation}
+            interpretation={body[3]}
+          />
           <h2 id="example" tabIndex={-1}>
             Worked example
           </h2>

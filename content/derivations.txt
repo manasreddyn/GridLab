@@ -1,0 +1,367 @@
+Single-Phase Transmission
+What a wattmeter averages
+An AC voltmeter and ammeter report effective values. The effective value of a current is the steady current that would heat the same resistance by the same amount over a cycle. Because heating depends on current squared, positive and negative half cycles both contribute. This is why an alternating current with zero mean can still overheat a conductor.
+A wattmeter answers a different question. It samples voltage and current together, multiplies them at the same instant, then averages the product. For a purely inductive load the areas above and below the power axis cancel. The source supplies energy during part of each cycle and receives it back during another part. Adding resistance leaves some of that energy behind as heat.
+From instantaneous waveforms to feeder loss
+Define the waveforms|Assume sinusoidal steady state. Choose voltage as the reference and take positive φ to mean lagging current. T is one period and ω is angular frequency.|T=2\pi/\omega|v=V_m\cos\omega t|i=I_m\cos(\omega t-\phi)
+Find the RMS factors|Square the voltage and average it. The double-frequency cosine integrates to zero over a cycle. A phase shift does not change the mean square of current.|V^2=\frac{1}{T}\int_0^T v^2\,dt|\cos^2 x=(1+\cos 2x)/2|V^2=V_m^2/2,\quad I^2=I_m^2/2
+Multiply before averaging|Use the product identity with A equal to the voltage angle and B equal to the current angle. Their difference is constant and their sum advances at twice the supply frequency.|2\cos A\cos B=\cos(A{-}B)+\cos(A{+}B)|p=VI[\cos\phi+\cos(2\omega t-\phi)]
+Integrate the ripple|At the upper limit the argument has advanced by 4π. The two sine values are equal, leaving only the constant term.|P=\frac1T\int_0^T p\,dt|\left[\frac{\sin(2\omega t-\phi)}{2\omega}\right]_0^T=0|P=VI\cos\phi
+Relate the result to the feeder|For fixed positive delivered power and RMS load voltage, solve for current. Use total outgoing and return resistance R. The mean of the squared current is already included in the RMS definition.|I=\frac{P}{V\cos\phi}|P_{\rm loss}=I^2R=\frac{P^2R}{V^2\cos^2\phi}
+At unity power factor, instantaneous power varies from zero to twice the mean. At a quarter-cycle displacement the average becomes zero. The fixed-power rearrangement then has no finite current solution.
+
+Three-Phase Transmission
+Why balanced power stays steady
+Each winding of a balanced machine receives a pulsating electrical input. The three pulsations reach their maxima at different times. When one phase contributes less than its own average, the other two together make up exactly the difference. This cancellation helps explain the smooth torque available from an ideal balanced motor.
+Balance requires equal magnitudes and consistent phase displacement in both voltage and current. Zero neutral current alone does not prove that a system is balanced. An unequal three-wire load can also have a zero current sum. In that situation calculate the complex power in each branch before combining the results.
+Phase power, ripple cancellation and line quantities
+Represent the phases|Let each winding have RMS voltage Vp, RMS current Ip and displacement φ relative to its own voltage. Index the phases by k.|k=0,1,2,\quad \theta_k=2\pi k/3|v_k=\sqrt2 V_p\cos(\omega t-\theta_k)|i_k=\sqrt2 I_p\cos(\omega t-\theta_k-\phi)
+Separate average and ripple|Apply the single-phase product identity. The factor of two on each phase angle comes from adding the angles of voltage and current.|x=2\omega t-\phi|p_k=V_pI_p[\cos\phi+\cos(x-2\theta_k)]
+Add the three ripples|Modulo a full turn, the displaced angles are x and x ± 120°. Pair the outer terms using the sum of cosines identity. Their sum cancels the central term.|c=\cos(x+2\pi/3)+\cos(x-2\pi/3)|c=2\cos x\cos(2\pi/3)=-\cos x|\sum_k p_k=3V_p I_p\cos\phi
+Convert a star connection|Line voltage is a phasor difference. Use the cosine rule on two equal phase voltages, then substitute into total power.|V_L^2=2V_p^2(1-\cos120^\circ)=3V_p^2|V_p=V_L/\sqrt3,\quad I_p=I_L|P=3(V_L/\sqrt3)I_L\cos\phi
+Convert a delta connection|At a line terminal, one branch current enters and the other leaves. The same geometry now applies to the two branch currents.|I_L^2=2I_p^2(1-\cos120^\circ)=3I_p^2|I_p=I_L/\sqrt3,\quad V_p=V_L|P=3V_L(I_L/\sqrt3)\cos\phi|P=\sqrt3 V_LI_L\cos\phi
+The angle in this expression is the winding voltage–current displacement. For a positive-sequence star connection the line-to-line voltage leads the corresponding phase voltage by 30°, so using the raw line-voltage angle against the line current gives the wrong factor.
+
+Complex Power
+Why the current phasor is conjugated
+The reference angle of a phasor diagram is a choice of coordinates. Moving the time origin rotates every voltage and current by the same angle. A physically meaningful power calculation must give the same answer after this change. Ordinary phasor multiplication adds angles, so its result would rotate twice as far. Conjugating the current makes the common rotation cancel.
+Reactive power has a sign because the direction of phase displacement matters. A positive value identifies net inductive absorption under the passive convention. A negative value identifies net capacitive absorption. Two loads can therefore have the same apparent power and real power but have opposite effects on the upstream reactive current.
+Real, reactive and apparent power
+Choose RMS phasors|Use passive signs, with current entering the positive voltage terminal. Denote the phase difference by φ and use j for the square root of minus one.|\underline V=Ve^{j\theta_v},\quad \underline I=Ie^{j\theta_i}|\phi=\theta_v-\theta_i
+Resolve the current|In coordinates aligned with voltage, expand the shifted cosine. The first component is in phase with voltage. The second is in quadrature and has zero average product with voltage.|x=\omega t+\theta_v|i=\sqrt2 I(\cos x\cos\phi+\sin x\sin\phi)|\langle\cos^2 x\rangle=1/2,\quad\langle\cos x\sin x\rangle=0|P=\langle vi\rangle=VI\cos\phi
+Encode both components|Conjugation changes the sign of the current angle. Expand the resulting exponential using Euler’s formula.|S=\underline V\underline I^*=VIe^{j(\theta_v-\theta_i)}|S=VI\cos\phi+jVI\sin\phi|S=P+jQ,\quad Q=VI\sin\phi
+Find the magnitude|Multiply by the conjugate of complex power. The cross terms cancel and the squared magnitude is real.|\lvert S\rvert^2=(P+jQ)(P-jQ)|\lvert S\rvert=\sqrt{P^2+Q^2}=VI
+Size the ideal compensation|For a fixed real demand, divide Q by P at each operating angle. A parallel capacitor supplies the difference in lagging demand. Qc below is its positive rating.|\frac QP=\tan\phi|Q_c=P(\tan\phi_1-\tan\phi_2)|S_{\rm supply}=P+j(Q_1-Q_c)
+A purely capacitive branch has φ = −90° and Q below zero. Its addition leaves P unchanged in the ideal model. If the installed rating exceeds the original lagging demand the resulting supply current leads.
+
+Per-Unit System
+How normalization removes a transformer ratio
+A base is a chosen scale for a physical quantity. Only two independent scales are needed for a balanced electrical circuit. Once voltage and apparent power are fixed, the three-phase power law determines current, and Ohm’s law determines impedance. Choosing all four independently would generally break the normalized form of Ohm’s law.
+The most useful property appears across a transformer. Imagine looking at the same load first from the secondary and then from the primary. The primary sees a different voltage and current, so the impedance in ohms changes. If both voltage bases follow the transformer ratio, the unit of impedance changes by precisely the same factor. This is why impedances on opposite sides can appear on one common diagram.
+Base quantities, transformer invariance and rebasing
+Define compatible bases|Use total three-phase apparent power Sb and RMS line voltage Vb. The equivalent star phase voltage is line voltage divided by √3.|S_b=\sqrt3 V_b I_b|I_b=\frac{S_b}{\sqrt3 V_b},\quad V_{pb}=V_b/\sqrt3
+Derive the impedance scale|Divide phase voltage by line current in the star equivalent. The two factors of √3 cancel.|Z_b=\frac{V_{pb}}{I_b}=\frac{V_b/\sqrt3}{S_b/(\sqrt3 V_b)}|Z_b=V_b^2/S_b
+Normalize Ohm’s law|Divide physical phase voltage by its base and insert the current base in numerator and denominator. The resulting equation has the familiar form.|\frac{V_p}{V_{pb}}=\frac{ZI}{Z_b I_b}|V_{pu}=Z_{pu}I_{pu},\quad Z_{pu}=Z/Z_b
+Refer across an ideal transformer|For ratio a from secondary to primary, voltage is multiplied by a and current divided by a. Use the same power base and matching voltage bases.|Z_1=\frac{aV_2}{I_2/a}=a^2Z_2|Z_{b1}=(aV_{b2})^2/S_b=a^2 Z_{b2}|\frac{Z_1}{Z_{b1}}=\frac{Z_2}{Z_{b2}}
+Change the base on one side|Recover the physical impedance with the old scale o, then divide by the new scale n. This operation keeps the physical side of reference fixed.|Z=Z_{pu,o}\frac{V_{bo}^2}{S_{bo}}|Z_{pu,n}=Z_{pu,o}\frac{S_{bn}}{S_{bo}}\left(\frac{V_{bo}}{V_{bn}}\right)^2
+On the same voltage base, increasing the power base increases the per-unit impedance. Using kV squared divided by MVA gives ohms because the two factors of one thousand cancel the million.
+
+Inductance Fundamentals
+Field energy and incremental inductance
+Flux measures the magnetic field passing through a chosen surface. Flux linkage measures how much of that flux is linked by the current path. Different turns of a real winding may enclose different amounts of flux. Their individual contributions must be summed before applying Faraday’s law. This distinction also matters inside a thick conductor, where some field lines link only a fraction of the total current.
+For an air-core path of fixed geometry, linkage is approximately proportional to current. In a saturating magnetic core, plotting linkage against current gives a curve. The slope at the operating point determines the voltage produced by a small current change. A straight line from the origin gives a different quantity, the ratio of total linkage to total current.
+Induced voltage, stored energy and reactance
+Sum the linked flux|Choose consistent winding orientation. Faraday’s law gives the induced emf opposing change. The passive terminal drop of an ideal winding balances that emf.|\lambda=\sum_{k=1}^N\Phi_k|e=-\frac{d\lambda}{dt},\quad v=-e
+Apply the chain rule|Keep geometry fixed and assume a single-valued linkage curve. Define incremental inductance as its slope. For a straight line through the origin the slope is constant.|v=\frac{d\lambda}{di}\frac{di}{dt}|L_{\rm inc}=\frac{d\lambda}{di}|\lambda=Li\quad\Rightarrow\quad v=L\frac{di}{dt}
+Account for energy|For an ideal lossless winding the incoming instantaneous power changes stored field energy. Multiply by the time increment and substitute the voltage law.|dW=vi\,dt=i\,d\lambda|W=\int_0^\lambda i(u)\,du
+Integrate the linear case|With constant L, each small current change produces a proportional linkage change. Set stored energy to zero at zero current.|d\lambda=L\,di|W=L\int_0^I i\,di=L\left[\frac{i^2}{2}\right]_0^I|W=\tfrac12 LI^2
+Move into sinusoidal steady state|Differentiate a cosine current. The derivative leads the current by a quarter cycle. Divide voltage and current phasors to obtain impedance.|i=\sqrt2 I\cos\omega t|v=\sqrt2\,\omega LI\cos(\omega t+\pi/2)|\underline V=j\omega L\underline I,\quad X_L=\omega L
+A constant current gives zero ideal inductive voltage but finite field energy. For a nonlinear lossless device the integral in linkage coordinates remains valid, while the triangular area formula generally changes.
+
+Inductance of Two-Wire Lines
+Where the magnetic radius correction comes from
+A solid wire carries current throughout its cross section at sufficiently low frequency. Imagine dividing that current into many parallel filaments. A field circle just inside the surface surrounds nearly all the filaments. A circle near the center surrounds very few. The internal field is weaker near the center, and the flux there also links a smaller fraction of the total current. Both effects enter the calculation.
+Outside a wire every filament is enclosed. The field now decreases with distance. For a widely separated pair the return conductor sets the relevant outer scale for the logarithmic flux integral. Combining that integral with the internal result gives a convenient effective radius. This radius is a way to encode magnetic linkage, so it can be smaller than the metal itself.
+Internal flux, external flux and loop inductance
+Find the internal field|Take one metre of round nonmagnetic wire, radius r, uniform current I and permeability μ₀. The enclosed current at radius x follows the ratio of areas. Apply Ampère’s law on a concentric circle.|I_x=I x^2/r^2|2\pi xH_x=I_x|B_x=\mu_0 I x/(2\pi r^2)
+Weight the internal flux|A radial strip of width dx has flux Bx dx per metre. It links the fraction Ix/I of the total current. Integrate from the center to the surface.|d\lambda'=(I_x/I)B_x\,dx|L'_{\rm int}=\frac{\mu_0}{2\pi r^4}\int_0^r x^3dx|L'_{\rm int}=\frac{\mu_0}{8\pi}
+Integrate outside the metal|For x above r the whole current is enclosed. Use the thin-wire approximation D much greater than r and take the return path at center spacing D.|B_x=\frac{\mu_0 I}{2\pi x}|L'_{\rm ext}=\frac{\mu_0}{2\pi}\int_r^D\frac{dx}{x}|L'_{\rm ext}=\frac{\mu_0}{2\pi}\ln(D/r)
+Absorb the internal term|Add both contributions for one wire. Convert the additive quarter to a logarithm and combine the arguments.|L'=\frac{\mu_0}{2\pi}[\ln(D/r)+1/4]|\ln(D/r)+1/4=\ln\frac{D}{re^{-1/4}}|r'=re^{-1/4}\approx0.7788r
+Complete the loop|Both identical conductors carry the loop current and contribute equal series drops. Multiply the one-wire value by two, then convert H/m to mH/km.|L'_{\rm loop}=4\times10^{-7}\ln(D/r')\ \mathrm{H/m}|L_{\rm loop}=0.4\ln(D/r')\ \mathrm{mH/km}
+At frequencies where current concentrates near the surface the internal linkage decreases. In the ideal surface-current limit the internal term vanishes and the effective radius approaches r.
+
+One Conductor in a Group
+Why return paths enter the linkage equation
+In a multiconductor line the magnetic field at a point is a vector sum. A convenient way to avoid integrating that vector field across a complicated surface is to calculate a contribution from each source conductor separately. The distance in a mutual term then measures the separation between the source of the field and the conductor whose linkage is being evaluated.
+A reference boundary lets us keep those terms finite during the calculation. The boundary is chosen so far away that each source is effectively the same distance from it. Moving the boundary farther would change every individual term. Only the combined linkage of a complete set of currents is independent of that arbitrary choice.
+Superposition and cancellation of the remote reference
+Choose source and observation indices|Take long parallel wires in air. Observe conductor i and let k label the source. Use its magnetic radius for the self term and the physical center spacing for each mutual term.|D_{ii}=r'_i,\quad D_{ik}=d_{ik}\ (k\ne i)|K=\mu_0/(2\pi)
+Integrate one contribution|Integrate the field of k from the observation distance to a remote reference R. The self term uses the equivalent lower limit to include internal linkage.|B_k(x)=KI_k/x|\lambda'_{ik}=KI_k\int_{D_{ik}}^R\frac{dx}{x}|\lambda'_{ik}=KI_k\ln(R/D_{ik})
+Sum and separate scales|Introduce any positive length d₀ to keep logarithm arguments dimensionless. Split the common reference factor from each geometry factor.|\ln\frac R{D_{ik}}=\ln\frac R{d_0}+\ln\frac{d_0}{D_{ik}}|\frac{\lambda'_i}{K}=\ln\frac R{d_0}\sum_k I_k+\sum_k I_k\ln\frac{d_0}{D_{ik}}
+Apply current continuity|For a complete outgoing and return group the algebraic or phasor sum vanishes. The first term drops out.|\sum_k I_k=0|\lambda'_i=K\sum_k I_k\ln(d_0/D_{ik})
+Recover the two-wire limit|Substitute currents I and −I. The arbitrary length cancels explicitly, leaving the familiar single-conductor expression.|\lambda'_1=KI[\ln(d_0/r')-\ln(d_0/D)]|\lambda'_1/I=K\ln(D/r')
+Changing the current distribution among neighbors can change the observed linkage even with fixed geometry. A scalar linkage-to-current ratio describes that particular excitation. Independent current changes require the full set of mutual coefficients.
+
+Three-Phase Inductance
+Symmetry and the equivalent neutral
+In an equilateral arrangement, rotating the drawing through 120° places every conductor where another one started. If the three conductors are identical, no phase has a geometric advantage. This symmetry is what makes the mutual coefficients in each row of the linkage equations equal. The currents themselves have different angles, so treating their magnitudes as three positive numbers would destroy the cancellation.
+The equivalent neutral is a reference for a per-phase voltage drop. When the two neighboring phases together provide the return current, their effect is already contained in the calculated inductance. Doubling the result as for a two-wire loop would count a second path that the derivation already included.
+Balanced phase linkage and line reactance
+Write the three currents|Assume positive sequence and identical conductors in air. Let a represent a 120° rotation. The three cube roots of unity sum to zero.|a=e^{j2\pi/3},\quad a^3=1|I_b=a^2 I_a,\quad I_c=a I_a|I_b+I_c=(a^2+a)I_a=-I_a
+Write the linkage at A|For reference distance R, both mutual terms have spacing D. Set K equal to μ₀ divided by 2π and group the mutual currents.|\lambda'_a/K=I_a\ln(R/r')+(I_b+I_c)\ln(R/D)
+Eliminate the return currents|Factor out the phase current, then subtract the logarithms. This removes R without choosing a physical neutral wire.|\lambda'_a=KI_a[\ln(R/r')-\ln(R/D)]|\lambda'_a=KI_a\ln(D/r')
+Convert to a phase parameter|Divide by the phase current. Multiply H/m by a thousand metres per kilometre and a thousand millihenries per henry.|L'_a=2\times10^{-7}\ln(D/r')\ \mathrm{H/m}|L_a=0.2\ln(D/r')\ \mathrm{mH/km}
+Find the reactive drop|For route length ℓ in kilometres convert the resulting millihenries to henries. The phase impedance is imaginary in this lossless part of the model.|X=2\pi f\ell L_a\,10^{-3}|\Delta\underline V_a=jX\underline I_a
+The same subtraction works for B and C by cyclic relabeling. A common current in all phases would violate the zero-sum step, so the formula cannot be reused as the zero-sequence inductance.
+
+Unsymmetrically Spaced Lines
+Averaging the coupling before calculating inductance
+If the three distances are different, the two neighbors of a phase have different weights. Even though their currents still sum to the negative of the observed current, one cannot take a single logarithm outside that sum. In a fixed untransposed arrangement, a full mutual impedance description preserves this information.
+A complete equal-length transposition restores symmetry in the accumulated voltage drops. Over the three sections, each pair of electrical phases experiences every physical separation. The derivation treats the phase currents as effectively constant along those sections. Where charging currents or major changes in construction matter, model and cascade the sections individually.
+Geometric mean distance from three sections
+Name the geometric coefficients|Let x, y and z be the distances between positions 12, 23 and 31. Use a common reference R. Denote each mutual logarithm by g and the self logarithm by s.|g_d=\ln(R/d),\quad s=\ln(R/r')|K=\mu_0/(2\pi)
+Track phase A|For position orders ABC, CAB and BCA, the distances from A to B cycle through x, y, z. The distances from A to C cycle through z, x, y. Write linkage divided by K for each section.|\lambda'_1/K=I_as+I_bg_x+I_cg_z|\lambda'_2/K=I_as+I_bg_y+I_cg_x|\lambda'_3/K=I_as+I_bg_z+I_cg_y
+Average equal lengths|Add the three expressions and divide by three. The same coefficient now multiplies both neighboring currents.|\bar g=(g_x+g_y+g_z)/3|\bar\lambda'/K=I_as+(I_b+I_c)\bar g
+Combine logarithms|Multiplication of the three dimensionless ratios produces R cubed in the numerator. Bring the factor one third inside the logarithm.|\bar g=\tfrac13\ln(R^3/(xyz))|D_m=(xyz)^{1/3},\quad\bar g=\ln(R/D_m)
+Apply balance|Use the sum of the two neighboring currents and divide the average linkage by phase current.|\bar\lambda'/I_a=K(s-\bar g)|L'=K\ln(D_m/r')
+If all distances equal D, their geometric mean is D. If they are d, d and 2d, the result is d times the cube root of two. The expression must have units of distance before entering the logarithmic ratio.
+
+Transposition
+What averaging can and cannot cancel
+Transposition deals with a spatial difference between phase positions. Imagine measuring the series voltage change on phase A over three consecutive sections. Each section responds differently because the relative locations of B and C change. The receiving terminal sees the sum of the three changes. This makes section length just as important as the order of the conductors.
+Equal time in each position is a useful shorthand for equal route lengths in a uniform line. A tower change halfway along the route can give two nominally equal sections different electrical properties. In that case the correct average comes from the actual voltage drops, and a single position label does not determine the answer.
+Length weighting and cancellation of position errors
+Start from voltage drop|Use sinusoidal steady state, neglect shunt current and hold the phase current pattern fixed through all sections. Let Lk be the effective inductance per unit length in section k.|\Delta V_k=j\omega I L_k\ell_k
+Add the series drops|The equivalent uniform line must reproduce the same end-to-end voltage at the same current.|\ell=\sum_k\ell_k|j\omega I L_{\rm eq}\ell=j\omega I\sum_k L_k\ell_k
+Cancel common factors|Divide by the total length and the common nonzero phasor factor. Each section receives a weight proportional to its length.|L_{\rm eq}=\sum_k w_k L_k|w_k=\ell_k/\ell,\quad\sum_k w_k=1
+Compare cyclic assignments|For three equivalent positions p, q, r and equal thirds, the cyclic sums are identical. This illustrates the cancellation when position values rotate together.|L_A=(p+q+r)/3|L_B=(q+r+p)/3|L_C=(r+p+q)/3
+Quantify a length error|Transfer a fraction ε of total length from the second section to the first while keeping the third unchanged. Subtract the equal-length result.|L_A'=(\tfrac13+\epsilon)p+(\tfrac13-\epsilon)q+r/3|L_A'-L_A=\epsilon(p-q)
+A length error matters most when the affected positions differ strongly. In a full coupled circuit the same weighted addition applies to each matrix entry, provided the current vector is constant along the route.
+
+Composite Conductors
+Self-distance as an average over current paths
+A phase made of several connected conductors has more than one magnetic path. To calculate its voltage drop, first determine the flux linkage seen by an individual subconductor. Then average the linkages of the parallel paths under the equal-sharing assumption. Adding the individual drops in series would give the wrong terminal voltage.
+There are two different geometric averages. Self-distance describes interactions within one bundle, including each subconductor’s own internal field. Mutual distance describes interactions between two different bundles. Replacing the second average by the distance between bundle centers is accurate only when the bundle is small compared with the separation of phases.
+Twin bundles and the general self-distance
+Split the phase current|Take identical subconductors separated by d, each with magnetic radius r′. Let Dm be the effective return distance and K = μ₀/(2π).|I_1=I_2=I/2|\lambda'_1=K\frac I2\ln\frac{D_m}{r'}+K\frac I2\ln\frac{D_m}{d}
+Average both paths|Exchanging the two wires leaves the geometry unchanged. Both paths have the same linkage per length, so the average equals either one.|\bar\lambda'=(\lambda'_1+\lambda'_2)/2=\lambda'_1|L'=\bar\lambda'/I
+Combine the two logarithms|Use the equal current fractions to take the square root of the product of ratios.|L'=\frac K2\ln\frac{D_m^2}{r'd}|D_s=\sqrt{r'd},\quad L'=K\ln(D_m/D_s)
+Generalize to n paths|Each source contributes a fraction 1/n of total current. Averaging the n observation paths introduces another factor 1/n. Include the self terms on the diagonal.|d_{uu}=r'_u|L'=\frac{K}{n^2}\sum_{u=1}^n\sum_{v=1}^n\ln\frac{D_m}{d_{uv}}
+Identify the geometric mean|Combine all n² logarithms and define the equivalent distance. For three identical wires in an equilateral bundle each row contains one self term and two spacings.|D_s=\left(\prod_u\prod_v d_{uv}\right)^{1/n^2}|D_{s,3}=(r'd^2)^{1/3}
+The twin bundle product contains r′ twice and d twice. Its fourth root gives the same square root obtained directly. Unequal current sharing requires current-weighted linkages.
+
+Capacitance Fundamentals
+Charge, energy and instantaneous power
+A capacitor can draw current while an ideal insulating layer prevents charge from crossing between conductors. Electrons arrive at one surface as they leave the other through the external circuit. The electric field between the surfaces changes in response. This changing field accounts for the continuity of current in the electromagnetic description.
+The charge–voltage slope depends on geometry and permittivity. Adding a small amount of charge to an already charged capacitor takes more work than adding it to an empty one because the existing voltage is larger. This increasing cost explains the quadratic dependence of stored energy on voltage and why a peak voltage matters even for a load with zero average real power.
+Charging current, energy and reactive power
+Differentiate charge|Assume fixed geometry and a linear lossless dielectric. Let q be the charge on the terminal marked positive and i be the current entering it.|q=Cv,\quad i=\frac{dq}{dt}|i=C\frac{dv}{dt}
+Apply a sinusoidal voltage|Use RMS magnitude V. The derivative changes a cosine to a negative sine, equivalent to advancing the cosine by 90°.|v=\sqrt2 V\cos\omega t|i=-\sqrt2\omega CV\sin\omega t|i=\sqrt2\omega CV\cos(\omega t+\pi/2)
+Read off current and impedance|Divide the peak by √2 and express the quarter-cycle advance as multiplication by j.|I=\omega CV=2\pi fCV|\underline I=j\omega C\underline V|Z_C=1/(j\omega C)
+Integrate stored work|Move a small charge dq when the instantaneous voltage is q/C. Integrate from an uncharged state to the final charge q.|dW=v\,dq|W=\int_0^q\frac{u}{C}du=\frac{q^2}{2C}|W=\tfrac12 Cv^2
+Find complex power|Multiply the RMS voltage phasor by conjugate current. The negative imaginary sign means capacitive reactive power under the passive convention.|S=\underline V(j\omega C\underline V)^*|S=-j\omega CV^2|P=0,\quad Q=-\omega CV^2
+At voltage crest the stored energy is C times the square of RMS voltage. One quarter cycle later voltage is zero and the field has released that energy. The energy returns twice during each full cycle.
+
+Single-Phase Capacitance
+Why both conductors contribute to the voltage difference
+Potential difference measures work per unit test charge along a path. Between two oppositely charged wires the field caused by the positive wire points away from it, and the field caused by the negative wire points toward it. Both contributions point along the same direction between the wires. Their fields add even though their source charges have opposite signs.
+The familiar logarithm assumes long thin circular conductors in a uniform dielectric far from earth. Modeling the charges as lines on the conductor axes neglects redistribution around the circumference. That approximation becomes less accurate as conductors approach each other. It works particularly well for typical overhead spacing compared with wire radius.
+From Gauss’s law to pair and neutral capacitance
+Find the radial field|Use charge q per metre on wire A and −q on B. A cylindrical Gaussian surface of radius x and length ℓ around an isolated line charge has no electric flux through the end caps.|\epsilon E(2\pi x\ell)=q\ell|E=q/(2\pi\epsilon x)
+Superpose the fields|Measure x from the center of A toward B. The distance to B is D − x. Add the components in the positive x direction.|E_x=\frac{q}{2\pi\epsilon}\left(\frac1x+\frac1{D-x}\right)
+Integrate between surfaces|In the axial line-charge approximation the near surfaces lie at r and D − r. Integrate the two terms along the same path.|V_{ab}=\int_r^{D-r} E_x\,dx|V_{ab}=\frac{q}{2\pi\epsilon}\left[\ln\frac{x}{D-x}\right]_r^{D-r}|V_{ab}=\frac{q}{\pi\epsilon}\ln\frac{D-r}{r}
+Apply the thin-wire limit|For r much smaller than D replace D − r by D. Divide charge per metre by voltage to obtain farads per metre.|V_{ab}\approx\frac q{\pi\epsilon}\ln(D/r)|C'_{ab}\approx\frac{\pi\epsilon}{\ln(D/r)}
+Choose the midpoint reference|Equal geometry gives equal opposite potentials. The same charge magnitude now appears over half the voltage.|V_{an}=V_{ab}/2|C'_n=q/V_{an}=2C'_{ab}
+Connecting the two equal neutral capacitances in series recovers the original pair capacitance. The electrostatic field vanishes inside the metal, which is why there is no internal magnetic-radius correction.
+
+Three-Phase Capacitance
+Why potential coefficients come before capacitance
+To find inductance we evaluate the flux linkage created by prescribed currents. In electrostatics it is convenient to start with prescribed charges and evaluate the voltages they create. The ratio of voltage to charge is called a potential coefficient. Capacitance is obtained only after this voltage relation has been resolved for charge.
+For a balanced set the three charges add to zero, so a remote potential reference disappears from the phase equations. Equal spacing makes the two mutual coefficients identical. Complete transposition gives the same simplification for the averaged potential coefficients in the usual overhead-line approximation. Directly averaging the reciprocals would produce a different result.
+Phase potential, transposed geometry and charging vars
+Integrate one source field|For a line charge qk in uniform permittivity ε, integrate the radial field inward relative to a distant common reference R. Use physical radius r for a self-distance.|K_e=1/(2\pi\epsilon)|V_{ak}=K_e q_k\int_{D_{ak}}^R\frac{dx}{x}|V_{ak}=K_e q_k\ln(R/D_{ak})
+Combine three charges|For equal mutual spacing D, collect both neighbor terms. Balanced charges have zero sum.|V_a/K_e=q_a\ln\frac{R}{r}+(q_b+q_c)\ln\frac{R}{D}|q_b+q_c=-q_a|V_{an}=K_e q_a\ln(D/r)
+Average a transposition cycle|Each pair visits separations x, y and z equally. Replace the mutual logarithm by its average before solving for charge.|\bar g=\tfrac13\ln(R^3/(xyz))|D_m=(xyz)^{1/3},\quad\bar g=\ln(R/D_m)
+Invert the potential coefficient|Divide phase charge per metre by phase-to-neutral voltage. Multiply by length ℓ for a uniform lumped representation.|V_{an}=K_e q_a\ln(D_m/r)|C'_n=\frac{2\pi\epsilon}{\ln(D_m/r)},\quad C=C'_n\ell
+Calculate the three-phase exchange|Apply the sinusoidal capacitor law at phase voltage. Sum all three equal reactive powers and express the result using line voltage.|I_c=\omega CV_L/\sqrt3|Q_{3\phi}=-3\omega C(V_L/\sqrt3)^2|Q_{3\phi}=-\omega CV_L^2
+Doubling line voltage doubles charging current and quadruples reactive power magnitude at constant capacitance. With the same spacing and physical radius, phase-to-neutral capacitance is twice the two-wire pair value.
+
+Representation of Transmission Lines
+From one small section to a distributed line
+A voltage change along a line drives a series current through each short section. A change in current along that same line reflects charge accumulating on the local capacitance and leakage through the insulation. These effects feed back into one another. A larger voltage creates more charging current, and that current changes the voltage drop in the next section.
+The important length scale depends on frequency and on the electrical properties per kilometre. Two routes of equal physical length can have different electrical lengths. The product of propagation constant and length measures how much the voltage and current phasors can change from one terminal to the other. A series expansion of the exact solution reveals which terms each shorter model keeps.
+Distributed equations and the short-line limit
+Choose a distance coordinate|Measure x from the receiving end toward the source. Current is positive toward the load. Use impedance z and admittance y per unit length at one angular frequency. Primes on parameters denote per-length quantities.|z=R'+j\omega L'|y=G'+j\omega C'|V(0)=V_r,\quad I(0)=I_r
+Apply the circuit laws|Across a small section dx the upstream voltage exceeds the downstream voltage by the series drop. The upstream current also supplies the shunt branch. Divide each difference by dx and take the limit.|dV=zI\,dx,\quad dI=yV\,dx|\frac{dV}{dx}=zI,\quad\frac{dI}{dx}=yV
+Eliminate one variable|For uniform z and y differentiate once again. Each second derivative is proportional to the original variable. Define propagation constant γ and characteristic impedance Zc using consistent roots.|V''=zI'=zyV,\quad I''=yV'=zyI|\gamma^2=zy,\quad Z_c=z/\gamma=\gamma/y
+Apply the receiving conditions|The characteristic roots are ±γ. Combine the exponentials into hyperbolic functions. At x = 0 the voltage fixes the cosine coefficient. The first derivative fixes the sine coefficient.|V=A\cosh(\gamma x)+B\sinh(\gamma x)|A=V_r,\quad\gamma B=zI_r|V=V_r\cosh(\gamma x)+Z_c I_r\sinh(\gamma x)
+Recover current|Differentiate the voltage solution, divide by z and evaluate at the full length ℓ. Write u for the dimensionless electrical length.|u=\gamma\ell|V_s=V_r\cosh u+Z_c I_r\sinh u|I_s=I_r\cosh u+(V_r/Z_c)\sinh u
+Identify the approximations|For small magnitude of u, retain the first term of each series. With Z = zℓ and Y = yℓ the extra sending current is approximately the lumped charging and leakage current. Neglect it only when its effect is small enough.|\cosh u=1+u^2/2+\cdots|\sinh u=u+u^3/6+\cdots|V_s\approx V_r+ZI_r,\quad I_s\approx I_r+YV_r
+With zero length both terminal phasors agree. With negligible shunt admittance the first-order current equation gives constant current and the series voltage relation becomes the short-line model.
+
+Short Transmission Lines
+Regulation and efficiency answer different questions
+Voltage regulation compares operating points with a specified sending voltage. Remove the receiving load and observe the change in receiving voltage. With no shunt branch, removing the load also removes every series drop. As a result the magnitude of the sending voltage directly supplies the no-load reference for this model.
+Efficiency is an energy balance. Even if a leading current cancels the in-phase part of the voltage drop, its passage through resistance still consumes real power. A feeder can therefore show nearly zero regulation and appreciable heating at the same time. The distinction becomes especially important when comparing loads with identical real demand but different reactive demand.
+Exact regulation, small-drop approximation and efficiency
+Set the receiving reference|Use a balanced phase circuit. Set Vr real and take φ positive for lagging current. Write c and s for cosine and sine to keep the expansion short.|c=\cos\phi,\quad s=\sin\phi|\underline I=I(c-js),\quad Z=R+jX
+Expand the series drop|Multiply the two complex factors. The product of jX and −jIs is positive, which explains the sign of the reactive contribution.|Z\underline I=I(Rc+Xs)+jI(Xc-Rs)|a=I(Rc+Xs),\quad b=I(Xc-Rs)
+Take the magnitude|Kirchhoff’s voltage law adds the drop to the receiving voltage. At no load the current vanishes, so the receiving magnitude equals the fixed sending magnitude.|\underline V_s=V_r+a+jb|V_s=\sqrt{(V_r+a)^2+b^2}|\mathrm{VR}_{\%}=100\frac{V_s-V_r}{V_r}
+Justify the approximation|Subtract Vr + a from the magnitude and rationalize. For a small drop the remaining term is second order in current. Discarding it gives the usual first-order result.|V_s-(V_r+a)=\frac{b^2}{V_s+V_r+a}|\mathrm{VR}_{\%}\approx100 I(Rc+Xs)/V_r
+Derive the power balance|Multiply the terminal voltage equation by three times conjugate phase current. The series term becomes impedance times current magnitude squared. Take the real part and divide output by input.|S_s-S_r=3Z\underline I\underline I^*=3ZI^2|P_s=P_r+3RI^2,\quad P_r=3V_rIc|\eta_{\%}=100\frac{P_r}{P_r+3RI^2}
+For a leading current s is negative. A sufficiently large leading component can give negative regulation. The real loss remains nonnegative for positive resistance regardless of that sign.
+
+Medium Transmission Lines
+Why the current through the resistance matters
+The nominal π model concentrates the distributed shunt admittance into two end branches. Each branch sees its own terminal voltage. Even for a uniform line, the charging currents at the two ends can differ in angle and magnitude because the terminal phasors differ. Equal admittances therefore do not imply equal branch currents.
+If the receiving voltage and power are given, the circuit can be evaluated in one pass from receiver to source. The lab instead holds the sending magnitude and receiving power fixed. A lower receiving voltage then requires greater current to supply the same demand. The resulting feedback leads to a quadratic equation in squared voltage and explains why some settings have no feasible steady solution.
+Nominal π currents and the constant-power voltage equation
+Apply current continuity|Use RMS phase phasors. Let Z be the full series impedance and Y the total shunt admittance. Write v for the positive real receiving phase voltage.|I_z=I_r+Yv/2|V_s=v+ZI_z,\quad I_s=I_z+YV_s/2
+Introduce constant power|Let S = P + jQ be total three-phase demand. Conjugating the power expression gives receiving current because v is real.|S=3vI_r^*|I_r=S^*/(3v)|V_s=(1+ZY/2)v+ZS^*/(3v)
+Remove the denominator|Define A and K to isolate the unknown v. Multiply the voltage equation by v and take the magnitude squared. The source magnitude U is known.|A=1+ZY/2,\quad K=ZS^*/3|vV_s=Av^2+K,\quad U=\lvert V_s\rvert|U^2v^2=(Av^2+K)(A^*v^2+K^*)
+Collect the real terms|Set t equal to the receiving magnitude squared. The two mixed terms are conjugates, so their sum is twice the real part of one.|a=\lvert A\rvert^2,\quad b=U^2-2\Re(AK^*)|c=\lvert K\rvert^2,\quad at^2-bt+c=0
+Select the operating solution|Apply the quadratic formula. The lab uses the higher positive root, continuous with normal no-load operation. A negative discriminant or lack of a positive root precludes this operating point.|D=b^2-4ac,\quad t_+=\frac{b+\sqrt D}{2a}|v=\sqrt{t_+},\quad V_{r,LL}=\sqrt3\,v
+Recover current and losses|Substitute v into the branch equations. For ideal capacitive shunts the only real line loss is in series resistance R. At no load S vanishes so the sending equation reduces to Av.|I_z=S^*/(3v)+Yv/2|P_{\rm loss}=3R\lvert I_z\rvert^2|v_{\rm NL}=U/\lvert A\rvert
+Setting Y to zero gives the short-line equations. For capacitive Y and inductive Z the product ZY has a negative real part, allowing a no-load receiving magnitude above U. A feasible root by itself does not establish dynamic stability.
+
+ABCD Parameters
+What the two-port representation preserves
+The four constants retain the complete linear relationship between terminal quantities for a given frequency and a fixed network. They need not reveal how many inductors, capacitors or line segments are hidden inside. This allows a measured two-port and a circuit-derived two-port to be used in the same calculation.
+The direction of receiving current is essential. Here it flows out toward the load. With that convention the current leaving the first block is the current entering the next. The state vectors therefore connect directly and the matrices multiply without a sign reversal. Reversing the physical order can change the result because matrix multiplication generally depends on order.
+Nominal π matrix, reciprocity and cascade order
+Build two elementary blocks|Write each state as a column of voltage and current. Across a series branch the current stays fixed. Across a shunt branch the voltage stays fixed while the upstream current supplies the shunt.|M_Z=\begin{pmatrix}1&Z\\0&1\end{pmatrix}|M_h=\begin{pmatrix}1&0\\h&1\end{pmatrix},\quad h=Y/2
+Connect the sections|Start with the receiving column. The rightmost shunt acts first, followed by the series element and then the sending shunt.|M=M_hM_ZM_h|M_ZM_h=\begin{pmatrix}1+Zh&Z\\h&1\end{pmatrix}
+Multiply the last matrix|The first row stays unchanged. The new second row is h times the first row plus the previous second row.|A=1+Zh,\quad B=Z|C=h(1+Zh)+h=2h+Zh^2|D=1+hZ
+Substitute the half admittance|Restore Y to obtain the symmetric two-port constants. The product ZY is dimensionless.|A=D=1+ZY/2|B=Z,\quad C=Y(1+ZY/4)
+Check the determinant|Expand both products. The linear and quadratic terms cancel in their difference, giving the reciprocity identity.|AD=1+ZY+(ZY)^2/4|BC=ZY+(ZY)^2/4|AD-BC=1
+Recover regulation|At fixed sending voltage remove the load by setting Ir to zero. Divide by A, take magnitudes, and compare to the loaded receiving voltage.|\underline V_{r0}=\underline V_s/A|\mathrm{VR}_{\%}=100\left(\frac{\lvert V_s\rvert}{\lvert A\rvert\lvert V_r\rvert}-1\right)
+When Y vanishes the matrix becomes the original series block. When Z vanishes the two half admittances combine into one shunt of value Y. Both limits preserve a determinant of one.
+
+Catenary, Sag and Tension
+Why the choice of length changes the curve
+A freely hanging flexible conductor can pull only along its tangent. With gravity as the sole distributed load, each small section must balance the horizontal pulls from its neighbors. This makes horizontal tension constant. Vertical tension, in contrast, must increase as more conductor weight is accumulated toward a support.
+A uniform weight per metre of curved conductor creates a catenary. A uniform weight per metre of horizontal projection produces a parabola. A steep part of the cable contains more conductor per horizontal metre, which makes its vertical tension grow more rapidly. That geometric difference explains why the exact curve departs most from the parabola near the ends of a deep span.
+Static equilibrium to exact and approximate sag
+Balance a segment|Let s be arc length from the lowest point, w weight per actual metre and H constant horizontal tension. The tangent slope is the ratio of vertical to horizontal force. Set a = H/w.|T_y=ws,\quad T_x=H|y'=\tan\theta=ws/H=s/a
+Relate arc length and slope|Use the right triangle formed by differential changes in horizontal position and height. Differentiate the force relation with respect to x.|ds^2=dx^2+dy^2|ds/dx=\sqrt{1+(y')^2}|y''=\sqrt{1+(y')^2}/a
+Separate the slope equation|Put p = y′ and use zero slope at the lowest point x = 0. The integral on the left is inverse hyperbolic sine.|\int_0^p\frac{du}{\sqrt{1+u^2}}=\int_0^x\frac{dt}{a}|\operatorname{arsinh}p=x/a|y'=\sinh(x/a)
+Integrate the height|Choose the lowest point as height zero. With equal supports the low point is at midspan and both supports are L/2 away.|y(x)=\int_0^x\sinh(t/a)\,dt|y(x)=a[\cosh(x/a)-1]|f=a[\cosh(L/(2a))-1]
+Estimate the approximation error|Expand the hyperbolic cosine for small u = L/(2a). Retain the quadratic term and compare the next correction with it.|\cosh u=1+u^2/2+u^4/24+\cdots|f=\frac{L^2}{8a}\left[1+\frac{L^2}{48a^2}+\cdots\right]|f\approx\frac{wL^2}{8H}
+Recover support tension|The vertical component equals H times the local slope. Use the hyperbolic identity for the magnitude at a support.|T=H\sqrt{1+\sinh^2(x/a)}|T_{\rm support}=H\cosh(L/(2a))
+The parameter a has units of length. If the span shrinks toward zero, sag vanishes and support tension approaches H. The leading relative correction grows with the square of span divided by a.
+
+Supports at Different Levels
+Separating chord slope from curvature
+For a shallow span, one can construct the height profile by drawing the straight line joining the supports and subtracting the level-span sag profile. The chord contains all the information about the difference in elevation. The sag profile contains all the information about weight and horizontal tension. This separation makes it possible to locate the vertex without guessing whether it lies inside the span.
+Actual ground clearance is a further calculation. It is the vertical difference between conductor elevation and local terrain at the same horizontal coordinate. If the terrain rises sharply, minimum clearance may be far from both the low point and midspan. The minimum must be sought over the physical interval and at any abrupt terrain changes.
+Parabolic profile and the physical minimum
+Set the boundary conditions|Use x measured from the left support and y positive upward. Let w be vertical load per horizontal metre. Change in vertical tension over dx equals w dx. Horizontal tension H is constant.|y(0)=0,\quad y(L)=h|T_y=Hy',\quad dT_y/dx=w|y''=w/H
+Integrate twice|Each integration introduces a constant. The left height fixes B and the right height fixes A.|y'=wx/H+A|y=wx^2/(2H)+Ax+B|B=0,\quad A=h/L-wL/(2H)
+Separate chord and sag|Substitute A and regroup the quadratic. Differentiate the gap between chord and conductor to locate its maximum.|y(x)=hx/L-\frac{w}{2H}x(L-x)|g'(x)=\frac{w}{2H}(L-2x)|g_{\max}=g(L/2)=wL^2/(8H)
+Locate the vertex|Differentiate the conductor height itself. Its second derivative is positive, so a stationary point is a minimum.|0=h/L-wL/(2H)+wx_v/H|x_v=L/2-Hh/(wL)
+Enforce the span limits|Complete the square. For a higher right support the vertex reaches the left attachment when its coordinate is zero. Clamp any exterior vertex to the nearer endpoint.|y=\frac{w}{2H}[(x-x_v)^2-x_v^2]|x_{\min}=\max(0,\min(L,x_v))|h_{\rm crit}=wL^2/(2H)=4g_{\max}
+With h equal to zero, the chord and the ground reference are parallel and the vertex returns to midspan. At the critical rise the tangent at the lower support is horizontal and the conductor never drops below it.
+
+Overhead Insulators and Potential Distribution
+The string as a capacitive ladder
+The metal junctions between discs are electrically floating. Their potentials are set by the paths through which they can exchange alternating charge. A junction near the conductor has a higher voltage to the grounded tower than a junction near the top. Even if their stray capacitances are equal, their shunt currents will differ because those voltages differ.
+A grading ring connected to the energized end introduces additional coupling from the line to intermediate fittings. It can supply part of the current that would otherwise pass through the lower discs. Capacitance grading instead changes the disc capacitances so that larger currents can flow with smaller voltage drops. Real voltage distributions also depend on surface leakage, contamination and proximity to nearby conductors.
+Junction balance and the general string recurrence
+Label the nodes|Number nodes from the tower down. Let Un be node voltage and Vn the drop between adjacent nodes. Disc capacitance is C, stray capacitance at each interior joint is kC and tower voltage is zero.|U_0=0,\quad V_n=U_n-U_{n-1}|U_n=\sum_{m=1}^n V_m
+Balance current at junction n|Current coming through the next lower disc supplies the upper disc and the path to the tower. Divide the phasor equation by jωC for nonzero frequency.|j\omega CV_{n+1}=j\omega CV_n+j\omega kCU_n|V_{n+1}=V_n+kU_n
+Obtain a recurrence for any length|Replace both disc drops by differences of node voltages. This relation determines successive nodes from the first two.|U_{n+1}-U_n=U_n-U_{n-1}+kU_n|U_{n+1}=(2+k)U_n-U_{n-1}
+Evaluate three discs|Set the first drop equal to v. The second joint potential includes both upper drops, so the last shunt term depends on their sum.|V_1=v,\quad V_2=(1+k)v|U_2=(2+k)v|V_3=V_2+kU_2=(1+3k+k^2)v
+Normalize to applied voltage|Sum disc drops to obtain the known phase voltage. The highest drop is the lowest disc for positive k. Insert that value into the efficiency definition.|U_3=(3+4k+k^2)v|v=\frac{V_{\rm ph}}{3+4k+k^2}|\eta_{\%}=100\frac{3+4k+k^2}{3(1+3k+k^2)}
+At k = 0 the recurrence becomes an arithmetic progression of node potentials. Every disc drops exactly one third of the applied voltage. The ideal efficiency is then 100%.
+
+Cable Capacitance and Grading
+What changes at a dielectric boundary
+In a homogeneous cable the electric displacement through a cylindrical surface is fixed by the enclosed free charge. As radius increases the same flux spreads over a larger area. Electric field is displacement divided by permittivity, so the field is largest at the core when the dielectric is uniform.
+Introduce a second insulating material with no free surface charge at the interface. The normal electric displacement remains continuous, but the field changes because the permittivity changes. A high-permittivity inner layer can reduce the field near the core. The outer material can then experience its own local maximum just beyond the interface. A graded design must evaluate both maxima at the actual operating voltage.
+Coaxial field, optimum radius and two-layer grading
+Use cylindrical symmetry|Take charge q per metre, conductor radius r and sheath inner radius R. Apply Gauss’s law to a cylinder of length ℓ inside the insulation.|D(x)2\pi x\ell=q\ell|E(x)=D(x)/\epsilon=\frac q{2\pi\epsilon x}
+Find capacitance per metre|Integrate the radial field from core to sheath. Divide charge per length by the resulting voltage.|V=\frac q{2\pi\epsilon}\int_r^R\frac{dx}{x}|V=\frac q{2\pi\epsilon}\ln(R/r)|C'=q/V=\frac{2\pi\epsilon}{\ln(R/r)}
+Locate peak field|Eliminate charge using the voltage equation. At fixed voltage and geometry the field decreases monotonically with x.|E(x)=\frac V{x\ln(R/r)}|E_{\max}=\frac V{r\ln(R/r)}
+Optimize the core radius|Hold V and R fixed. Maximize the positive denominator F by differentiating with the product rule. The negative second derivative confirms a maximum.|F=r\ln(R/r)|F'=\ln(R/r)-1,\quad F''=-1/r|F'=0\Rightarrow r=R/e|E_{\max,\min}=eV/R
+Insert a dielectric interface|Let b divide the inner and outer layers, with permittivities ε₁ and ε₂. Integrate separately using the same enclosed charge. The two voltage drops add.|V_1=\frac{q}{2\pi\epsilon_1}\ln(b/r)|V_2=\frac{q}{2\pi\epsilon_2}\ln(R/b)|\frac1{C'}=\frac1{2\pi}\left[\frac{\ln(b/r)}{\epsilon_1}+\frac{\ln(R/b)}{\epsilon_2}\right]
+Compare local maxima|The maximum within each layer occurs at its inner boundary. For equal allowable field strengths, equalizing both peaks gives the following condition.|E_{1m}=\frac q{2\pi\epsilon_1 r},\quad E_{2m}=\frac q{2\pi\epsilon_2 b}|E_{1m}=E_{2m}\Rightarrow\epsilon_1 r=\epsilon_2 b
+Setting the permittivities equal combines the two logarithms into ln(R/r), independently of b. The optimum radius R/e was derived for the homogeneous case and should not be assumed for the graded cable.
+
+Z-Bus and Thévenin Fault Calculations
+Why the impedance seen at a bus includes the whole network
+A driving-point impedance measures voltage response at the same location as a current injection. A transfer impedance measures response somewhere else. In a connected network, an injection at one node spreads through multiple paths. Each path changes other node voltages, which in turn influence the current through shared branches. This feedback is why inverting one diagonal admittance rarely gives the correct driving-point value.
+The short-circuit calculation uses two different network states. The prefault solution supplies the open-circuit voltage at the proposed fault location. The incremental solution holds independent source values fixed, so their changes are zero and their internal impedances remain in the circuit. For a balanced three-phase fault the positive-sequence network alone suffices under the usual balanced assumptions.
+From nodal equations to postfault bus voltages
+Build a two-bus illustration|Let y₁ and y₂ connect the respective nodes to the reference and let y connect the nodes. Take injected current as positive. Sum outgoing branch currents at each node.|I_1=y_1V_1+y(V_1-V_2)|I_2=y_2V_2+y(V_2-V_1)|Y=\begin{pmatrix}y_1+y&-y\\-y&y_2+y\end{pmatrix}
+Invert the nodal relation|Form the determinant, exchange the diagonal entries and reverse off-diagonal signs. This simple case shows how impedance at one bus depends on the other bus.|\Delta=(y_1+y)(y_2+y)-y^2|Z=Y^{-1}=\frac1\Delta\begin{pmatrix}y_2+y&y\\y&y_1+y\end{pmatrix}|Z_{11}=(y_2+y)/\Delta
+Apply a fault withdrawal|For any nonsingular reduced system define a column vector eₖ with a single one at bus k. Drawing current If creates a negative incremental injection at that bus.|\Delta\mathbf I=-\mathbf e_k I_f|\Delta\mathbf V=Z\Delta\mathbf I=-Z\mathbf e_k I_f|\Delta V_m=-Z_{mk} I_f
+Enforce the terminal condition|Add the prefault voltage at the faulted node. The remaining terminal voltage equals the fault impedance times current.|V_k^0-Z_{kk}I_f=Z_f I_f|V_k^0=(Z_{kk}+Z_f)I_f|I_f=\frac{V_k^0}{Z_{kk}+Z_f}
+Recover other bus voltages|Insert the current into the voltage-change expression. For a branch with no shunts and series impedance Zmn, use the postfault voltage difference to obtain current. Here the branch impedance is distinct from a bus matrix entry.|V_m=V_m^0-\frac{Z_{mk}V_k^0}{Z_{kk}+Z_f}|I_{m\to n}=(V_m-V_n)/Z_{\rm branch}
+At zero fault impedance the faulted voltage must vanish. As fault impedance becomes very large, current tends to zero and all voltages approach the prefault solution.
+
+Transmission Transients and Synchronous Machines
+Two time scales after a sudden network change
+At the instant a line disturbance occurs, a distant bus cannot respond until the traveling wave reaches it. The incident wave carries an electric field and a magnetic field together. Their ratio is constrained by the line’s distributed parameters. A termination that demands a different voltage-to-current ratio forces a returning wave to appear at the boundary.
+Over the next cycles, a synchronous machine’s rotor flux linkages influence the available current. Induced currents in rotor circuits initially oppose abrupt flux changes. As these currents decay the effective reactance changes. A subtransient equivalent estimates the initial symmetrical AC component. It omits the phase-dependent DC offset and the later evolution of the rotor circuits.
+Wave speed, reflection and initial generator current
+Write lossless distributed equations|Measure x in the direction of forward travel and use inductance L′ and capacitance C′ per metre. Series drop and shunt charging give the two local relations.|\partial_x v=-L'\partial_t i|\partial_x i=-C'\partial_t v
+Derive speed and wave impedance|Differentiate the first relation in space and substitute the second. For a forward wave of shape F and speed u, equate the coefficients of the second derivative. Substitute back to find the associated current with zero baseline.|\partial_x^2v=L'C'\partial_t^2v|v^+=F(t-x/u),\quad u=1/\sqrt{L'C'}|i^+=v^+/(uL'),\quad Z_c=uL'=\sqrt{L'/C'}
+Impose the load boundary|The backward wave reverses the sign of current relative to voltage. Add voltages and subtract current contributions at the terminal. Let Γ be the reflected-to-incident voltage ratio.|V_L=V^++V^-,\quad I_L=(V^+-V^-)/Z_c|Z_L=Z_c\frac{1+\Gamma}{1-\Gamma}|Z_L-Z_c=\Gamma(Z_L+Z_c)|\Gamma=\frac{Z_L-Z_c}{Z_L+Z_c}
+Establish the machine’s initial state|Now use an independent per-phase machine model at power frequency. Take outgoing generator current as positive. Neglect armature resistance and represent the initial rotor state by an internal emf behind the given subtransient reactance.|V_t=E''-jX_d''I_{\rm pre}|E''=V_t+jX_d''I_{\rm pre}
+Apply the terminal fault|Treat the internal emf as unchanged over the initial subtransient calculation. Replace the original external load by the fault path for the equivalent circuit considered here.|E''=jX_d''I_f''+Z_f I_f''|I_f''=\frac{V_t+jX_d''I_{\rm pre}}{jX_d''+Z_f}|I_{\rm pre}=0,\ Z_f=0\Rightarrow I_f''=\frac{V_t}{jX_d''}
+A matched wave termination gives Γ = 0. A short gives −1 and an open end gives +1. The separate machine expression takes X″ from machine data and gives the initial AC phasor, not a time-domain waveform.
+
+Symmetrical Components and Sequence Networks
+Why the transformation decouples a symmetric network
+The three sequence sets form independent patterns of phase variation. A linear circuit responds to their superposition by adding the three individual responses. In a perfectly symmetric three-phase impedance matrix, exciting one pattern produces a voltage in that same pattern. The transformation then replaces one coupled calculation with three simpler calculations.
+This simplification has a physical consequence for grounding. Equal currents in all three phases must return through some common path. A neutral impedance carries their sum, so its voltage drop is three times the drop one phase alone would cause. Balanced positive and negative sets sum to zero and therefore do not see this same neutral drop. Transformer winding connections determine whether the common path continues between voltage levels.
+Forward and inverse transforms and the neutral impedance
+Define the rotation operator|A positive rotation of 120° applied three times gives one full turn. Factor the difference of cubes and use the fact that a differs from one.|a=e^{j2\pi/3},\quad a^3=1|(a-1)(a^2+a+1)=0|1+a+a^2=0,\quad a^*=a^2
+Synthesize phase quantities|Let I₀, I₁ and I₂ denote the phase A values of the zero, positive and negative sets. For positive sequence B lags A by 120°. For negative sequence it leads by 120°.|I_a=I_0+I_1+I_2|I_b=I_0+a^2 I_1+a I_2|I_c=I_0+a I_1+a^2 I_2
+Extract zero sequence|Add the rows. The coefficients of both rotating sets vanish by the rotation identity.|I_a+I_b+I_c=3I_0+(1{+}a{+}a^2)(I_1{+}I_2)|I_0=(I_a+I_b+I_c)/3
+Extract the rotating sets|Multiply the B row by a and C row by a². The positive-sequence coefficient becomes 1 + a³ + a³. For negative sequence interchange the two multipliers.|I_a+a I_b+a^2 I_c=3I_1|I_a+a^2 I_b+a I_c=3I_2|I_1=\tfrac13(I_a+a I_b+a^2 I_c)|I_2=\tfrac13(I_a+a^2 I_b+a I_c)
+Obtain sequence impedances|For identical self impedance Zs and equal mutual impedance Zm, write the phase A drop. In a rotating set the neighbors sum to −Ia. In the common set each equals Ia.|V_a=Z_s I_a+Z_m(I_b+I_c)|Z_1=Z_2=Z_s-Z_m|Z_0=Z_s+2Z_m
+Include the neutral path|With neutral impedance Zn, the return current produces an extra drop common to all phases. Divide this term by the zero-sequence phase current.|I_n=3I_0,\quad V_n=3Z_n I_0|Z_{0,\rm total}=Z_s+2Z_m+3Z_n
+The equality of positive and negative impedances follows from the symmetric passive matrix assumed above. A rotating generator can respond differently to the two sequences because the rotating fields move differently relative to its rotor.
+
+LG, LL and LLG Faults
+How the fault boundary couples independent networks
+Before the fault a balanced source supplies only positive-sequence voltage. Negative and zero networks can still carry current during a fault because the fault imposes relations among the phase voltages and currents. The source driving the other two networks is the positive-sequence system acting through those boundary conditions.
+Phase labels matter. Taking A as the faulted phase for LG and as the healthy phase for LL and LLG makes the algebra compact. The currents here are currents entering the fault, with prefault load neglected. For a different choice of faulted phases the phasor angles rotate. In an otherwise symmetric system the corresponding magnitudes are unchanged.
+Derive all three bolted fault connections
+Set the sequence terminal laws|Let E be the prefault positive-sequence phase voltage. For currents directed toward the fault, passive network drops subtract from their internal source voltages. Only the positive network has a source.|V_1=E-Z_1I_1|V_2=-Z_2I_2,\quad V_0=-Z_0I_0
+Apply the A-to-ground conditions|B and C have zero fault current, so each sequence current is one third of Ia. The faulted phase voltage is the sum of the three sequence voltages and vanishes.|I_b=I_c=0\Rightarrow I_0=I_1=I_2=I_a/3|0=V_a=E-(Z_1+Z_2+Z_0)I_a/3|I_a^{LG}=\frac{3E}{Z_1+Z_2+Z_0}
+Apply the B-to-C conditions|No current enters phase A and the other two are opposite. Hence zero sequence vanishes and negative current is the negative of positive current. Equal phase voltages force equal rotating-sequence voltages.|I_a=0,\quad I_b=-I_c\Rightarrow I_0=0,\ I_2=-I_1|V_b-V_c=(a^2-a)(V_1-V_2)=0|E-Z_1I_1=Z_2I_1|I_1^{LL}=E/(Z_1+Z_2)
+Recover the LL phase current|Substitute the sequence currents in the inverse transform. The difference between the two unit rotations has magnitude √3.|I_b=(a^2-a)I_1=-j\sqrt3 I_1|I_c=-I_b,\quad\lvert I_b\rvert=\sqrt3\lvert I_1\rvert
+Apply the B–C–ground conditions|Both faulted voltages vanish. Their difference gives V₁ = V₂. Inserting this in the B voltage equation and using a + a² = −1 gives V₀ = V₁. Let their common value be V.|0=V_b=V_0+(a+a^2)V_1=V_0-V_1|I_a=0\Rightarrow I_1=-I_0-I_2|I_1=V(1/Z_0+1/Z_2)
+Solve the parallel combination|Invert the last admittance, substitute V into the positive network, then divide the branch voltage by the zero-sequence impedance. The physical ground return is the phase current sum.|Z_p=\frac{Z_0Z_2}{Z_0+Z_2},\quad V=I_1 Z_p|E-Z_1I_1=I_1 Z_p|I_1^{LLG}=\frac E{Z_1+Z_p}|I_0=-I_1\frac{Z_2}{Z_0+Z_2},\quad I_g=3I_0
+As the zero-sequence path opens, LG current tends to zero. For LLG the parallel combination tends to Z₂ and ground current vanishes, recovering the LL result. A nonzero fault impedance changes the boundary conditions.
+
+Circuit Breaker Selection
+Source strength, time and current conventions
+Fault current varies with time. A symmetrical RMS value describes the alternating component. The initial instantaneous waveform may also contain a decaying unidirectional component whose value depends on the switching instant and the ratio of reactance to resistance. In a rotating source the alternating component itself can also change as the machine moves out of its subtransient state.
+Continuous current describes the thermal duty of ordinary service. Short-time withstand concerns heating over a specified brief interval, while peak current also matters for mechanical forces. Interruption involves the recovery of voltage across opening contacts. These quantities have different units or time references. A single fault MVA number can support an initial network comparison but cannot establish that a device satisfies every duty.
+From source impedance to symmetrical short-circuit level
+Replace the source network|For a balanced bolted fault, use the positive-sequence Thévenin equivalent. Let V be nominal line-to-line RMS voltage and assume nominal prefault phase voltage. Use the magnitude of the impedance in ohms.|E_{\rm ph}=V/\sqrt3|I_{sc}=\frac{V}{\sqrt3\lvert Z_{\rm th}\rvert}
+Form the conventional fault level|Use nominal voltage as the reference and multiply the per-phase apparent value by three. Substitute the current from the previous step.|S_{sc}=3(V/\sqrt3)I_{sc}|S_{sc}=\sqrt3 VI_{sc}=\frac{V^2}{\lvert Z_{\rm th}\rvert}
+Move to per unit|Choose the nominal voltage as the voltage base. Insert the impedance base into the previous expression and cancel the voltage squared.|Z_b=V^2/S_b,\quad Z_{\rm th}=z_{pu}Z_b|S_{sc}=\frac{V^2}{\lvert z_{pu}\rvert V^2/S_b}|S_{sc}=S_b/\lvert z_{pu}\rvert
+Recover amperes|Use the balanced base current. If the prefault voltage magnitude is e per unit rather than exactly one, the current scales proportionally for fixed source impedance.|I_b=S_b/(\sqrt3 V)|I_{sc}=I_b e/\lvert z_{pu}\rvert
+Distinguish crest from RMS|For a purely sinusoidal symmetrical component the mean square of sine is one half. This derivation deliberately excludes any decaying offset. The actual first peak requires the additional transient information.|i(t)=I_m\sin(\omega t+\theta)|I_{sc}^2=I_m^2/2|I_{m,\rm sym}=\sqrt2 I_{sc}
+Using line kV and symmetrical kA gives MVA. Halving the magnitude of source impedance at a fixed voltage doubles both current and fault level. It does not determine how long the duty persists.
+
+HVDC Links, Rectification and Inversion
+How a bridge selects line-to-line voltage segments
+In an ideal three-phase line-commutated bridge, one valve group connects the positive DC terminal to an AC phase while the other group connects the negative terminal to a different phase. The DC terminal voltage is the difference between those two phase voltages. Under continuous current a pair conducts over each 60° interval and each valve participates in two consecutive intervals.
+With zero firing delay the segment is centered on the crest of the relevant line voltage. Delaying every commutation shifts that window. The area under the selected segment shrinks, reaches zero and then becomes negative. This signed area determines the average DC voltage. The waveform still contains ripple, which is why a smoothing reactor is used even when the average is steady.
+Six-pulse bridge average and reversal of active power
+Find the waveform peak|Let Vp and VLL be RMS phase and line voltages on the valve side. Subtract two phase sinusoids displaced by 120°. Center the angle θ on the peak of the resulting line voltage.|v_a-v_b=\sqrt2 V_p[\sin x-\sin(x-2\pi/3)]|v_a-v_b=\sqrt6 V_p\cos(x-\pi/3)|V_{LL}=\sqrt3 V_p,\quad v_{ab}=\sqrt2 V_{LL}\cos\theta
+Define the conduction interval|Six identical segments fill one cycle. With zero overlap, delay α shifts both endpoints by the same angle. Divide the segment integral by its angular duration.|\Delta\theta=2\pi/6=\pi/3|\theta_1=\alpha-\pi/6,\quad\theta_2=\alpha+\pi/6|V_d=\frac{3\sqrt2 V_{LL}}{\pi}\int_{\theta_1}^{\theta_2}\cos\theta\,d\theta
+Evaluate the integral|Use the sine difference identity. The midpoint of the two angles is α and their half difference is π/6.|\int_{\theta_1}^{\theta_2}\cos\theta\,d\theta=\sin\theta_2-\sin\theta_1|\sin\theta_2-\sin\theta_1=2\cos\alpha\sin(\pi/6)|2\sin(\pi/6)=1
+Identify the no-delay voltage|Collect the constant factors and evaluate the dimensionless coefficient. The voltage in this expression is RMS line-to-line voltage.|V_{d0}=\frac{3\sqrt2}{\pi}V_{LL}\approx1.3505V_{LL}|V_d=V_{d0}\cos\alpha
+Average the power|For constant positive direct current Id take current outside the averaging operation. Complementary operating angles about 90° reverse the sign of the average power.|P_d=\langle v_d I_d\rangle=V_{d0} I_d\cos\alpha|\cos(\pi-\alpha)=-\cos\alpha|P_d(\pi-\alpha)=-P_d(\alpha)
+At 0° the average is maximal and at 90° the positive and negative segment areas cancel. The inverter range needs a sustaining DC source and commutation margin. The ideal integral does not specify practical firing limits.
+
+HVDC Power Flow and Control
+Why current responds gradually to a voltage imbalance
+The converter terminals control voltages, while the DC line and reactor determine how quickly current can change. Immediately after a step in voltage, reactor current is continuous because a finite voltage cannot produce an instantaneous finite change in flux linkage. The initial slope is set by the voltage imbalance divided by inductance. Resistance then reduces the imbalance as current rises.
+Two different angle constraints enter the link. Rectifier delay determines its available driving voltage. At the inverter, current transfer takes a finite overlap angle and the outgoing valve needs a subsequent interval to recover its blocking capability. A constant extinction-angle controller adjusts the firing instant when overlap changes. The simple DC circuit describes the electrical response between such control changes.
+DC current transient, power balance and extinction margin
+Write the loop equation|Use positive sending voltage Vr and positive receiving counter-voltage Vi. Let R and L be total loop resistance and smoothing inductance. Take current positive from rectifier to inverter.|\Delta V=V_r-V_i|\Delta V=RI+L\,dI/dt
+Find the steady value|For fixed terminal voltages and positive R, set the derivative to zero. Subtract this equilibrium equation from the original one.|I_\infty=\Delta V/R|L\frac{d}{dt}(I-I_\infty)=-R(I-I_\infty)
+Integrate the deviation|Let u be the displacement from equilibrium. For a nonzero initial deviation, separate variables. Exponentiation retains the initial sign. The zero-deviation solution is constant.|u=I-I_\infty,\quad du/u=-(R/L)\,dt|\ln\left\lvert u(t)/u(0)\right\rvert=-Rt/L|\tau=L/R|I(t)=I_\infty+(I_0-I_\infty)e^{-t/\tau}
+Balance power|Multiply the loop equation by instantaneous current. Recognize the reactor term as the rate of change of magnetic energy. At equilibrium only resistance dissipates real power in this line model.|V_rI-V_iI=RI^2+\frac{d}{dt}(\tfrac12 LI^2)|P_{\rm loss}=RI_\infty^2|P_{\rm received}=V_i I_\infty
+Find the ideal current order angle|In the ideal no-overlap rectifier model, substitute the desired current into the equilibrium equation. Invert the cosine to find the required firing delay if the argument and operating limits permit it.|V_{d0}\cos\alpha_r=V_i+RI_{\rm order}|\alpha_r=\arccos\frac{V_i+RI_{\rm order}}{V_{d0}}
+Account for inverter overlap|In electrical radians the advance from inverter firing to the next relevant voltage zero is β. Current transfer consumes μ of that interval. The remainder is extinction margin γ.|\beta=\pi-\alpha_i,\quad \beta=\mu+\gamma|\gamma=\pi-\alpha_i-\mu|\Delta\gamma=0\Rightarrow\Delta\alpha_i=-\Delta\mu
+At one time constant the deviation from equilibrium is about 36.8% of its initial value. In the one-way model, if current reaches zero and the voltage difference opposes conduction, stop the continuous-current solution there.
+
+HVDC Reactive Power and Applications
+Displacement, distortion and the AC terminal
+Even if DC current is perfectly smooth, each AC phase of a six-pulse bridge carries a switched current. Under ideal continuous conduction it carries positive direct current for 120°, zero for 60°, negative direct current for 120° and zero for another 60°. This shape contains harmonics, so its RMS value is greater than the RMS value of its fundamental component alone.
+With a sinusoidal AC supply only the current component at supply frequency contributes to average active power. The harmonics still heat conductors. Delaying the current pulses changes the displacement of the fundamental relative to voltage. These two mechanisms reduce true power factor independently. Local reactive compensation can correct fundamental displacement while harmonic currents still require separate treatment.
+Fundamental current, converter vars and true power factor
+Compute total RMS current|Assume a balanced ideal six-pulse bridge with constant Id, sinusoidal AC voltage and no overlap. A phase carries current of magnitude Id for 240° of each cycle.|I_{\rm rms}^2=\frac{240^\circ}{360^\circ}I_d^2|I_{\rm rms}=\sqrt{2/3}\,I_d
+Extract the fundamental|With zero delay take phase voltage proportional to sine. The positive current pulse occupies π/6 to 5π/6. Half-wave symmetry doubles its contribution to the first sine coefficient. The cosine coefficient vanishes by symmetry.|b_1=\frac{2I_d}{\pi}\int_{\pi/6}^{5\pi/6}\sin\theta\,d\theta|b_1=\frac{2I_d}{\pi}[\cos(\pi/6)-\cos(5\pi/6)]|b_1=\frac{2\sqrt3}{\pi}I_d,\quad I_1=b_1/\sqrt2
+Apply firing delay|Shifting the entire ideal pulse train by α shifts its fundamental by the same angle. The RMS magnitude is unchanged. Use the three-phase real power law.|I_1=\frac{\sqrt6}{\pi}I_d|P=\sqrt3 V_{LL} I_1\cos\alpha|P=\frac{3\sqrt2}{\pi}V_{LL}I_d\cos\alpha=V_d I_d
+Compute fundamental reactive demand|Resolve fundamental apparent power along the quadrature direction. Divide by real power when it is nonzero. The tangent relation uses the signed power and displacement angle under a consistent AC convention.|S_1=\sqrt3 V_{LL}I_1|Q_1=S_1\sin\alpha,\quad P=S_1\cos\alpha|Q_1/P=\tan\alpha
+Include distortion|True apparent power uses total RMS current. Divide the fundamental current by that total to find the distortion factor for this ideal waveform.|\mathrm{PF}=\frac{P}{\sqrt3 V_{LL}I_{\rm rms}}|\mathrm{PF}=\frac{I_1}{I_{\rm rms}}\cos\alpha|\frac{I_1}{I_{\rm rms}}=\frac{\sqrt6/\pi}{\sqrt{2/3}}=\frac3\pi|\mathrm{PF}=\frac3\pi\cos\alpha
+At zero firing delay the fundamental reactive power is zero, yet the ideal six-pulse waveform has a true power factor of only about 0.955. The lab reports fundamental reactive demand and does not model filters, overlap or harmonic losses.
