@@ -111,3 +111,25 @@ test("matched and shorted wave terminations", () => {
   near(solve(11, 0, 300, 30)[2], 0);
   near(solve(11)[0], 10);
 });
+test("Each lesson has a distinct explanation and a three-step worked example", () => {
+  const rows = readFileSync("content/topics.txt", "utf8").trim().split(/\r?\n/);
+  const blocks = readFileSync("content/study.txt", "utf8")
+    .trim()
+    .split(/\r?\n\r?\n/)
+    .map((b) => b.split(/\r?\n/));
+  assert.equal(blocks.length, rows.length);
+  assert.equal(new Set(blocks.map((b) => b[4])).size, rows.length);
+  for (const [i, fields] of blocks.entries()) {
+    const title = rows[i].split("|")[0];
+    assert.equal(fields.length, 10, title);
+    assert.ok(
+      fields.every((t) => t.trim().length > 0),
+      title,
+    );
+    assert.ok(fields[0].endsWith("?"), title);
+    assert.ok(
+      fields.slice(5, 8).some((t) => /\d/.test(t)),
+      title,
+    );
+  }
+});

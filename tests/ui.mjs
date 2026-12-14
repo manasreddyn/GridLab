@@ -22,6 +22,13 @@ await p.getByLabel("Dark mode").click();
 await p.waitForTimeout(300);
 await p.screenshot({ path: "../work/phone.png" });
 await p.getByText("Start learning").click();
+await p.getByRole("button", { name: "Worked example", exact: true }).click();
+assert.equal(await p.locator(".steps li").count(), 3);
+assert.ok(
+  await p
+    .locator("#example")
+    .evaluate((el) => el.getBoundingClientRect().top < 50),
+);
 await p.getByRole("button", { name: "Mark complete" }).click();
 await p.locator("textarea").fill("Test note");
 await p.reload();
@@ -69,6 +76,10 @@ for (const width of [320, 390, 1280]) {
   ]) {
     await p.goto(url + "#" + path);
     await p.waitForTimeout(65);
+    if (path.startsWith("topics/")) {
+      await p.locator(".reading .katex").first().waitFor();
+      assert.equal(await p.locator(".steps li").count(), 3);
+    }
     const r = await p.evaluate(() => [
       document.documentElement.scrollWidth,
       document.querySelectorAll(".katex-error").length,

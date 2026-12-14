@@ -96,3 +96,9 @@ export const fresh = {
   saved: [] as { id: number; x: number[] }[],
 };
 export type State = typeof fresh;
+
+import studyText from "./content/study.txt?raw";
+export const study = studyText
+  .trim()
+  .split(/\r?\n\r?\n/)
+  .map((block) => block.split(/\r?\n/));

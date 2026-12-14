@@ -18,6 +18,8 @@ Use Node 24 and npm. Run `npm ci`, then `npm run dev` on port 3000. Run `npm tes
 With a server running, execute `node tests/ui.mjs` for a fresh headless Chromium session. Set GRIDLAB_URL to the server URL including the trailing slash when using a different port. Tests expect /usr/bin/chromium. They exercise persistence, quiz retry, experiment saving, backup restoration, PDF search and viewport widths from 320 to 1280 pixels. Temporary captures go into ../work.
 
 ## Content and limitations
+- Each block of content/study.txt follows topic order. The ten lines contain a guiding question, two explanations, derivation commentary, a problem, three solution steps, a caution and a lab prompt. Separate blocks with a blank line.
+- Run `node tests/buttons.mjs` against the production preview on port 4173 to check labeled buttons at four viewport widths in both themes. Set GRIDLAB_URL for a different server.
 
 - The supplied GridLab PRD v2 is the curriculum source. Related syllabus items share lessons. The GATE mapping is a study aid pending comparison with the official exam year. Unavailable GATE and extended subjects are labeled Planned.
 - Each row of content/topics.txt stores a title, objective, analogy, theory, three KaTeX steps, interpretation and application separated by vertical bars. IDs are zero-based. Append lessons to preserve existing IDs. Map them in data.ts and configure the interactive graph in ExperimentView.tsx. Each lesson has three rows in content/questions.txt with a prompt, correct answer, two distractors and explanation.

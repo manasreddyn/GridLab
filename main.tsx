@@ -1,3 +1,4 @@
+import { study } from "./data";
 import ExperimentView, { preset } from "./ExperimentView";
 import { unitFor, syllabus } from "./data";
 import React, { useState, useEffect, lazy, Suspense } from "react";
@@ -158,6 +159,7 @@ function App({ initial }: { initial: State }) {
     const active = s.stars.includes(key);
     return (
       <button
+        className="iconOnly"
         aria-label={active ? "Remove bookmark" : "Bookmark"}
         title={active ? "Remove bookmark" : "Bookmark"}
         onClick={() =>
@@ -413,6 +415,18 @@ function App({ initial }: { initial: State }) {
     );
   }
   function lesson() {
+    const [
+      why,
+      mechanism,
+      reasoning,
+      explanation,
+      problem,
+      step1,
+      step2,
+      step3,
+      caution,
+      experiment,
+    ] = study[i];
     const [title, obj, analogy, theory, ...body] = topics[i],
       lab = labFor(i),
       finished = s.done.includes(i);
@@ -435,29 +449,76 @@ function App({ initial }: { initial: State }) {
             Prerequisite · {topics[prereq][0]}
           </a>
         )}
-        <h2>Intuition</h2>
-        <p>{analogy}</p>
-        <h2>Theory</h2>
-        <p>{theory}</p>
-        <h2>Derivation</h2>
-        <Suspense fallback={<p>Loading equations…</p>}>
-          <Equations lines={body.slice(0, 3)} />
-        </Suspense>
-        <p>{body[3]}</p>
-        {i < 14 ? (
-          <Visual key={"visual-" + i} id={i} />
-        ) : (
-          <ExperimentView key={"experiment-" + i} id={i} />
-        )}
-        <h2>Try it in the lab</h2>
-        <Row
-          href={"lab/" + lab + "/x" + preset(i).join(",")}
-          title={models[lab].title}
-          icon={<FlaskConical />}
-        />
-        <h2>In practice</h2>
-        <p>{body[4]}</p>
-        <h2>Check your understanding</h2>
+        <div
+          className="lessonJumps"
+          role="group"
+          aria-label="Jump to lesson section"
+        >
+          {[
+            ["example", "Worked example"],
+            ["experiment", "Lab"],
+            ["assessment", "Practice"],
+            ["notes", "Notes"],
+          ].map(([target, title]) => (
+            <button
+              type="button"
+              key={target}
+              onClick={() => {
+                const el = document.getElementById(target);
+                el?.focus({ preventScroll: true });
+                el?.scrollIntoView();
+              }}
+            >
+              {title}
+            </button>
+          ))}
+        </div>
+        <article className="reading">
+          <h2>{why}</h2>
+          <p>{analogy}</p>
+          <p>{mechanism}</p>
+          <p>{reasoning}</p>
+          <h2>From theory to calculation</h2>
+          <p>{theory}</p>
+          <h3>Derivation</h3>
+          <Suspense fallback={<p>Loading equations…</p>}>
+            <Equations lines={body.slice(0, 3)} />
+          </Suspense>
+          <p>{explanation}</p>
+          <p>{body[3]}</p>
+          <h2 id="example" tabIndex={-1}>
+            Worked example
+          </h2>
+          <p className="problem">{problem}</p>
+          <ol className="steps">
+            {[step1, step2, step3].map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <aside className="caution">
+            <h3>What to watch for</h3>
+            <p>{caution}</p>
+          </aside>
+          <h2 id="experiment" tabIndex={-1}>
+            Try it in the lab
+          </h2>
+          <p>{experiment}</p>
+          {i < 14 ? (
+            <Visual key={"visual-" + i} id={i} />
+          ) : (
+            <ExperimentView key={"experiment-" + i} id={i} />
+          )}
+          <Row
+            href={"lab/" + lab + "/x" + preset(i).join(",")}
+            title={models[lab].title}
+            icon={<FlaskConical />}
+          />
+          <h2>In practice</h2>
+          <p>{body[4]}</p>
+        </article>
+        <h2 id="assessment" tabIndex={-1}>
+          Check your understanding
+        </h2>
         {levels.map((l, j) => (
           <Row
             key={l}
@@ -491,7 +552,9 @@ function App({ initial }: { initial: State }) {
           ))}
           <a href="#library">Search your PDF →</a>
         </details>
-        <h3>My notes</h3>
+        <h3 id="notes" tabIndex={-1}>
+          My notes
+        </h3>
         <textarea
           aria-label="My notes"
           placeholder="Write a note… Saved on this device."
@@ -500,7 +563,7 @@ function App({ initial }: { initial: State }) {
             change({ notes: { ...s.notes, [i]: e.target.value } })
           }
         />
-        <div className="bar">
+        <div className="bar lessonActions">
           <button
             className="solid"
             onClick={() =>
@@ -631,6 +694,7 @@ function App({ initial }: { initial: State }) {
                   .join(" · ")}
               />
               <button
+                className="iconOnly"
                 aria-label="Delete saved experiment"
                 onClick={() =>
                   change({ saved: s.saved.filter((_, k) => k !== j) })
@@ -676,7 +740,7 @@ function App({ initial }: { initial: State }) {
           .split(/\s+/)
           .every((term) => t.toLowerCase().includes(term));
       const matches = topics.map((t, j) =>
-        match(t.join(" ") + " Unit " + unitFor(j)),
+        match(t.join(" ") + " " + study[j].join(" ") + " Unit " + unitFor(j)),
       );
       return (
         <>

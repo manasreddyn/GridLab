@@ -78,7 +78,8 @@ button,
   justify-content: center;
   transition: background 0.15s;
 }
-button:has(> svg:only-child) {
+button.iconOnly,
+.tools button {
   width: 42px;
   padding: 0;
 }
@@ -675,5 +676,106 @@ td:nth-child(2) {
   .btn,
   button {
     padding: 0 12px;
+  }
+}
+.lessonActions {
+  flex-wrap: wrap;
+}
+.lessonActions > * {
+  flex: none;
+  white-space: nowrap;
+}
+.lessonActions > a {
+  padding: 10px 0;
+}
+.lessonActions > button,
+.wide button {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .lessonActions > button {
+    width: 100%;
+  }
+  .lessonActions > a {
+    margin-left: auto;
+  }
+}
+.reading > p,
+.steps,
+.caution p {
+  color: var(--fg);
+  line-height: 1.8;
+  font-size: 1.04rem;
+  font-weight: 380;
+}
+.reading > p {
+  margin: 14px 0 18px;
+}
+.reading .problem {
+  font-weight: 570;
+}
+.steps {
+  padding-left: 1.6rem;
+}
+.steps li {
+  padding-left: 0.35rem;
+  margin: 0 0 1rem;
+}
+.steps li::marker {
+  font-weight: 600;
+  color: var(--body);
+}
+.caution {
+  border-left: 3px solid var(--edge);
+  padding-left: 20px;
+  margin: 30px 0;
+}
+.caution h3 {
+  margin: 0;
+}
+.caution p {
+  margin: 8px 0 0;
+}
+.reading .eq + .eq {
+  margin-top: -6px;
+}
+@media (max-width: 600px) {
+  .reading > p,
+  .steps,
+  .caution p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .steps {
+    padding-left: 1.2rem;
+  }
+}
+.lessonJumps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 20px 0 32px;
+}
+.lessonJumps button {
+  padding: 0 13px;
+  font-size: 13px;
+  min-height: 38px;
+  white-space: nowrap;
+}
+.lessonJumps button:hover {
+  border-color: var(--body);
+}
+main :is(h2, h3)[tabindex] {
+  scroll-margin-top: 20px;
+}
+@media (max-width: 460px) {
+  .lessonJumps {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .lessonJumps button {
+    min-height: 42px;
   }
 }

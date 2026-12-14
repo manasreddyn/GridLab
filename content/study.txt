@@ -1,0 +1,329 @@
+Why can two loads draw the same current but use different amounts of energy?
+Follow a complete cycle at the load terminals. Choose the current direction into the terminal marked positive for voltage. When voltage and current have the same sign, energy enters the load. When their signs differ, energy returns to the source. A resistor absorbs energy on both halves of the cycle because both signs reverse together.
+A motor also stores energy in a magnetic field. As the field grows and collapses, some energy passes back and forth along the wires. The meter that measures energy in kWh counts the net transfer. The wires still carry the entire current, including the part associated with this exchange. Both conductors therefore heat up even when only part of the current contributes to useful output.
+A 230 V supply is specified by its root mean square (RMS) voltage. Its sinusoidal peak is about 325 V. Multiplying the two peak waveforms gives a factor of two. The product-to-sum identity cancels that factor and separates a constant term from a cosine that completes two cycles per supply cycle. At 50 Hz the resulting power ripple is at 100 Hz.
+How much feeder loss can a better power factor save on a 2 kW, 230 V load?
+Start with a power factor of 0.8. Rearranging the real power equation gives I = 2,000/(230 × 0.8) = 10.87 A.
+Take the total resistance of both wires as 0.6 Ω. They dissipate I²R = 10.87² × 0.6 ≈ 70.9 W. At unity power factor, the same 2 kW needs only 8.70 A.
+The new loss is about 45.4 W. The difference is 25.5 W, or 36% of the original wire loss. This comparison holds load voltage and real power fixed and ignores losses in the correction equipment.
+Multiplying RMS volts by RMS amps gives volt-amperes. It gives the correct number of watts only at unity power factor. For distorted waveforms, use average instantaneous power because the phase angle alone no longer captures the full power factor.
+Hold current fixed first and change power factor. Then adjust current to keep kW fixed. Which experiment represents the feeder calculation above?
+
+Where does the square root of three come from?
+A voltmeter between lines A and B measures the difference of their potentials. Draw two arrows of equal length from a common neutral point, separated by 120°. The arrow from the tip of B to the tip of A represents the line voltage. Its length depends on the angle between the two arrows.
+In a star connection, one line feeds each winding directly. In delta, each winding sits between two lines, and a line carries the difference between two winding currents. The same geometry therefore appears in the voltage conversion for star and the current conversion for delta.
+For star, the cosine rule gives Vab² = Vph² + Vph² − 2Vph² cos 120°. Since cos 120° = −½, the result is 3Vph². Taking the square root explains the conversion. Each winding contributes one third of total real power under balanced conditions.
+A motor delivers 11 kW at 90% efficiency and 0.85 power factor on a 415 V supply. What line current should you expect?
+Work back from mechanical output. Electrical input is 11/0.90 = 12.22 kW. The difference of about 1.22 kW covers internal losses.
+Divide by the power factor to obtain 14.38 kVA. Use the line voltage in the total power equation to get I = 14,380/(√3 × 415) ≈ 20 A.
+Check with a star equivalent. Each phase has about 240 V and 20 A, giving roughly 4.08 kW per phase. Three phases reproduce the total input within rounding.
+The balanced formula assumes equal loads and sinusoidal waveforms. In a four-wire system with unequal single-phase loads, calculate each phase separately. Their currents may leave a nonzero sum that returns through the neutral.
+At the same line voltage, line current and power factor, compare the two kW readings. Explain why the ratio is √3 even though the machine has three windings.
+
+How can a capacitor reduce supply current while a motor does the same work?
+Draw the voltage phasor along the horizontal axis. Resolve the current into a component along that axis and one perpendicular to it. Only the first component has a nonzero average product with the voltage. The second describes energy moving into and out of electric or magnetic fields.
+A motor draws lagging current. A parallel capacitor draws leading current. At the upstream junction their perpendicular components partly cancel, while the motor still draws its own winding current. The supply and the cables upstream of the junction benefit from the smaller resultant.
+Conjugating current reverses its phasor angle. This makes the argument of complex power the voltage angle minus the current angle. Under the passive convention, the imaginary part is positive for a lagging load. Complex powers add component by component, so add all kW and all kvar before finding the magnitude.
+A workshop consumes 75 kW at 0.75 lagging. How much compensation raises the power factor to 0.95 lagging?
+The initial magnitude is 75/0.75 = 100 kVA. From the right triangle, reactive demand is √(100² − 75²) = 66.14 kvar.
+The target angle is arccos 0.95. The permitted reactive demand is 75 tan(arccos 0.95) = 24.65 kvar.
+The capacitor supplies the difference, about 41.49 kvar. The supply now carries 78.95 kVA. At unchanged voltage the upstream current falls by about 21%.
+Subtracting the two kVA magnitudes would give 21.05, which is the reduction in apparent power. The capacitor changes the vertical side of the power triangle, so its rating must come from the change in kvar.
+At 0.75 power factor, compare Q/P with tan(arccos 0.75). Repeat at 0.95 and use the two ratios to check the calculation.
+
+Why do engineers change bases before adding impedances?
+A transformer may be labeled 8% impedance and a generator 15% reactance. Each percentage refers to that device’s own rating. An impedance of 0.08 pu means a rated current produces an impedance drop equal to 8% of the selected voltage base. The physical number of ohms depends on both ratings.
+Choose one power base for the entire network. Set the voltage base at one bus, then carry it across each transformer using its nominal voltage ratio. An actual impedance referred through a transformer scales as the square of the turns ratio. The base impedance scales by the same factor, so their ratio survives the conversion.
+To change bases on the same side, first recover ohms by multiplying the old per-unit value by the old base impedance. Divide by the new base impedance. Combining those steps gives Znew = Zold × (Snew/Sold) × (Vold/Vnew)². The voltage ratio runs in the opposite direction to the power ratio.
+A 25 MVA, 11 kV transformer has 8% leakage reactance. Find its value on a 100 MVA, 11 kV base.
+Convert 8% to 0.08 pu. The original impedance base is 11²/25 = 4.84 Ω, so the leakage reactance on that side is 0.3872 Ω.
+The new impedance base is 11²/100 = 1.21 Ω. Dividing 0.3872 by 1.21 gives 0.32 pu.
+Check with the ratio method. Voltage is unchanged and the power base is four times larger, so the per-unit reactance must be four times larger. The physical transformer has stayed the same.
+Mixing phase voltage with total three-phase MVA produces a factor-of-three error. Use line-to-line kV with total MVA, or phase kV with one third of the total MVA.
+Keep impedance at 10 Ω and double base power. Restore the original power and double base voltage instead. Explain the different multipliers.
+
+Why does an inductor develop voltage when its current changes?
+A current establishes a magnetic field around a conductor. The field links the circuit formed by the outgoing and returning paths. Flux linkage counts the flux linked by each turn and adds those contributions. For a coil of N turns that all link the same flux Φ, the linkage is NΦ.
+When the current changes, the magnetic field changes too. Faraday’s law gives an induced electromotive force opposing that change. A source increasing the current must supply a terminal voltage to balance this effect. With current entering the positive terminal, the voltage drop is positive for an increasing positive current.
+For a linear inductor, doubling current doubles flux linkage. During a small current increase the source supplies energy iL di. The current grows from zero to I, so its average over that integration interval is I/2. This explains the half in the energy formula. Under sinusoidal excitation differentiation also explains why voltage leads current by 90°.
+A 20 mH inductor rises from 2 A to 6 A in 4 ms at a constant rate. What voltage and energy change result?
+Convert units first. L = 0.020 H and Δt = 0.004 s. The slope is (6 − 2)/0.004 = 1,000 A/s.
+The terminal voltage is 0.020 × 1,000 = 20 V. Stored energy increases from 0.040 J to 0.360 J.
+Check the net increase using average power. The average current is 4 A, so the source supplies 20 × 4 × 0.004 = 0.32 J.
+A constant current can maintain a magnetic field while the ideal inductive voltage is zero. A real coil also has resistance, so its total terminal voltage may remain nonzero under steady DC.
+Increase conductor spacing in the line lab. For a fixed current ramp, predict how the larger inductance would change the required voltage.
+
+Why does doubling wire separation add a fixed amount of inductance?
+Imagine a thin strip of width dx and length one metre between the wires. Near the outgoing conductor the magnetic field is strong. Farther away the same current produces a weaker field. Each additional strip contributes flux equal to field strength times strip area.
+Because field strength falls as 1/x, the strip from 1 cm to 2 cm contributes the same logarithmic integral as the much wider strip from 1 m to 2 m. Doubling the outer distance therefore adds a fixed contribution, regardless of the starting distance. The return conductor closes the path and limits the external field.
+The outside-field integral starts at the physical radius. Some flux also exists inside a solid wire. For uniform current density that internal contribution is μ₀/(8π) H/m per conductor. Combining it with the external term adds ¼ inside the logarithmic expression, equivalent to replacing r with r exp(−¼).
+Find the loop reactance of a 10 km two-wire line at 50 Hz with spacing 2 m and wire radius 1 cm.
+Convert radius to 0.010 m. The effective magnetic radius is 0.007788 m. The distance ratio is about 256.8 and its natural logarithm is 5.55.
+Each wire contributes 0.2 × 5.55 = 1.11 mH/km. Include both paths and the 10 km route to obtain 22.2 mH.
+Reactance is 2π × 50 × 0.0222 ≈ 6.97 Ω for the loop. A per-wire calculation would produce half that number.
+The factor 0.7788 assumes a solid round conductor with uniform current density. For stranded conductors use a published geometric mean radius when available. Applying the correction again would count internal flux twice.
+Choose the two-wire layout and double the spacing. Check whether the change in loop inductance equals 0.4 ln 2 mH/km.
+
+Why do neighboring currents have to be added with their signs?
+A conductor experiences magnetic fields produced by every current in the group. The conductor’s own field gives a self term, while the other conductors give mutual terms. Reversing a neighboring current reverses its contribution even when the physical arrangement is unchanged.
+For one isolated mathematical wire the flux integral keeps growing with the chosen outer boundary. In a complete circuit every outgoing ampere returns somewhere. At a sufficiently distant boundary, all wires are nearly the same distance away. Their common logarithmic contribution cancels when the current sum is zero.
+Separate each logarithm into a reference term and a distance term. The reference term has the same coefficient for all conductors except for the signed current. Its sum therefore vanishes. The self term uses the conductor’s GMR, while mutual terms use center-to-center distances.
+Wire A carries 10 A, with returns of 6 A at 2 m and 4 A at 4 m. Its GMR is 0.01 m. Find its linkage per metre.
+Choose a reference length of 1 m. The currents sum to 10 − 6 − 4 = 0, so the final value will be independent of that choice.
+The weighted sum is 10 ln 100 − 6 ln 0.5 − 4 ln 0.25 ≈ 55.76 A. Both return terms are positive here because the logarithms and the currents are negative.
+Multiply by 2 × 10⁻⁷ to obtain 11.15 μWb-turn/m. Dividing by 10 A gives an effective 1.115 mH/km for this fixed current division.
+If the chosen group has a nonzero current sum, look for a missing neutral, shield or earth return. Deleting the reference term in that case would hide a dependence on the omitted path.
+Start with the two-wire loop as a special case. Imagine combining both return currents at 2 m and predict whether the linkage increases or decreases.
+
+Why can a three-wire system be modeled with one inductance per phase?
+Imagine viewing an equilateral arrangement from phase A. Both neighboring conductors lie at exactly the same distance. Their fields still vary in time, but the geometric coefficient multiplying each neighbor’s current is identical. This lets us combine their phasors before evaluating the magnetic linkage.
+In a balanced set, phase B and phase C together supply the instantaneous return for phase A. No physical wire sits at the center of the triangle. The neutral in the equivalent circuit is a convenient common voltage reference created by symmetry.
+Substitute the sum of the two neighboring currents into the linkage expression. The two terms involving the remote reference cancel, leaving one logarithm with spacing in the numerator. Dividing by phase current gives the inductance of one phase. The same derivation works at either other corner of the triangle.
+A 60 km equilateral line has D = 6 m and GMR = 12 mm. Find its series reactance per phase at 50 Hz.
+Use metres throughout. The spacing ratio is 6/0.012 = 500, so the logarithm is 6.215.
+Inductance is 0.2 × 6.215 = 1.243 mH/km. Multiply by 60 and convert millihenries to henries to obtain 0.07458 H.
+Each phase has reactance 2π × 50 × 0.07458 = 23.43 Ω. At 100 A the magnitude of its reactive voltage drop is 2.34 kV per phase.
+The reactive drop is perpendicular to current. Its entire magnitude cannot simply be subtracted from the sending voltage magnitude to find the receiving voltage.
+Select the equilateral layout. Double spacing and radius together and explain why the predicted inductance remains unchanged.
+
+Why does a flat line need an equivalent spacing?
+Place three identical conductors in a horizontal row. The middle conductor is close to both neighbors, while each outer conductor has a distant neighbor. Even with balanced source voltages, unequal coupling can create different drops in the three phases.
+A complete transposition gives each phase equal exposure to each physical position. Because magnetic linkage depends logarithmically on distance, the correct average operates on those logarithms. The spacing that reproduces the averaged result is called geometric mean distance, or GMD.
+Adding three logarithms gives the logarithm of their product. Dividing the sum by three before exponentiation takes the cube root of that product. For equal adjacent spacings d in a flat arrangement the three distances are d, d and 2d. The equivalent distance is therefore about 1.26d.
+Compare an equilateral line of side 5 m and a transposed flat line with 5 m adjacent spacing. Both have 1 cm GMR.
+The equilateral line has GMD = 5 m. Its per-phase inductance is 0.2 ln(5/0.01) = 1.243 mH/km.
+For the flat line the outer separation is 10 m. Its GMD is the cube root of 250, or 6.30 m. Inductance becomes 1.289 mH/km.
+Subtract the values. The difference of 0.0462 mH/km also follows directly from 0.2 ln(1.26). The identical conductor radii cancel in this comparison.
+The arithmetic mean of 5, 5 and 10 is 6.67 m. Using it would overestimate the equivalent spacing. Also check that the physical line is transposed before treating the average as an exact representation of each phase in the simplified model.
+Switch from equilateral to flat without changing the spacing slider. Compare the GMD readings and check their ratio against the cube root of two.
+
+What exactly changes when conductors are transposed?
+Label the physical positions left, center and right. In the first section they carry A, B, C. In the second they carry C, A, B. In the third they carry B, C, A. Track A through the three sections and it visits left, center and right once each.
+This rotation spreads differences in mutual coupling across the three electrical phases. A load connected to phase A remains connected to phase A through the entire route. The conductors cross at special structures, but their electrical identities remain intact.
+Each section contributes its own voltage drop. Under the series model the same phase current passes through the sections, so their total inductances add. To find an equivalent value per kilometre, multiply each local value by its length, sum the products, and divide by total length.
+A phase sees effective values 1.0, 1.2 and 1.4 mH/km for sections of 20, 30 and 40 km. Would equal sections give the same result?
+Calculate the section inductances separately. They contribute 20, 36 and 56 mH, giving a total of 112 mH.
+Divide by 90 km to get 1.244 mH/km. The largest local value has the greatest weight because its section is longest.
+With three equal sections the average would be 1.2 mH/km, or 108 mH overall. Unequal exposure adds 4 mH for this phase relative to the equal-length case.
+A route can contain transposition structures and still have residual imbalance. Equal weighting requires equivalent lengths and consistent geometry. Changes in tower construction or section length can break that assumption.
+Inspect the flat transposed model. Its single reported phase value assumes equal exposure. Use the example to explain which extra measurements would be needed for unequal sections.
+
+What makes two small conductors behave like one larger conductor?
+A bundle consists of multiple subconductors connected to the same electrical phase. Each carries part of the phase current. The magnetic field linking a given subconductor includes a contribution from its own current and a contribution from its partner. Nearby phases see approximately the total current when phase spacing is large compared with bundle spacing.
+For a symmetric twin bundle, each subconductor carries half the current. Equal sharing gives the two logarithmic terms equal weight. Increasing the separation between the partners spreads the current across a larger region, increasing the effective magnetic radius.
+Half the sum of two logarithms equals the logarithm of the square root of their product. Apply that rule to the self radius and the partner distance. For larger or irregular bundles, include the distance from every subconductor to every other one, using the individual GMR for each self-distance.
+A line has 6 m phase spacing and 8 mm individual GMR. Compare a single conductor with twins separated by 0.2 m.
+The single-conductor value is 0.2 ln(6/0.008) = 1.324 mH/km per phase.
+The equivalent magnetic radius of the pair is √(0.008 × 0.2) = 0.040 m. The resulting phase inductance is 0.2 ln(6/0.040) = 1.002 mH/km.
+The reduction is about 24.3%. Although two parallel paths share the current, magnetic coupling between them prevents a simple halving of inductance.
+Bundle spacing describes conductors of the same phase. Phase spacing describes different phases. Interchanging these distances would reverse their effects on the logarithm.
+With twin spacing fixed at 0.2 m, compare single and twin arrangements. Watch the GMR output as you change the physical radius.
+
+Why does an unloaded AC cable still draw current?
+A source connected to two insulated conductors moves charge from one surface to the other. Equal and opposite charges create an electric field in the insulation. The work required to establish that field remains available as stored energy.
+Under steady DC, ideal charging current stops once the required charge has accumulated. With AC the voltage changes continuously, so the target charge changes too. Current is largest near voltage zero crossings, where the waveform has its steepest slope. At a voltage crest the field stores maximum energy while instantaneous current passes through zero.
+Differentiate charge with respect to time while holding capacitance constant. The derivative introduces angular frequency ω = 2πf and advances the sine wave by one quarter cycle. In steady sinusoidal operation the ideal capacitor returns as much energy as it receives over a full period.
+A 25 km cable has capacitance 0.2 μF/km per phase and operates at 33 kV line-to-line, 50 Hz. Estimate its charging current.
+Multiply the per-length value by route length. Each phase has 5 μF, or 5 × 10⁻⁶ F, to its grounded screen.
+Convert 33 kV line voltage to phase voltage. Each phase sees about 19,053 V. Current is 2π × 50 × 5 × 10⁻⁶ × 19,053 ≈ 29.9 A.
+The three-phase reactive magnitude is √3 × 33 kV × 29.9 A ≈ 1.71 Mvar. This current uses some of the cable’s thermal capacity even when the load takes no real power.
+An open receiving end removes load current. It leaves the electric field along the energized cable intact. Real insulation also has dielectric losses that the ideal capacitor model omits.
+Increase radius at fixed spacing. Predict the change in charging current at constant voltage and frequency using the ratio of the two capacitance readings.
+
+Which voltage belongs in a two-wire capacitance calculation?
+Take a long pair of equal wires carrying opposite line charges. In a symmetric environment the potential midway between them lies halfway between their potentials. With that midpoint chosen as zero, one conductor is at +V/2 and the other at −V/2.
+The charge magnitude on either wire is the same whether we describe the whole pair or one wire relative to neutral. The voltage used in the definition changes. Dividing by the smaller conductor-to-neutral voltage gives a larger numerical capacitance.
+For a cylindrical surface surrounding one wire, Gauss’s law spreads flux over circumference 2πx per metre. The resulting 1/x field integrates to a logarithm. The opposite charge contributes an equal potential difference by symmetry. Adding both contributions explains the factor of two in the pair voltage.
+Two air-spaced wires have a 1 m separation and 5 mm radius. Find pair and neutral capacitance over 8 km.
+Form the dimensionless ratio 1/0.005 = 200. The natural logarithm is 5.298. Using π times the permittivity of air gives about 5.25 nF/km between wires.
+Over 8 km this is 42.0 nF between wires. Each conductor has an equivalent capacitance of 84.0 nF to neutral.
+Check the equivalent circuit. Two equal 84 nF capacitors in series give 42 nF. Both descriptions therefore present the same capacitance to a source connected across the pair.
+The magnetic GMR correction belongs to flux inside a current-carrying wire. Here the potential integral begins at the metal surface. Substituting GMR would incorrectly reduce the calculated capacitance.
+Select the two-wire configuration and check the neutral reading against the pair reading at three different radii. Explain why the ratio stays fixed.
+
+How does three-phase geometry determine charging current?
+A phase conductor’s voltage depends on its own charge and on the charges carried by both neighboring phases. If the phases are balanced and equally spaced, the mutual distance terms have the same coefficient. The sum of the neighboring charges then equals the negative of the phase’s own charge.
+The result is a single equivalent capacitance from each phase to a common neutral. For a transposed line, average the potential coefficients over the three positions before taking their reciprocal. The same geometric mean distance used in inductance appears again, but this time the logarithm divides the field constant.
+Increasing phase spacing raises the voltage needed to support a given charge. Since capacitance is charge divided by voltage, this lowers capacitance. The magnetic calculation moves in the opposite direction because the enlarged region links more magnetic flux for the same current.
+Estimate charging current for a 100 km, 132 kV, 50 Hz line with GMD 5 m and conductor radius 1 cm.
+The spacing ratio is 500. The neutral capacitance is approximately 55.63/ln 500 = 8.95 nF/km in air.
+Multiply by 100 km to obtain 0.895 μF per phase. The phase voltage is 132/√3 ≈ 76.2 kV.
+Current per phase is 2π × 50 × 0.895 × 10⁻⁶ × 76,210 ≈ 21.4 A. Treating the voltage as uniform makes this a first estimate.
+Nearby earth, grounded shield wires and other circuits change the potential coefficients. For long routes the voltage also varies along the line. A distributed model can account for that variation.
+Switch between flat and triangular layouts. Compare the direction of the capacitance change with the inductance change for the same move.
+
+How much detail does a transmission line model need?
+Start with the question the model must answer. To estimate heating in a heavily loaded short feeder, the most important quantities may be current and resistance. To predict receiving voltage after removing a load, even a modest charging current can matter because the load current has disappeared.
+Every small length of line adds a series voltage drop and draws some shunt current. Consequently the current used to compute the next voltage drop can change along the route. A lumped circuit approximates this continuous interaction with a few elements. Subdividing the line into sections generally improves the representation at the cost of additional calculations.
+The primes distinguish quantities per kilometre from totals. Multiplying impedance per kilometre by length adds successive series elements. Multiplying admittance per kilometre by length adds the parallel paths. The charging estimate assumes the same phase voltage all along the line and negligible leakage conductance.
+A 50 km line has 0.1 Ω/km, 1 mH/km and 10 nF/km per phase. Is shunt current small at 110 kV and 50 Hz?
+The total series values are R = 5 Ω and L = 0.050 H. Thus X = 2π × 50 × 0.050 = 15.71 Ω, giving Z = 5 + j15.71 Ω.
+Total capacitance is 0.50 μF. With phase voltage 110,000/√3 V the approximate charging current is 2π × 50 × 0.50 × 10⁻⁶ × 63,509 ≈ 10 A.
+At 400 A load the ratio is 2.5%. At 40 A it is 25%. The same physical route can warrant different models depending on operating point and accuracy required.
+A length category alone cannot tell you the error. An underground cable and an overhead line of equal length can have very different capacitances. Also distinguish shunt admittance in siemens from impedance in ohms.
+Choose the medium model. Compare sending current with the short model at light and heavy loads. Use identical R, L, voltage and power factor for each pair.
+
+How does the angle of current affect the receiving voltage?
+Use the receiving phase voltage as a horizontal reference. For a lagging load the current points below that reference. The resistive drop points along the current and the inductive drop points 90° ahead of it. The sending voltage is the vector sum of the receiving voltage and both drops.
+The horizontal component of the total drop largely determines the change in voltage magnitude when the drop is small. The perpendicular component mostly changes angle. As the drop grows, the perpendicular part also makes a noticeable contribution to magnitude, and the full phasor calculation becomes important.
+Write lagging current as I cos φ − jI sin φ. Expanding its product with R + jX gives the horizontal part I(R cos φ + X sin φ) and vertical part I(X cos φ − R sin φ). Add the horizontal part to Vr before using the Pythagorean theorem.
+A balanced load receives 11 kV line-to-line at 100 A and 0.8 lagging. Each phase has Z = 1 + j2 Ω. Find sending voltage.
+Receiving phase voltage is 11,000/√3 = 6,350.85 V. The current has components 80 − j60 A because sin φ = 0.6.
+Multiply (1 + j2)(80 − j60) to get 200 + j100 V. Add this to the receiving phasor to obtain 6,550.85 + j100 V per phase.
+The magnitude is about 6,551.6 V. Multiply by √3 to obtain 11.35 kV line-to-line. The result exceeds the receiving voltage, consistent with a lagging load.
+Adding the magnitude of ZI directly to Vr assumes both phasors point in the same direction. Check the imaginary part before taking that shortcut.
+In the short model, reduce power factor while holding received MW fixed. Inspect both sending current and efficiency. Use the squared current in the loss expression to explain the trend.
+
+Why can a lightly loaded line have a higher voltage at the receiving end?
+The receiving shunt capacitance draws current that leads local voltage by a quarter cycle. Passing that current through series inductance rotates its voltage drop by another quarter cycle. The resulting component points back toward the origin of the voltage diagram.
+At light load this effect can dominate the normal drop due to load current. The sending voltage required to maintain a particular receiving voltage can then be smaller than that receiving voltage. Under heavier lagging load, the receiving capacitor also supplies part of the reactive demand locally.
+Follow the nominal π circuit from the load back toward the source. First combine load current with the receiving shunt current to find the current through the series impedance. The sending shunt current enters only after the series voltage calculation. This distinction determines which current belongs in the copper loss expression.
+For a lossless line with X = 30 Ω, total shunt susceptance 0.002 S and 220 kV sending voltage, estimate no-load voltage.
+Set receiving load current to zero. The series current is j0.001 times the receiving phase voltage because the receiving branch contains half the total susceptance.
+Multiplying by j30 gives a drop of −0.03 times the receiving voltage. Hence Vs = 0.97 Vr. This ratio is the same for line and phase magnitudes in a balanced system.
+Divide 220 by 0.97 to get 226.8 kV. The no-load receiving voltage is roughly 3.1% above the sending voltage. The source still exchanges reactive power with the line.
+The factor ½ belongs to each shunt admittance. Splitting the series impedance into two pieces and leaving a single shunt at the center constructs a different approximation called nominal T.
+At minimum load in the medium model, increase capacitance and inspect the receiving voltage. The lab starts at 1 MW, so use the equation for the exact no-load limit.
+
+How can four coefficients describe a complete line section?
+The sending terminal responds to two independent quantities at the receiving end, its voltage and its load current. A linear network lets us isolate each response by superposition. With the receiving port open, A describes voltage transfer and C describes sending current per volt. With receiving voltage set to zero in the model, B and D describe the current-driven response.
+For a chain of sections, the output variables of one section become the input variables of the next. Substituting one pair of equations into the other creates matrix multiplication. This is especially useful when a route combines overhead sections and cable sections with different characteristics.
+In the nominal π circuit, insert Iz = Ir + YVr/2 into Vs = Vr + ZIz. Collect the terms in Vr and Ir to obtain A and B. Then insert this expression for Vs into Is = Iz + YVs/2. The two shunt terms and their interaction with Z produce C.
+A nominal π section has Z = j20 Ω and Y = j0.002 S. Calculate the coefficients and verify reciprocity.
+The product ZY is −0.04. Therefore A and D are both 0.98, while B remains j20 Ω.
+The correction factor in C is 1 − 0.04/4 = 0.99. Multiplying by Y gives C = j0.00198 S.
+Calculate AD − BC = 0.9604 − (−0.0396) = 1. The two products are dimensionless, as required for the determinant check.
+Symmetry gives A = D. Reciprocity gives AD − BC = 1 for the current directions used here. A reciprocal cascade of unlike sections can satisfy the determinant test even when A and D differ.
+Use the medium model. Compute A from its resistance, inductance and capacitance at 50 Hz. Divide sending voltage by the magnitude of A and compare the result with the no-load voltage implied by regulation.
+
+Why does a longer span need so much more clearance?
+Cut an imaginary free body between the lowest point and one support. The tension at the lowest point acts horizontally. The support must supply that same horizontal component and also carry the weight of the intervening conductor. Moving farther from the low point increases the vertical component, so the curve becomes steeper.
+For shallow sag the actual conductor length is close to its horizontal projection. The weight accumulated over a distance x is approximately wx. The local slope then equals wx/H. Integrating a slope proportional to x produces a height proportional to x², which explains the strong sensitivity to span.
+The exact catenary uses weight per actual curved length. Expanding the hyperbolic cosine and keeping its first nonconstant term gives the parabola. The next term is positive, so at the same H and weight parameter the shallow approximation slightly underestimates the exact level-span sag.
+Compare 180 m and 270 m spans with weight 12 N/m and horizontal tension 18 kN.
+Convert tension to 18,000 N. The shorter span has approximate sag 12 × 180²/(8 × 18,000) = 2.70 m.
+The length ratio is 270/180 = 1.5. At unchanged weight and tension, sag multiplies by 1.5² = 2.25. The longer span therefore sags about 6.08 m.
+To retain the original sag in this simplified model, H would also have to increase by 2.25, reaching 40.5 kN. Whether that tension is permissible requires separate mechanical data.
+Support tension includes the vertical weight component. Substituting the total support tension for H understates the sag. Clearance additionally depends on terrain, attachment elevation and the applicable load case.
+Set the two spans in turn. Compare the level catenary output to chord sag and note how their difference changes with span.
+
+When does the low point move outside the span?
+Choose the left support as the origin and draw the straight chord to the higher right support. Two distances now matter. Sag relative to the chord measures the curvature of the conductor. Vertical drop below the lower support helps locate the lowest point in space.
+In the shallow model, raising the right support tilts the chord without changing the quadratic curvature set by w/H. The biggest gap between the chord and conductor still occurs at midspan, but the lowest point of the conductor shifts left. These two positions coincide only for level supports.
+Measured from the vertex, the two support heights are proportional to x² and (L − x)². Subtracting cancels the quadratic terms in x. Solving the remaining linear equation gives a shift proportional to both the height difference and horizontal tension.
+A 240 m span has H = 24 kN and w = 12 N/m. Compare right support rises of 6 m and 16 m.
+At 6 m rise the vertex is 120 − 24,000 × 6/(12 × 240) = 70 m from the lower support.
+Its vertical drop below that support is 12 × 70²/(2 × 24,000) = 1.225 m. Meanwhile the maximum gap below the chord is 3.6 m.
+At 16 m rise the calculated coordinate is −13.33 m. The mathematical vertex is outside the actual conductor, so the left attachment is the physical low point.
+Squaring a negative vertex coordinate would produce a positive drop to a point outside the span. First check whether the computed position lies between the two supports. Ground clearance also requires the terrain profile beneath the route.
+Raise the right support until the low-point coordinate reaches zero. Check that the threshold equals four times the displayed chord sag in the parabolic approximation.
+
+Why is the disc nearest the conductor more heavily stressed?
+Begin with the metal fittings between the insulating discs. Each fitting is separated from the grounded tower by air, so it forms a small capacitor to the tower. Alternating voltage drives a current through each of these unintended paths.
+Number the discs from the tower. Only the current through the first disc reaches the tower through that disc. At the first junction an additional shunt current flows toward earth. The second disc has to carry the sum. Repeating the argument at the next junction shows why the final disc generally sees the greatest voltage.
+Capacitor current is jωC times its voltage. Divide the junction current equation by jωC to leave a voltage relation. The second joint sits at V₁ + V₂ relative to earth, so its shunt term is k(V₁ + V₂). For k = 0 all discs share voltage equally and efficiency reaches 100%.
+A three-disc string is connected between one phase of a 66 kV system and its tower. Let k = 0.15. Find the most stressed disc voltage.
+The whole string sees phase voltage 66/√3 = 38.11 kV. Start with relative top-disc voltage 1. The second disc has 1.15 and the third has 1.15 + 0.15 × 2.15 = 1.4725.
+The relative drops total 3.6225. One relative unit therefore represents about 10.52 kV. The bottom disc takes approximately 15.49 kV.
+Efficiency is 38.11/(3 × 15.49) × 100 ≈ 82.0%. This number describes how evenly the string uses its insulation capability.
+String efficiency describes voltage distribution. A value of 82% does not imply that the string dissipates 18% of transmitted power. The simple model also omits leakage and coupling to the energized conductor.
+Reduce k toward zero. Watch the three disc voltages converge and verify that their sum stays equal to the selected phase voltage.
+
+Why can making the conductor thicker eventually increase cable stress?
+In a coaxial cable, field lines leave the core and end on the sheath. For a fixed charge, a larger core spreads that charge over a greater circumference and reduces field at the surface. At fixed applied voltage there is a competing effect. Enlarging the core also reduces the space available for insulation.
+When the core nearly fills the sheath, the voltage must fall across a very thin layer. The field then becomes large again. Between the small-core and thin-insulation extremes is a radius that minimizes the maximum field for a given sheath size and voltage.
+The denominator in the peak-field formula is r ln(R/r). Its derivative with respect to r is ln(R/r) − 1. Setting the derivative to zero gives R/r = e. The second derivative is −1/r, so this point maximizes the denominator and minimizes peak field.
+For a sheath inner radius of 30 mm and 15 kV to sheath, compare core radii of 5 mm, 11 mm and 18 mm.
+At 5 mm the stress is 15/[5 ln(30/5)] = 1.67 kV/mm. The small surface area concentrates the field.
+The theoretical optimum is 30/e ≈ 11.04 mm. At 11 mm the field is about 1.36 kV/mm.
+Increasing the core to 18 mm gives 15/[18 ln(30/18)] ≈ 1.63 kV/mm. The remaining insulation thickness now dominates the trade-off.
+Peak here means the largest value across the insulation at the chosen voltage convention. If 15 kV is RMS, the field values are RMS too. For a sinusoid the instantaneous crest is √3 times larger.
+Keep the geometry fixed and raise relative permittivity. Observe how capacitance changes while the field stays fixed under a fixed applied voltage in a uniform dielectric.
+
+How does a fault at one bus change voltage at another?
+Think of a bus as a junction where several network branches meet. The bus admittance matrix records how currents change when bus voltages change. A branch between two buses adds its admittance to both diagonal entries and its negative to the two corresponding off-diagonal entries. A branch to the reference changes only one diagonal.
+The inverse matrix answers the opposite question. Inject a unit current at bus k while keeping all other incremental injections zero. Column k gives the voltage responses at every bus. Its diagonal entry is the driving-point impedance and the other entries are transfer impedances.
+A fault removes current from a bus. Superposition lets us retain the original operating voltages and add a second solution for a negative injection at the faulted bus. Equating the new bus voltage to the drop across the fault impedance gives the Thévenin expression.
+Two buses have prefault voltages of 1 pu. At bus 2 the driving-point impedance is j0.25 pu and the transfer impedance to bus 1 is j0.10 pu. What changes if the fault has j0.05 pu impedance?
+The total impedance seen by the source is j0.30 pu. The balanced fault current is 1/(j0.30) = −j3.333 pu.
+At bus 2 the voltage becomes 1 − (j0.25)(−j3.333) ≈ 0.167 pu. Independently, the fault impedance times fault current gives the same 0.167 pu.
+At bus 1 the drop is (j0.10)(−j3.333) ≈ 0.333 pu. Its retained voltage is about 0.667 pu, demonstrating how a remote bus can sag without reaching zero.
+The diagonal of the inverse matrix generally differs from the reciprocal of the corresponding diagonal admittance. Neighboring buses contribute additional paths. Invert the full reduced matrix or solve the associated simultaneous equations.
+The lab assumes bolted faults. Use X₁ = 0.25 pu for the bolted case and 0.30 pu to reproduce only the current magnitude of the example. Explain why the reported current cannot identify where the extra reactance lies.
+
+Why are the first microseconds and the first few cycles modeled differently?
+An abrupt change at one terminal cannot affect the other end instantaneously. Each section of a line stores energy in its electric and magnetic fields. A disturbance moves along the line at a speed approximately equal to 1/√(L′C′) for a lossless model, with both parameters expressed per metre.
+At a termination, incident and reflected voltages add. Their currents subtract because the waves travel in opposite directions. The termination requires the total voltage divided by the total current to equal its impedance. Solving that boundary condition determines the reflected wave.
+A generator feeds the disturbance over a longer time scale. Its rotor circuits initially oppose sudden changes in flux linkage. The effective reactance then evolves from subtransient to transient and finally synchronous values. The internal voltage before the fault must include any voltage drop caused by the original load current.
+A 20 kV step travels along a line of surge impedance 400 Ω toward a 200 Ω resistive load. What voltage and current appear on first arrival?
+The reflection coefficient is (200 − 400)/(200 + 400) = −⅓. The reflected wave therefore has voltage −6.67 kV.
+Add the two voltage waves to obtain 13.33 kV at the load. The negative sign represents an inverted reflection from a lower impedance.
+The current is [20 − (−6.67)] kV divided by 400 Ω, or 66.7 A. As a check, 13,330 V divided by 66.7 A is approximately 200 Ω.
+Surge impedance relates the traveling voltage and current waves. A machine’s subtransient reactance describes the initial power-frequency response. Using the two interchangeably confuses distinct time scales and physical models.
+Sweep the load across the surge impedance. Identify where the reflected step changes sign. Compare the shorted limit against the open-end limit from the formula.
+
+What can three sequence components reveal about unbalance?
+Represent each phase by a complex RMS phasor at one frequency. Three arbitrary phasors require six real numbers. Three complex sequence amplitudes contain the same amount of information. The transformation changes how we describe the system while preserving the original phase quantities.
+Adding the phase phasors directly cancels both rotating balanced sets, leaving three times the common component. To extract positive sequence, rotate B forward by 120° and C backward by 120°. This aligns the positive-sequence set with phase A, while the other two sets cancel. Reverse the rotations to extract negative sequence.
+The factor one third compensates for adding three aligned contributions. The inverse transformation uses Ia = I₀ + I₁ + I₂, Ib = I₀ + a²I₁ + aI₂ and Ic = I₀ + aI₁ + a²I₂. Retain complex angles until after addition.
+A balanced positive-sequence load draws 60 A per phase. A further 30 A in phase with the original A current is added on A alone. What do the sequences become?
+The original balanced set contributes 60 A to positive sequence and zero to the other sets. Choose the original A current as the angular reference.
+The added set is (30, 0, 0) A. In each transformation formula the only surviving term is 30/3, so the addition contributes 10 A to each sequence.
+The final positive, negative and zero magnitudes are 70, 10 and 10 A. Check phase A by summing to 90 A. A connected neutral carries the 30 A residual.
+Negative sequence and zero sequence describe different effects. A three-wire load can have unequal currents and negative sequence even when no neutral exists and zero-sequence current is constrained to zero.
+Set the three magnitudes to 90, 60 and 60 A with angles 0°, −120° and 120°. Compare the result with the example, then cancel the extra phase A current.
+
+How do the fault conditions determine which networks to connect?
+Start at the faulted terminals. For a single A-to-ground fault, only phase A supplies fault current. Setting Ib and Ic to zero in the sequence transformation makes the three sequence currents equal. Equal current and a sum of sequence voltage drops correspond to a series connection.
+For a B-to-C fault, the currents are equal and opposite and the two phase voltages are equal. No residual current enters earth. A double-line-to-ground fault imposes a different boundary condition because both B and C are held at ground potential and a residual current can flow.
+For the grounded pair, the positive-sequence source sees its own impedance followed by the parallel combination of the negative and zero paths. The current divides between them. To obtain a phase or earth-return current from that solution, first identify which sequence quantity the formula actually computed.
+For E = 1 pu, X₁ = X₂ = 0.2 pu and X₀ = 0.6 pu, compare current magnitudes for three bolted fault types.
+For LG, the series reactances total 1 pu. The positive-sequence magnitude is 1 pu and the phase current is three times that, or 3 pu.
+For LL, the positive-sequence magnitude is 1/(0.2 + 0.2) = 2.5 pu. The faulted phase current is √3 × 2.5 = 4.33 pu. Ground current is zero.
+For LLG, the parallel reactance is 0.15 pu. Positive-sequence current is 1/0.35 = 2.857 pu. One quarter flows in the zero branch in magnitude, so the earth return is 3 × 0.7143 = 2.143 pu.
+The 2.143 pu figure describes the combined ground return. It cannot be compared directly with either individual phase current as a measure of conductor loading. Recover each phase phasor first.
+Use the default reactances. Divide the displayed kA values by base current to recover the example. Increase X₀ and identify which two displayed fault currents stay unchanged.
+
+What information does a short-circuit MVA figure actually contain?
+A large fault level indicates a source whose terminal voltage changes relatively little for an incremental current drawn before a fault. In the equivalent circuit this corresponds to a small driving-point impedance. At a specified nominal voltage it also corresponds to a large prospective short-circuit current.
+The MVA convention combines nominal line voltage with prospective symmetrical current. During an ideal bolted fault the actual voltage at the fault is nearly zero. Multiplying the nominal voltage by the prospective current describes the network strength used for comparison across studies.
+For a 1 pu prefault voltage and negligible resistance, the current magnitude in per unit is the reciprocal of the source reactance in per unit. Multiplying by the current base converts this to amperes. Substituting that base into the three-phase MVA expression cancels the voltage and leaves base MVA divided by per-unit reactance.
+Two buses have the same 1,000 MVA short-circuit level. One operates at 33 kV and the other at 132 kV. How do the currents compare?
+At 33 kV, use I = 1,000/(√3 × 33) = 17.50 kA. The units work directly because MVA divided by kV gives kA.
+At 132 kV the corresponding current is 1,000/(√3 × 132) = 4.37 kA. Both calculations use RMS line quantities.
+The voltage increased by four, so the current fell to one quarter. Multiplying each result back by its respective voltage and √3 recovers the same network strength.
+An RMS symmetrical result does not specify the instantaneous peak. The DC offset depends on the point in the cycle when the fault begins and on the network resistance-to-reactance ratio. Actual ratings require a full study against the applicable standard.
+Set base power to 100 MVA and X₁ to 0.10 pu. Change line voltage from 33 to 132 kV and compare the three-phase kA and MVA columns.
+
+How does delaying conduction reverse power without reversing DC current?
+A three-phase bridge successively connects the DC terminals to different pairs of AC phases. Each pair contributes a segment of a line-to-line voltage waveform. There are six such segments in one supply cycle, which gives the bridge its six-pulse name. At 50 Hz the ideal ripple pattern repeats 300 times per second.
+With continuous current, the smoothing inductance resists abrupt changes in current. Changing the firing delay shifts the voltage segments selected by the bridge. Their average falls as the delay increases. Once the average changes sign, the product of average voltage and positive direct current changes sign too.
+The integration interval spans 60 electrical degrees. Dividing its integral by π/3 gives the average over one repeating segment. A shift by α introduces a cosine term and an odd sine term. Integration over the symmetric limits cancels the odd term, leaving the cosine dependence.
+A bridge has 150 kV RMS line voltage and carries 0.8 kA. Compare ideal operation at 30° and 150°.
+The no-delay voltage is (3√2/π) × 150 ≈ 202.57 kV. This is an average DC value derived from an RMS AC input.
+At 30°, voltage is about 175.43 kV. Multiply by 0.8 kA to obtain 140.35 MW directed from AC to DC under the rectifier convention.
+At 150°, the cosine has equal magnitude and opposite sign. The result is −175.43 kV and −140.35 MW. The external DC system must sustain the assumed current for this inverter condition.
+A negative average voltage alone cannot force an isolated passive load to supply energy. Sustained inversion requires an energy source on the DC side and adequate commutation margin. Overlap further changes the ideal average.
+The lab models the rectifier range only. Set AC voltage to 150 kV and read the ideal voltage at 30°. Use the cosine symmetry to infer the inverter value independently.
+
+How do two converters avoid fighting over the same DC current?
+A smoothing reactor stores magnetic energy. If rectifier voltage suddenly exceeds the receiving counter-voltage plus the resistive drop, the excess voltage appears across the reactor. Current rises gradually. As current increases, the resistive drop grows until the voltage difference across the reactor vanishes.
+In a common line-commutated control scheme the rectifier adjusts firing delay to follow a current order. The inverter adjusts its timing to preserve extinction margin. A small difference between current orders allows control responsibility to shift when the rectifier reaches a limit. This coordination matters because both stations share the same series current.
+At equilibrium the derivative of current is zero. Solving for the required sending voltage gives Vr = Vi + Rd Id. Compare that target with the highest available converter voltage. If the AC supply falls far enough, even the smallest permitted firing angle may fail to deliver the requested current.
+An inverter holds 240 kV counter-voltage and loop resistance is 15 Ω. Can the rectifier maintain 1.2 kA if its available voltage falls to 250 kV?
+The line requires 15 × 1.2 = 18 kV of resistive drop. The original target therefore requires 258 kV from the rectifier.
+At a 250 kV limit only 10 kV remains across the resistance in steady state. The maximum attainable current under these assumptions is 10/15 = 0.667 kA.
+Receiving power falls from 240 × 1.2 = 288 MW to about 160 MW. Reactor energy affects the transition time, while the final value follows the steady voltage balance.
+The inverter counter-voltage in this link equation is expressed as a positive magnitude. In the individual bridge convention an inverter can have negative average voltage. Using that signed value again in the subtraction would double-count the sign change.
+Set counter-voltage to 240 kV and resistance to 15 Ω. Vary firing angle until the ideal rectifier voltage approaches 258 kV. Check the direction of current change as delay grows.
+
+Why can both ends of a DC link need reactive support?
+At a line-commutated rectifier, delaying current transfer shifts the fundamental AC current relative to voltage. At the inverter, the real-power direction reverses but the converter still relies on AC voltage for commutation. Consequently both converter buses may need local sources of reactive power.
+Consider an AC bus near a converter. Reactive current flowing through network reactance can depress the bus voltage. A lower AC voltage can reduce the available DC voltage and weaken commutation conditions. Compensation and filtering are therefore part of the station design, especially when the surrounding AC network is weak.
+Resolve the fundamental apparent power into components along and perpendicular to the voltage reference. Dividing Q₁ by P cancels the common magnitude and gives tan φ. Harmonic currents add to total RMS current without appearing in that fundamental right triangle, so a displacement-factor estimate has limits.
+A rectifier receives 180 MW at 0.90 lagging displacement factor. A local bank supplies 50 Mvar at the operating voltage. What remains for the network?
+Fundamental apparent power is 180/0.90 = 200 MVA. Demand is √(200² − 180²) = 87.18 Mvar.
+Subtract the local supply from the reactive component. The network now supplies 37.18 Mvar alongside the same 180 MW of real power.
+The upstream fundamental apparent power becomes √(180² + 37.18²) ≈ 183.8 MVA. The corresponding displacement factor is about 0.979. The converter itself still draws its original reactive demand.
+The absence of continuous capacitive charging current in the DC cable says little about reactive exchange at the AC terminals. Evaluate line behavior and station behavior separately when comparing transmission options.
+Use a conducting operating point. Calculate rectifier real power as received MW plus line loss. Divide rectifier Mvar by this power and compare with the tangent of the firing angle.
