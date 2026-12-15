@@ -123,7 +123,7 @@
     "lesson": 31,
     "type": "MCQ",
     "marks": 1,
-    "prompt": "Two taps on a radial DC feeder draw 15 A and 25 A. Each of the two successive sections has 0.1 Ω loop resistance. What is total copper loss?",
+    "prompt": "A radial DC feeder has two taps. The near tap draws 15 A and the far tap draws 25 A. Each of the two successive sections has 0.1 Ω loop resistance. What is total copper loss?",
     "options": ["85 W", "160 W", "222.5 W", "320 W"],
     "answer": "C",
     "why": "The upstream section carries 40 A and the downstream section carries 25 A. Total loss is 0.1 × (40² + 25²) = 222.5 W."
