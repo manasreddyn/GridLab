@@ -654,12 +654,12 @@ function App({ initial }: { initial: State }) {
           <section className="hero">
             <Mascot />
             <h1>
-              {c === 1 ? "GATE EE · Power Systems" : "Learn power systems"}
+              {c === 1 ? "GATE EE · Power Systems" : "Power systems are hard."}
             </h1>
             <p>
               {c === 1
                 ? "GATE 2027 · Section 6 · " + track.length + " lessons"
-                : "Explore the theory, run simulations, and practice problems."}
+                : "That’s why GridLab exists."}
             </p>
             <div className="flex">
               <a className="btn solid" href={"#topics/" + next}>

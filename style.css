@@ -219,6 +219,7 @@ h1 {
   letter-spacing: -0.6px;
 }
 .hero h1 {
+  text-wrap: balance;
   font-weight: 700;
   font-size: 38px;
   margin-bottom: 10px;
