@@ -71,7 +71,7 @@ export default function GateTest() {
         <>
           <h2>12 questions · {total} marks · 20 minutes</h2>
           <p>
-            This original GridLab set covers selected topics from EE Section 6.
+            This original Capacita set covers selected topics from EE Section 6.
             The length and time limit are for practice.{" "}
             <a
               className="link"

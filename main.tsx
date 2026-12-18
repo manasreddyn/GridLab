@@ -578,7 +578,7 @@ function App({ initial }: { initial: State }) {
             <ChevronDown />
           </summary>
           <p>
-            Original GridLab lesson{" "}
+            Original Capacita lesson{" "}
             {syllabus[i] && <>· NMIT 22EE52 · Unit {unitFor(i)}</>}
             {gateMap.includes(i) ? (
               <a
@@ -659,7 +659,7 @@ function App({ initial }: { initial: State }) {
             <p>
               {c === 1
                 ? "GATE 2027 · Section 6 · " + track.length + " lessons"
-                : "That’s why GridLab exists."}
+                : "That’s why Capacita exists."}
             </p>
             <div className="flex">
               <a className="btn solid" href={"#topics/" + next}>
@@ -820,7 +820,7 @@ function App({ initial }: { initial: State }) {
       );
       return (
         <>
-          <h1>Search GridLab</h1>
+          <h1>Search Capacita</h1>
           <input
             type="search"
             autoFocus
@@ -853,7 +853,7 @@ function App({ initial }: { initial: State }) {
               strokeLinejoin="round"
             />
           </svg>
-          GridLab
+          Capacita
         </a>
         <nav className={menu ? "open" : ""}>
           {[...nav, ["progress", "My progress"]].map(([p, l]) => (
@@ -1198,7 +1198,7 @@ function Settings({
         type: "application/json",
       }),
     );
-    a.download = "gridlab-backup.json";
+    a.download = "capacita-backup.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
@@ -1249,7 +1249,7 @@ function Settings({
         notify("Backup restored");
       }
     } catch {
-      notify("Invalid GridLab backup");
+      notify("Invalid Capacita backup");
     }
   }
   return (

@@ -15,6 +15,8 @@ p.on("console", (e) => {
 const url = process.env.GRIDLAB_URL ?? "http://localhost:3000/";
 await p.goto(url);
 await p.waitForSelector(".hero");
+assert.equal(await p.title(), "Capacita · Power Systems");
+await p.getByText("That’s why Capacita exists.").waitFor();
 await p.evaluate(() => document.fonts.ready);
 await p.screenshot({ path: "../work/home.png" });
 await p.setViewportSize({ width: 390, height: 850 });
@@ -46,6 +48,7 @@ await p.goto(url + "#settings");
 const file = p.waitForEvent("download");
 await p.getByText("Export backup").click();
 const f = await file;
+assert.equal(f.suggestedFilename(), "capacita-backup.json");
 p.once("dialog", (d) => d.accept());
 await p.locator("input[type=file]").setInputFiles(await f.path());
 await p.getByText("Backup restored").waitFor();
